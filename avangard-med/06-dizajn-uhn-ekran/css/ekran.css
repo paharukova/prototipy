@@ -1,0 +1,140 @@
+/* ===== Вариант 4б: «каждый блок помещается в окно» =====
+   Подключается после uhn.css и avangard.css и только поправляет их.
+   Размеры отступов и заголовков зависят от высоты окна (vh),
+   чтобы на ноутбуке (657–730 px по высоте) блок был виден целиком. */
+
+:root { --head-h: 124px; }
+
+/* --- Шапка: при прокрутке вниз уезжает вверх, при прокрутке вверх возвращается --- */
+.site-head { transition: transform .35s ease; }
+.site-head.is-hidden { transform: translateY(-110%); }
+section[id] { scroll-margin-top: 0; } /* шапка при переходе вниз прячется, отступ под неё не нужен */
+
+/* Заголовки и отступы блоков — от высоты окна */
+h2 { font-size: clamp(28px, min(3.2vw, 6.2vh), 44px); }
+.section { padding: clamp(40px, 8vh, 92px) 0; }
+.section-head { max-width: 900px; margin-bottom: clamp(18px, 3.6vh, 40px); }
+.section-head h2 { margin-top: 10px; }
+.section-head .lead { margin-top: 10px; font-size: 17px; }
+.section-head--row { max-width: none; }
+
+/* ===== Первый экран: ровно на высоту окна, факты внутри него ===== */
+.hero--home {
+  display: flex; flex-direction: column; justify-content: center;
+  min-height: 100vh; min-height: 100svh;
+  padding: calc(var(--head-h) + clamp(22px, 4vh, 48px)) 0 clamp(18px, 3.5vh, 36px);
+}
+.hero--home > .container { display: flex; flex-direction: column; gap: clamp(18px, 4vh, 44px); flex: 1; justify-content: space-between; }
+.hero--home .hero__inner { max-width: 740px; margin-block: auto; }
+.hero--home h1 { font-size: clamp(32px, min(4.3vw, 7vh), 62px); margin: clamp(10px, 2vh, 20px) 0 clamp(10px, 2vh, 20px); }
+.hero--home .lead { font-size: clamp(15px, 2.5vh, 18px); max-width: 650px; }
+.hero--home .tiles { margin-top: clamp(16px, 3.6vh, 40px); }
+.hero--home .tile { width: 360px; min-height: clamp(72px, 12vh, 112px); padding-block: clamp(12px, 2vh, 22px); font-size: clamp(16px, 2.6vh, 18px); }
+
+/* Фото: начинается ПОД шапкой — телефон и меню больше не лежат на лицах */
+.hero--home .hero__photo {
+  top: calc(var(--head-h) + 8px); height: auto; bottom: clamp(120px, 24vh, 210px);
+  width: 54%;
+  clip-path: polygon(18% 0, 100% 0, 100% 100%, 0 100%, 8% 48%);
+}
+.hero--home .hero__photo img { object-position: 62% 22%; }
+@media (min-width: 1600px) { .hero--home .hero__photo { width: 48%; } .hero--home .shape--d { left: 52%; } }
+/* Янтарный уголок — в нижнем левом углу фото, а не под плашками */
+.hero--home .shape--d { left: 46%; bottom: clamp(120px, 24vh, 210px); width: clamp(60px, 11vh, 100px); height: clamp(60px, 11vh, 100px); }
+
+/* Внутренние страницы: фото тоже под шапкой */
+.hero--page .hero__photo { top: calc(var(--head-h) + 8px); height: auto; bottom: 14%; }
+.hero--page .hero__photo img { object-position: 50% 25%; }
+
+/* Белая панель с фактами — нижняя часть первого экрана */
+.hero--home .facts__card {
+  position: relative; z-index: 2;
+  grid-template-columns: repeat(4, 1fr) auto; align-items: center;
+  gap: 22px; padding: clamp(16px, 2.6vh, 26px) 30px;
+  border-radius: 22px; color: var(--ink);
+}
+.hero--home .fact { grid-template-columns: 48px 1fr; gap: 14px; align-items: center; font-size: 14px; line-height: 1.4; }
+.hero--home .fact .ico { width: 48px; height: 48px; }
+.hero--home .fact .ico svg { width: 22px; height: 22px; }
+.hero--home .facts__more { margin: 0; gap: 12px; font-size: 15px; white-space: nowrap; }
+.hero--home .facts__more .circ { width: 40px; height: 40px; }
+
+/* ===== Подбор справки ===== */
+#podbor .pb { padding: clamp(22px, 3.6vh, 38px) 36px; }
+#podbor .pb-bar { margin-bottom: clamp(14px, 2.6vh, 26px); }
+#podbor .pb-pane h3 { margin-bottom: 14px; }
+#podbor .pb-opt { min-height: 64px; }
+#podbor { padding: clamp(32px, 6vh, 84px) 0; }
+/* Результат подбора (шаг 3) — компактнее, «Выбрать другое» в одной строке с кнопками */
+#podbor .pb-res { gap: 14px; }
+#podbor .pb-res-head { padding-bottom: 14px; }
+#podbor .pb-ic .i { width: 50px; height: 50px; padding: 12px; }
+#podbor .pb-res .btn { min-height: 48px; }
+#podbor .pb-pane[data-step="3"] { position: relative; }
+#podbor .pb-pane[data-step="3"] .pb-back { position: absolute; right: 0; bottom: 10px; margin: 0; }
+#podbor .pb-pane[data-step="2"] .pb-back { margin-top: 12px; }
+
+/* ===== «Что нужно оформить?»: фото узкой полосой, карточки без лесенки ===== */
+#uslugi { padding: clamp(32px, 6vh, 84px) 0; }
+#uslugi .section-head { margin-bottom: clamp(16px, 3vh, 32px); }
+#uslugi .cross { grid-template-columns: 1fr 1.3fr 1fr; align-items: stretch; }
+#uslugi .cross > :nth-child(1), #uslugi .cross > :nth-child(3) { margin-top: 0; }
+#uslugi .dcard__img { aspect-ratio: auto; height: clamp(70px, 12.5vh, 150px); }
+#uslugi .dcard__img img { object-position: 50% 30%; }
+#uslugi .dcard__img::after { height: 26px; }
+#uslugi .dcard__body { gap: 6px; padding: 8px 22px 16px; }
+#uslugi .dcard h3 { font-size: 21px; }
+#uslugi .plist a { padding: clamp(5px, .9vh, 9px) 0; font-size: 14.5px; }
+#uslugi .dcard__more { margin-top: auto; }
+
+/* ===== Маршрут ===== */
+#marshrut .route5 h3 { font-size: 18px; }
+#marshrut .route5 li { gap: 6px; }
+#marshrut .route-foot { margin-top: clamp(18px, 3.6vh, 40px); }
+
+/* ===== «Приходите к 8:00» ===== */
+.photo-cta { padding: clamp(50px, 11vh, 110px) 0; }
+
+/* ===== «Как нас найти»: фото слева, сведения в две колонки ===== */
+#kak-najti .find { grid-template-columns: .8fr 1.7fr; gap: 22px; }
+#kak-najti .find__photo { min-height: 0; }
+#kak-najti .find__photo figcaption { bottom: 18px; padding: 12px 18px; }
+#kak-najti .find__info { grid-template-columns: 1fr 1fr; gap: 28px; padding: clamp(20px, 3.4vh, 32px) 30px; }
+#kak-najti .find__col { display: grid; gap: 14px; align-content: start; }
+#kak-najti .find__row { grid-template-columns: 44px 1fr; gap: 14px; font-size: 14.5px; }
+#kak-najti .find__row .ico { width: 44px; height: 44px; }
+#kak-najti .find__row .ico svg { width: 21px; height: 21px; }
+#kak-najti .find__row b { font-size: 16px; }
+#kak-najti .hours div { padding: 7px 0; }
+#kak-najti .find__col .btns { margin-top: 6px; }
+
+/* ===== Отзывы ===== */
+#otzyvy .testi__box { padding: clamp(36px, 6vh, 56px) 56px clamp(36px, 6vh, 56px) 96px; }
+#otzyvy .testi__wrap { grid-template-columns: 1fr 260px; }
+#otzyvy figure { aspect-ratio: auto !important; height: clamp(240px, 46vh, 340px); }
+
+/* ===== Врачи ===== */
+#vrachi .doctor { padding: clamp(12px, 2vh, 20px) 18px; }
+
+/* ===== Подвал ===== */
+.footer { padding: clamp(32px, 6vh, 64px) 0 24px; }
+.foot-grid ul { gap: 6px; }
+.footer .warn { padding: 12px 20px; }
+.footer .footer__bottom { margin-top: 18px; padding-top: 16px; }
+.footer .footer__pills { margin-top: clamp(20px, 4vh, 40px); }
+
+/* ===== Планшеты и телефоны: как в варианте 4, только фото под шапкой ===== */
+@media (max-width: 1000px) {
+  .hero--home { min-height: 0; }
+  .hero--home .hero__photo { top: calc(var(--head-h) + 8px); bottom: auto; height: 46%; width: 100%; clip-path: none; }
+  .hero--home .hero__photo img, .hero--page .hero__photo img { object-position: 60% 92%; } /* за текстом руки, а не лицо */
+  .hero--home .facts__card { grid-template-columns: 1fr 1fr; }
+  .hero--home .facts__more { grid-column: 1 / -1; }
+  #uslugi .cross { grid-template-columns: 1fr; }
+  #kak-najti .find, #kak-najti .find__info { grid-template-columns: 1fr; }
+  #kak-najti .find__photo { min-height: 300px; }
+}
+@media (max-width: 640px) {
+  :root { --head-h: 98px; }
+  .hero--home .facts__card { grid-template-columns: 1fr; padding: 22px; }
+}

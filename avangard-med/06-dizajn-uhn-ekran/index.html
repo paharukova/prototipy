@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>«Авангард-Мед» — медосмотры и справки в Кемерово</title>
+<meta name="description" content="Медосмотры при приёме на работу, санкнижки, справки для водителей, в бассейн, на госслужбу и для санатория. Кемерово, пр. Кузнецкий, 103А.">
+<link rel="icon" href="img/ikonka.png" type="image/png">
+<link rel="preload" href="fonts/manrope-cyrillic.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="css/uhn.css">
+<link rel="stylesheet" href="css/avangard.css">
+<link rel="stylesheet" href="css/ekran.css">
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-r" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+<symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z M12 12.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+<symbol id="i-clock" viewBox="0 0 24 24"><path d="M12 21a9 9 0 1 0 0-18 9 9 0 0 0 0 18ZM12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-bus" viewBox="0 0 24 24"><path d="M6 17V6a3 3 0 0 1 3-3h6a3 3 0 0 1 3 3v11M6 17h12M6 12h12M8 20v-3M16 20v-3M9 15h.01M15 15h.01" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-queue" viewBox="0 0 24 24"><path d="M7 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM17 8a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5ZM3 21v-5a4 4 0 0 1 8 0v5M13 21v-5a4 4 0 0 1 8 0v5" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-sun" viewBox="0 0 24 24"><path d="M12 16a4 4 0 1 0 0-8 4 4 0 0 0 0 8ZM12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"/></symbol>
+<symbol id="i-ruble" viewBox="0 0 24 24"><path d="M8 21V3h6a4.5 4.5 0 0 1 0 9H6M6 16h9" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+<symbol id="i-star" viewBox="0 0 24 24"><path d="m12 3 2.7 5.6 6.1.9-4.4 4.3 1 6.1L12 17l-5.4 2.9 1-6.1-4.4-4.3 6.1-.9L12 3Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+<symbol id="i-doc" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3Zm8 0v4h4M9 12h6M9 16h6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
+<symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5v14l11-7L8 5Z" fill="currentColor"/></symbol>
+</defs></svg>
+<div class="proto-bar">Прототип сайта «Авангард-Мед». <span class="need">жёлтые</span> — данных пока нет, спросим у клиента.</div>
+<header class="site-head">
+  <div class="container">
+    <div class="utility">
+      <span class="utility__hours">Пн–пт: регистратура 8:00–17:00, врачи 8:00–12:00</span>
+      <span class="utility__links">
+        <button type="button" data-soon="Версию для слабовидящих перенесём из дизайна 03, когда выберем стиль">Версия для слабовидящих</button>
+        <a href="../03-dizajn-v2/svedeniya.html">Сведения о медицинской организации</a>
+        <a href="../03-dizajn-v2/pacientam.html">Пациентам</a>
+      </span>
+      <a class="utility__ph" href="tel:+73842900068"><svg><use href="#i-phone"/></svg>+7 3842 90-00-68 доб. 0</a>
+    </div>
+    <div class="headbar">
+      <a class="brand" href="index.html"><img src="img/logo-96.png" width="46" height="46" alt="Логотип «Авангард-Мед»"><span><b>Авангард-Мед</b><small>медицинский профилактический центр</small></span></a>
+      <nav class="nav" aria-label="Главное меню"><a href="../03-dizajn-v2/medosmotry.html">Медосмотры</a><a href="spravki.html">Справки</a><a href="../03-dizajn-v2/organizaciyam.html">Организациям</a><a href="../03-dizajn-v2/ceny.html">Цены</a><a href="../03-dizajn-v2/vrachi.html">Врачи</a><a href="../03-dizajn-v2/kak-dobratsya.html">Как добраться</a></nav>
+      <a class="btn" href="tel:+73842900068">Позвонить <span class="circ"><svg><use href="#i-phone"/></svg></span></a>
+      <button class="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
+    </div>
+  </div>
+  <nav class="mobile-menu" aria-label="Меню"><a href="../03-dizajn-v2/medosmotry.html">Медосмотры</a><a href="spravki.html">Справки</a><a href="../03-dizajn-v2/organizaciyam.html">Организациям</a><a href="../03-dizajn-v2/ceny.html">Цены</a><a href="../03-dizajn-v2/vrachi.html">Врачи</a><a href="../03-dizajn-v2/kak-dobratsya.html">Как добраться</a><a href="../03-dizajn-v2/pacientam.html">Пациентам</a><a href="../03-dizajn-v2/svedeniya.html">Сведения о медицинской организации</a><a href="tel:+73842900068">+7 3842 90-00-68 доб. 0</a></nav>
+</header>
+<main>
+
+  <section class="hero hero--home">
+    <div class="hero__photo"><img src="img/stok/hero-davlenie.jpg" alt="Врач измеряет пациенту давление"></div>
+    <span class="shape shape--a"></span><span class="shape shape--b"></span><span class="shape shape--c"></span><span class="shape shape--d"></span>
+    <div class="container">
+      <div class="hero__inner">
+        <span class="kicker kicker--light">Пр. Кузнецкий, 103А · вход со двора</span>
+        <h1>Медосмотры и справки в&nbsp;Кемерово</h1>
+        <p class="lead">Медосмотры при приёме на работу, санкнижки, справки для водителей, в бассейн, на госслужбу и для санатория. Без записи, в порядке живой очереди.</p>
+        <div class="tiles">
+          <a class="tile" href="#podbor"><span>Прохожу осмотр сам<small>Справка, санкнижка или медосмотр по направлению работодателя</small></span><span class="circ"><svg><use href="#i-r"/></svg></span></a>
+          <a class="tile tile--blue" href="../03-dizajn-v2/organizaciyam.html"><span>Я от организации<small>Медосмотры сотрудников по договору</small></span><span class="circ"><svg><use href="#i-r"/></svg></span></a>
+        </div>
+      </div>
+      <div class="facts__card">
+        <div class="fact"><span class="ico"><svg><use href="#i-queue"/></svg></span><p><b>Без записи</b><br>Приём в порядке живой очереди</p></div>
+        <div class="fact"><span class="ico"><svg><use href="#i-sun"/></svg></span><p><b>8:00</b><br>Врачи с 8:00 до 12:00. Приходите к открытию</p></div>
+        <div class="fact"><span class="ico"><svg><use href="#i-ruble"/></svg></span><p><b>от 500 ₽</b><br>Справки от 500 ₽.</p></div>
+        <div class="fact"><span class="ico ico--amber"><svg><use href="#i-star"/></svg></span><p><b>4,0</b><br>932 оценки в 2ГИС. Ноябрь 2026</p></div>
+        <a class="facts__more" href="../03-dizajn-v2/ceny.html">Все цены на сайте <span class="circ"><svg><use href="#i-r"/></svg></span></a>
+      </div>
+    </div>
+  </section>
+
+
+
+  <section class="section section--mist" id="podbor">
+    <div class="container">
+      <div class="section-head rv"><span class="kicker">Подбор справки</span><h2>Подберём справку за&nbsp;три шага</h2><p class="lead">Для чего нужна справка, что именно, и сразу цена, что взять с собой и куда идти.</p></div>
+      <div class="rv"><div class="pb" data-podbor>
+  <ol class="pb-bar" aria-hidden="true"><li class="on"><b>1</b>Для чего</li><li><b>2</b>Что именно</li><li><b>3</b>Готово</li></ol>
+  <div class="pb-pane on" data-step="1"><h3>Для чего нужна справка или осмотр?</h3><div class="pb-opts"><button type="button" class="pb-opt" data-goal="work"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13a20 20 0 0 0 18 0M12 12v.01"/></svg><span>Работа</span></button><button type="button" class="pb-opt" data-goal="drive"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="2"/><path d="M12 14v7M10 12 3.3 10M14 12l6.7-2"/></svg><span>Водительские права</span></button><button type="button" class="pb-opt" data-goal="sport"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="16.5" cy="6.5" r="1.6"/><path d="m5 12.5 5-3 3 2.5 3.5-2"/><path d="M2 17c1.6 0 2.4-1 4-1s2.4 1 4 1 2.4-1 4-1 2.4 1 4 1 2.4-1 4-1"/></svg><span>Бассейн и спорт</span></button><button type="button" class="pb-opt" data-goal="sana"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M3 12h1M12 3v1M20 12h1M12 20v1M5.6 5.6l.7.7M18.4 5.6l-.7.7M17.7 17.7l.7.7M6.3 17.7l-.7.7"/></svg><span>Санаторий</span></button><button type="button" class="pb-opt" data-goal="gos"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3"/></svg><span>Госслужба и гостайна</span></button><button type="button" class="pb-opt" data-goal="mig"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18"/></svg><span>Иностранным гражданам</span></button><button type="button" class="pb-opt" data-goal="org"><svg class="i" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21c1.15-4 2-8 2-12h6c0 4 .85 8 2 12M12.5 13H17c0 2.6.9 5.3 2 8M9 5a2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1M3 21h19"/></svg><span>Я от организации</span></button></div></div>
+  <div class="pb-pane" data-step="2"><h3 data-pb-q>Что именно?</h3><div class="pb-opts" data-pb-sub></div><button type="button" class="pb-back" data-pb-back>← Назад</button></div>
+  <div class="pb-pane" data-step="3"><div data-pb-res aria-live="polite"></div><button type="button" class="pb-back" data-pb-back>← Выбрать другое</button></div>
+ </div>
+ <script type="application/json" id="pb-data">{"svc": {"medosmotr-pri-prieme": {"sit": "Устраиваюсь на работу", "name": "Предварительный медосмотр при приёме на работу", "url": "medosmotr-pri-prieme.html", "price": "от 2000 до 4000 ₽", "note": "Цена зависит от профессии и вредных факторов в направлении работодателя.", "inc": ["Консультация врача", "Основные анализы"], "bring": ["Паспорт", "Направление работодателя"], "ask": "<span class=\"need\">полный список: нужны ли СНИЛС, флюорография, баночка для анализа<\/span>", "result": "Заключение для работодателя", "icon": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><rect x=\"3\" y=\"7\" width=\"18\" height=\"13\" rx=\"2\"/><path d=\"M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13a20 20 0 0 0 18 0M12 12v.01\"/><\/svg>"}, "periodicheskij-medosmotr": {"sit": "Ежегодный осмотр сотрудников", "name": "Периодический медосмотр сотрудников", "url": "periodicheskij-medosmotr.html", "price": "<span class=\"need\">цена<\/span>", "note": "Стоимость считается по списку сотрудников и вредным факторам.", "inc": ["Осмотр врачей по приказу Минздрава № 29н", "Анализы и исследования по вредным факторам", "Заключительный акт для работодателя"], "bring": ["Паспорт", "Направление работодателя"], "ask": "<span class=\"need\">полный список: нужны ли СНИЛС, флюорография, баночка для анализа<\/span>", "result": "Заключения на каждого сотрудника и заключительный акт", "icon": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 21c1.15-4 2-8 2-12h6c0 4 .85 8 2 12M12.5 13H17c0 2.6.9 5.3 2 8M9 5a2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1M3 21h19\"/><\/svg>"}, "sanitarnaya-knizhka": {"sit": "Нужна санкнижка", "name": "Санитарная книжка", "url": "sanitarnaya-knizhka.html", "price": "от 2000 до 3500 ₽", "note": "Цена зависит от набора исследований.", "inc": ["Медицинский осмотр", "Оформление книжки"], "bring": ["Паспорт", "Направление работодателя"], "ask": "<span class=\"need\">полный список: старая медкнижка, СНИЛС, флюорография, баночка для анализа — что нужно<\/span>", "result": "Санитарная (медицинская) книжка", "icon": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 19a9 9 0 0 1 9 0 9 9 0 0 1 9 0M3 6a9 9 0 0 1 9 0 9 9 0 0 1 9 0M3 6v13M12 6v13M21 6v13\"/><\/svg>"}, "medkomissiya-dlya-migrantov": {"sit": "Я иностранный гражданин", "name": "Медкомиссия для иностранных граждан", "url": "medkomissiya-dlya-migrantov.html", "price": "4000 ₽", "note": "", "inc": ["Осмотр специалистов", "Необходимые анализы"], "bring": ["Паспорт"], "ask": "<span class=\"need\">полный список: перевод паспорта, миграционная карта — что нужно<\/span>", "result": "Медицинские документы для миграционной службы", "icon": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><path d=\"M3.6 9h16.8M3.6 15h16.8M11.5 3a17 17 0 0 0 0 18M12.5 3a17 17 0 0 1 0 18\"/><\/svg>"}, "spravka-dlya-voditelej": {"sit": "Получаю или меняю права", "name": "Медицинская справка для водительских прав", "url": "spravka-dlya-voditelej.html", "price": "<span class=\"need\">цена<\/span>", "note": "Отдельно оплачиваются нарколог и психиатр в соседнем здании.", "inc": [], "bring": ["Паспорт", "Очки или линзы, если носите"], "ask": "<span class=\"need\">полный список: нужны ли СНИЛС и старое водительское удостоверение<\/span>", "result": "Медицинское заключение для ГИБДД", "icon": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"9\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M12 14v7M10 12 3.3 10M14 12l6.7-2\"/><\/svg>"}, "spravka-v-bassejn": {"sit": "Иду в бассейн", "name": "Справка в бассейн", "url": "spravka-v-bassejn.html", "price": "500 ₽", "note": "", "inc": ["Осмотр врача", "Оформление справки"], "bring": ["Паспорт"], "ask": "<span class=\"need\">полный список документов для этой услуги<\/span>", "result": "Справка для посещения бассейна", "icon": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"16.5\" cy=\"6.5\" r=\"1.6\"/><path d=\"m5 12.5 5-3 3 2.5 3.5-2\"/><path d=\"M2 17c1.6 0 2.4-1 4-1s2.4 1 4 1 2.4-1 4-1 2.4 1 4 1 2.4-1 4-1\"/><\/svg>"}, "spravka-na-sorevnovaniya": {"sit": "Еду на соревнования", "name": "Справка на соревнования", "url": "spravka-na-sorevnovaniya.html", "price": "500 ₽", "note": "", "inc": ["Осмотр врача", "Оформление справки"], "bring": ["Паспорт"], "ask": "<span class=\"need\">полный список документов для этой услуги<\/span>", "result": "Справка о допуске к соревнованиям", "icon": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"13\" cy=\"4\" r=\"1\"/><path d=\"m4 17 5 1 .75-1.5M15 21v-4l-4-3 1-6M7 12V9l5-1 3 3 3 1\"/><\/svg>"}, "spravka-na-gossluzhbu": {"sit": "Поступаю на госслужбу", "name": "Справка на госслужбу", "url": "spravka-na-gossluzhbu.html", "price": "<span class=\"need\">цена<\/span>", "note": "", "inc": [], "bring": ["Паспорт"], "ask": "<span class=\"need\">полный список: нужно ли направление или запрос с места службы<\/span>", "result": "Медицинская справка установленной формы", "icon": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M3 21h18M3 10h18M5 6l7-3 7 3M4 10v11M20 10v11M8 14v3M12 14v3M16 14v3\"/><\/svg>"}, "spravka-na-gostajnu": {"sit": "Оформляю допуск к гостайне", "name": "Справка для допуска к государственной тайне", "url": "spravka-na-gostajnu.html", "price": "<span class=\"need\">цена<\/span>", "note": "", "inc": [], "bring": ["Паспорт"], "ask": "<span class=\"need\">полный список: нужно ли направление или запрос с места работы<\/span>", "result": "Медицинская справка установленной формы", "icon": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M12 3a12 12 0 0 0 8.5 3A12 12 0 0 1 12 21 12 12 0 0 1 3.5 6 12 12 0 0 0 12 3\"/><circle cx=\"12\" cy=\"11\" r=\"1\"/><path d=\"M12 12v2.5\"/><\/svg>"}, "spravka-dlya-sanatorno-kurortnoj-putevki": {"sit": "Получаю путёвку в санаторий", "name": "Справка для получения санаторно-курортной путёвки", "url": "spravka-dlya-sanatorno-kurortnoj-putevki.html", "price": "1500 ₽", "note": "", "inc": ["Консультация врача", "Оформление документов"], "bring": ["Паспорт"], "ask": "<span class=\"need\">полный список: нужны ли полис ОМС и свежие анализы<\/span>", "result": "Справка для получения путёвки", "icon": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M14 3v4a1 1 0 0 0 1 1h4\"/><path d=\"M17 21H7a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h7l5 5v11a2 2 0 0 1-2 2zM9 9h1M9 13h6M9 17h6\"/><\/svg>"}, "sanatorno-kurortnaya-karta": {"sit": "Еду в санаторий", "name": "Санаторно-курортная карта", "url": "sanatorno-kurortnaya-karta.html", "price": "1000 ₽", "note": "", "inc": ["Медицинский осмотр", "Оформление карты"], "bring": ["Паспорт"], "ask": "<span class=\"need\">полный список: нужны ли путёвка, полис ОМС, свежие анализы<\/span>", "result": "Санаторно-курортная карта", "icon": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><circle cx=\"12\" cy=\"12\" r=\"4\"/><path d=\"M3 12h1M12 3v1M20 12h1M12 20v1M5.6 5.6l.7.7M18.4 5.6l-.7.7M17.7 17.7l.7.7M6.3 17.7l-.7.7\"/><\/svg>"}}, "goals": {"work": {"label": "Работа", "ids": ["medosmotr-pri-prieme", "sanitarnaya-knizhka", "periodicheskij-medosmotr"]}, "drive": {"label": "Водительские права", "ids": ["spravka-dlya-voditelej"]}, "sport": {"label": "Бассейн и спорт", "ids": ["spravka-v-bassejn", "spravka-na-sorevnovaniya"]}, "sana": {"label": "Санаторий", "ids": ["spravka-dlya-sanatorno-kurortnoj-putevki", "sanatorno-kurortnaya-karta"]}, "gos": {"label": "Госслужба и гостайна", "ids": ["spravka-na-gossluzhbu", "spravka-na-gostajnu"]}, "mig": {"label": "Иностранным гражданам", "ids": ["medkomissiya-dlya-migrantov"]}, "org": {"label": "Я от организации", "ids": []}}, "need": "<span class=\"need\">полный список документов<\/span>", "arr": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 12h14M13 18l6-6M13 6l6 6\"/><\/svg>", "phone": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5l1.5-2.5 5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2\"/><\/svg>", "check": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"m5 12 5 5L20 7\"/><\/svg>", "factory": "<svg class=\"i\" viewBox=\"0 0 24 24\" aria-hidden=\"true\"><path d=\"M4 21c1.15-4 2-8 2-12h6c0 4 .85 8 2 12M12.5 13H17c0 2.6.9 5.3 2 8M9 5a2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1 2.4 2.4 0 0 0 2 1 2.4 2.4 0 0 0 2-1 2.4 2.4 0 0 1 2-1 2.4 2.4 0 0 1 2 1M3 21h19\"/><\/svg>", "tel": "tel:+73842900068"}</script></div>
+    </div>
+  </section>
+
+  <section class="section section--dark on-dark" id="uslugi">
+    <span class="shape shape--a" style="width:40%"></span>
+    <span class="shape" style="right:0;top:0;width:34%;height:62%;background:rgba(175,192,255,.10);clip-path:polygon(0 0,100% 0,100% 100%)"></span>
+    <span class="shape" style="left:0;bottom:0;width:22%;height:30%;background:rgba(61,91,255,.35);clip-path:polygon(0 0,100% 100%,0 100%)"></span>
+    <div class="container">
+      <div class="section-head section-head--row rv"><div><span class="kicker">Услуги</span><h2>Что нужно оформить?</h2></div><a class="btn" href="../03-dizajn-v2/ceny.html">Все цены <span class="circ"><svg><use href="#i-r"/></svg></span></a></div>
+      <div class="cross">
+        <div class="dcard dcard--static rv">
+          <div class="dcard__img"><img src="img/stok/rentgen.jpg" alt="" loading="lazy"></div>
+          <div class="dcard__body"><span class="dcard__num">4 услуги</span><h3>Работа и документы</h3><div class="plist"><a href="../03-dizajn-v2/medosmotr-pri-prieme.html"><span>Предварительный медосмотр при приёме на работу</span><span>от 2000 до 4000 ₽</span></a><a href="../03-dizajn-v2/sanitarnaya-knizhka.html"><span>Санитарная книжка</span><span>от 2000 до 3500 ₽</span></a><a href="../03-dizajn-v2/medkomissiya-dlya-migrantov.html"><span>Медкомиссия для иностранных граждан</span><span>4000 ₽</span></a></div>
+            <a class="dcard__more" href="../03-dizajn-v2/organizaciyam.html">Медосмотры сотрудников для организаций <span class="circ"><svg><use href="#i-r"/></svg></span></a></div>
+        </div>
+        <div class="dcard dcard--static rv">
+          <div class="dcard__img"><img src="img/stok/tablica.jpg" alt="" loading="lazy"></div>
+          <div class="dcard__body"><span class="dcard__num">7 справок</span><h3>Справки</h3><div class="plist"><a href="spravka-dlya-voditelej.html"><span>Медицинская справка для водительских прав</span><span><span class="need">цена</span></span></a><a href="../03-dizajn-v2/spravka-v-bassejn.html"><span>Справка в бассейн</span><span>500 ₽</span></a><a href="../03-dizajn-v2/spravka-na-sorevnovaniya.html"><span>Справка на соревнования</span><span>500 ₽</span></a><a href="../03-dizajn-v2/spravka-na-gossluzhbu.html"><span>Справка на госслужбу</span><span><span class="need">цена</span></span></a><a href="../03-dizajn-v2/spravka-na-gostajnu.html"><span>Справка для допуска к государственной тайне</span><span><span class="need">цена</span></span></a><a href="../03-dizajn-v2/spravka-dlya-sanatorno-kurortnoj-putevki.html"><span>Справка для получения санаторно-курортной путёвки</span><span>1500 ₽</span></a><a href="../03-dizajn-v2/sanatorno-kurortnaya-karta.html"><span>Санаторно-курортная карта</span><span>1000 ₽</span></a></div>
+            <a class="dcard__more" href="spravki.html">Все справки <span class="circ"><svg><use href="#i-r"/></svg></span></a></div>
+        </div>
+        <div class="dcard dcard--static rv">
+          <div class="dcard__img"><img src="img/stok/uzi.jpg" alt="" loading="lazy"></div>
+          <div class="dcard__body"><span class="dcard__num">Организациям</span><h3>Я от организации</h3><p>Периодические и предварительные медосмотры сотрудников по договору, в центре на Кузнецком или с выездом врачей на предприятие.</p>
+            <a class="dcard__more" href="../03-dizajn-v2/organizaciyam.html">Для организаций <span class="circ"><svg><use href="#i-r"/></svg></span></a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="marshrut">
+    <div class="container">
+      <div class="section-head rv"><span class="kicker">Маршрут</span><h2>Маршрут: от остановки до справки</h2><p class="lead">Для большинства справок и медосмотров маршрут одинаковый. У водительской справки свой: часть врачей в соседнем здании.</p></div>
+      <ol class="route5 rv">
+        <li><span class="ico">01</span><small>Пр. Кузнецкий</small><h3>Остановка «Хлебозавод»</h3><p>Мы во дворе поликлиники, проход со стороны проспекта.</p></li>
+        <li><span class="ico">02</span><small>Пр. Кузнецкий, 103А</small><h3>Вход со двора</h3><p>Вход в «Авангард-Мед» со двора, не с проспекта.</p></li>
+        <li><span class="ico">03</span><small>4 этаж</small><h3>Регистратура</h3><p>Возьмите паспорт. Здесь оформят документы и выдадут маршрутный лист по кабинетам.</p></li>
+        <li><span class="ico">04</span><small>2 и 4 этаж</small><h3>Врачи и исследования</h3><p>Идёте по маршрутному листу. Очередь к каждому кабинету живая.</p></li>
+        <li><span class="ico">05</span><small>Регистратура</small><h3>Справка или заключение</h3><p>Готовый документ выдают в регистратуре.</p></li>
+      </ol>
+      <div class="route-foot rv">
+        <a class="btn btn--blue" href="spravka-dlya-voditelej.html#marshrut">Маршрут для водительской справки <span class="circ"><svg><use href="#i-r"/></svg></span></a>
+        <a class="btn btn-line" href="#kak-najti">Фото входа и карта</a>
+        <p class="need-box">Маршрут собран по отзывам пациентов. Сверить с клиентом: этажи, где выдают документ.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="photo-cta on-dark">
+    <div class="photo-cta__bg"><img src="img/stok/vrach-priyom.jpg" alt="" loading="lazy"></div>
+    <div class="container">
+      <div class="pc-box rv">
+        <div class="pc-box__top"><span class="kicker">Когда приходить</span><h2>Приходите к&nbsp;8:00</h2><span class="circ" aria-hidden="true"><svg><use href="#i-r"/></svg></span></div>
+        <div class="pc-box__bottom">
+          <p class="lead">Врачи принимают до 12:00. Если прийти к открытию, всех специалистов можно пройти за одно утро.</p>
+          <div class="btns"><a class="btn" href="tel:+73842900068">Позвонить <span class="circ"><svg><use href="#i-phone"/></svg></span></a><a class="btn btn--ghost" href="#kak-najti">Как добраться</a></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist" id="kak-najti">
+    <div class="container">
+      <div class="section-head rv"><span class="kicker">Как добраться</span><h2>Как нас найти</h2><p class="lead">Центр во дворе поликлиники. Вход со двора, а не с проспекта.</p></div>
+      <div class="find">
+        <figure class="find__photo rv" style="margin:0"><img src="img/vhod-krupno.jpg" alt="Вход в «Авангард-Мед» со двора" loading="lazy"><figcaption>Вход здесь<small>Вход со двора: дверь под красным козырьком</small></figcaption></figure>
+        <div class="card find__info rv"><div class="find__col">
+          <div class="find__row"><span class="ico"><svg><use href="#i-pin"/></svg></span><div><b>Кемерово, пр. Кузнецкий, 103А</b><p>Вход со двора поликлиники</p></div></div>
+          <div class="find__row"><span class="ico ico--amber"><svg><use href="#i-bus"/></svg></span><div><b>Остановка «Хлебозавод»</b><p><span class="need">номера автобусов и маршруток</span></p></div></div>
+          <div class="find__row"><span class="ico"><svg><use href="#i-phone"/></svg></span><div><b><a href="tel:+73842900068">+7 3842 90-00-68 доб. 0</a></b></div></div>
+          <div class="find__row"><span class="ico"><svg><use href="#i-clock"/></svg></span><div><b>Пн–пт, регистратура 8:00–17:00</b><p>Врачи принимают с 8:00 до 12:00. Записываться не нужно: очередь живая.</p>
+            <div class="dayline"><div class="dayline__bar"><span class="d">Врачи</span><span class="o"></span><span class="r">Регистратура</span></div><div class="dayline__t"><span>8:00</span><span>12:00</span><span>13:00</span><span>17:00</span></div></div></div></div>
+          </div><div class="find__col">
+          <div class="hours"><div><span>Врачебная комиссия</span><span>8:00–12:00</span></div><div><span>Регистратура</span><span>8:00–17:00</span></div><div><span>Обед</span><span>12:00–13:00</span></div><div><span>Суббота, воскресенье</span><span>выходной</span></div></div>
+          <div class="btns"><a class="btn btn--blue" href="https://2gis.ru/kemerovo/firm/70000001021984602" target="_blank" rel="noopener">Открыть в 2ГИС <span class="circ"><svg><use href="#i-r"/></svg></span></a><a class="btn btn-line" href="https://yandex.ru/maps/?text=%D0%9A%D0%B5%D0%BC%D0%B5%D1%80%D0%BE%D0%B2%D0%BE%2C%20%D0%9A%D1%83%D0%B7%D0%BD%D0%B5%D1%86%D0%BA%D0%B8%D0%B9%20%D0%BF%D1%80%D0%BE%D1%81%D0%BF%D0%B5%D0%BA%D1%82%2C%20103%D0%90" target="_blank" rel="noopener">Яндекс Карты</a></div>
+        </div></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" id="otzyvy">
+    <div class="container">
+      <div class="testi__wrap">
+        <div class="testi rv">
+          <div class="testi__box">
+            <span class="testi__q" aria-hidden="true">“</span>
+            <span class="testi__label" aria-hidden="true">Отзывы</span>
+            <blockquote><div class="rating-big"><b>4,0</b><span>932 оценки в 2ГИС</span></div><span class="stars" aria-hidden="true">★★★★☆</span></blockquote>
+          </div>
+          <div class="testi__meta"><span>Ноябрь 2026. Читайте отзывы и оставьте свой.</span><a href="https://2gis.ru/kemerovo/firm/70000001021984602" target="_blank" rel="noopener">2ГИС ↗</a></div>
+          <div class="btns" style="margin-top:28px"><a class="btn btn--ink" href="../03-dizajn-v2/otzyvy.html">Отзывы и анкета <span class="circ"><svg><use href="#i-r"/></svg></span></a></div>
+        </div>
+        <figure class="rv" style="margin:0;border-radius:var(--r);overflow:hidden;aspect-ratio:4/5"><img src="img/stok/vrach-konsultaciya.jpg" alt="" loading="lazy" style="width:100%;height:100%;object-fit:cover"></figure>
+      </div>
+    </div>
+  </section>
+
+  <section class="section section--mist" id="vrachi">
+    <div class="container">
+      <div class="section-head section-head--row rv"><div><span class="kicker">Врачи</span><h2>Врачи</h2><p class="lead">Образование, аккредитация и часы приёма каждого врача на странице врачей.</p></div><a class="btn btn--ink" href="../03-dizajn-v2/vrachi.html">Все врачи <span class="circ"><svg><use href="#i-r"/></svg></span></a></div>
+      <div class="docs-grid"><div class="doctor rv"><span class="doctor__av">БЭ</span><div><b>Бабенко Эдуард Александрович</b><span>Главный врач</span></div></div><div class="doctor rv"><span class="doctor__av">ПМ</span><div><b>Прокопович Марина Язиповна</b><span>Врач-терапевт</span></div></div><div class="doctor rv"><span class="doctor__av">ПВ</span><div><b>Плехова Валентина Витальевна</b><span>Врач-профпатолог, врач-терапевт</span></div></div><div class="doctor rv"><span class="doctor__av">ПИ</span><div><b>Панкова Ирина Дмитриевна</b><span>Врач-невролог</span></div></div><div class="doctor rv"><span class="doctor__av">КВ</span><div><b>Кулышев Вадим Олегович</b><span>Врач ультразвуковой и функциональной диагностики</span></div></div><div class="doctor rv"><span class="doctor__av">ПЕ</span><div><b>Платакова Е. С.</b><span>Врач-рентгенолог</span></div></div><div class="doctor rv"><span class="doctor__av">ХГ</span><div><b>Хренова Галина Ивановна</b><span>Врач — акушер-гинеколог</span></div></div><div class="doctor rv"><span class="doctor__av">ЯМ</span><div><b>Яценко Марина Аркадьевна</b><span>Врач-дерматовенеролог</span></div></div></div>
+    </div>
+  </section>
+</main>
+<footer class="footer">
+  <div class="container">
+    <div class="foot-grid">
+      <div class="foot-about">
+        <div class="foot-brand"><img src="img/logo-96.png" width="46" height="46" alt="">Авангард-Мед</div>
+        <p>Кемерово, пр. Кузнецкий, 103А, вход со двора поликлиники. Остановка «Хлебозавод».</p>
+        <p><a href="tel:+73842900068">+7 3842 90-00-68</a>, доб. 0 · <a href="mailto:amed142@mail.ru">amed142@mail.ru</a></p>
+        <p>Пн–пт: регистратура 8:00–17:00, врачебная комиссия 8:00–12:00, обед 12:00–13:00.</p>
+      </div>
+      <div><h4>Медосмотры</h4><ul>
+        <li><a href="../03-dizajn-v2/medosmotr-pri-prieme.html">Предварительный медосмотр</a></li>
+        <li><a href="../03-dizajn-v2/periodicheskij-medosmotr.html">Периодический медосмотр</a></li>
+        <li><a href="../03-dizajn-v2/sanitarnaya-knizhka.html">Санитарная книжка</a></li>
+        <li><a href="../03-dizajn-v2/medkomissiya-dlya-migrantov.html">Медкомиссия для мигрантов</a></li>
+        <li><a href="../03-dizajn-v2/organizaciyam.html">Организациям</a></li></ul></div>
+      <div><h4>Справки</h4><ul>
+        <li><a href="spravka-dlya-voditelej.html">Водительская справка</a></li>
+        <li><a href="../03-dizajn-v2/spravka-v-bassejn.html">Справка в бассейн</a></li>
+        <li><a href="../03-dizajn-v2/spravka-na-sorevnovaniya.html">Справка на соревнования</a></li>
+        <li><a href="../03-dizajn-v2/spravka-na-gossluzhbu.html">Справка на госслужбу</a></li>
+        <li><a href="../03-dizajn-v2/spravka-na-gostajnu.html">Справка на гостайну</a></li>
+        <li><a href="../03-dizajn-v2/spravka-dlya-sanatorno-kurortnoj-putevki.html">Справка для санаторно-курортной путёвки</a></li>
+        <li><a href="../03-dizajn-v2/sanatorno-kurortnaya-karta.html">Санаторно-курортная карта</a></li></ul></div>
+      <div><h4>Информация</h4><ul>
+        <li><a href="../03-dizajn-v2/svedeniya.html">Сведения о медицинской организации</a></li>
+        <li><a href="../03-dizajn-v2/pacientam.html">Пациентам: права, правила, оплата</a></li>
+        <li><a href="../03-dizajn-v2/ceny.html">Цены</a></li>
+        <li><a href="../03-dizajn-v2/vrachi.html">Врачи</a></li>
+        <li><a href="../03-dizajn-v2/otzyvy.html">Отзывы и анкета</a></li>
+        <li><a href="../03-dizajn-v2/politika.html">Политика обработки персональных данных</a></li>
+        <li><a href="../03-dizajn-v2/karta-sajta.html">Карта сайта</a></li>
+        <li><a href="../03-dizajn-v2/poisk.html">Поиск по сайту</a></li></ul></div>
+    </div>
+    <div class="footer__pills">
+      <a class="pill" href="tel:+73842900068">Позвонить</a>
+      <a class="pill" href="../03-dizajn-v2/kak-dobratsya.html">Как добраться</a>
+      <a class="pill" href="../03-dizajn-v2/otzyvy.html">Отзывы и анкета</a>
+      <a class="pill" href="https://2gis.ru/kemerovo/firm/70000001021984602" target="_blank" rel="noopener">2ГИС</a>
+    </div>
+    <p class="warn">Имеются противопоказания. Необходима консультация специалиста.</p>
+    <div class="footer__bottom">
+      <span>ООО «Медицинский профилактический центр «Авангард-Мед», ОГРН 1154205017010, ИНН 4205318095. Лицензия на медицинскую деятельность № Л041-01161-42/00324463. Услуги платные, по ОМС не оказываются. Входит в <a href="https://paharukova.github.io/prototipy/sanepidaudit-gk/versiya-9/">ГК «Санэпидаудит-Кузбасс»</a>.</span>
+    </div>
+  </div>
+</footer>
+<a class="up" href="#" aria-label="Наверх"><svg><use href="#i-r"/></svg></a>
+<nav class="action-bar" aria-label="Быстрая связь">
+  <a href="tel:+73842900068"><svg><use href="#i-phone"/></svg>Позвонить</a>
+  <a href="../03-dizajn-v2/kak-dobratsya.html"><svg><use href="#i-pin"/></svg>Как добраться</a>
+  <a class="main" href="spravki.html">Справки</a>
+</nav>
+<script src="js/av.js"></script>
+</body>
+</html>

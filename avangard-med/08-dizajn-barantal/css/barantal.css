@@ -1,0 +1,262 @@
+/* Вариант 08 «Барантал» (01.12.2026). Подключается ПОСЛЕ style.css, v2.css и listy.css из 03.
+   Идея референса алтай-барантал.рф: светлый тёплый фон, спокойные блоки, большие фото «видом»
+   на весь экран с текстом поверх, «лист на лист». Цвета — медицинские: молочный, глубокий синий,
+   приглушённый мятный. Шрифт один — Manrope, акцентное слово в заголовке выделено цветом.
+   Фото временные: вёрстка рассчитана и на неидеальные телефонные снимки (затемнение, cover). */
+
+:root{
+  --paper:#F5F1EA;        /* молочный тёплый фон */
+  --paper-2:#ECE6DA;      /* чуть темнее — для чередования блоков */
+  --card:#FFFFFF;
+  --line:#E4DDD0;
+  --line-2:#D2C9B8;
+  --ink:#15263A;          /* navy группы */
+  --ink-2:#4F5D70;
+  --night:#15263A;        /* тёмные блоки — тот же navy, без чёрного */
+  --night-2:#1D3250;
+  --glow:#8FE6D7;         /* мятный группы, приглушённый */
+  --glow-2:#B9D4F5;
+  --mint-soft:#DDF3EE;
+  --mint-ink:#1B7A6C;
+  --blue-soft:#E3EDF8;
+  --peek:40px;            /* насколько следующий лист заходит на большое фото */
+  --hdr:76px;             /* высота шапки, уточняет barantal.js */
+  --rr:clamp(18px,1.8vw,26px);
+}
+body.bh{background:var(--paper)}
+
+/* акцентное слово в заголовке: цвет вместо курсива */
+em.ac{font-style:normal;color:var(--blue)}
+.bh-view em.ac,.route-dark em.ac{color:var(--glow)}
+
+/* шапка — белая «таблетка» поверх фото (как в 03) */
+.bh header.top .wrap{background:rgba(255,255,255,.86)}
+
+/* ================= большие фото «видом» ================= */
+.bh-hero,.bh-view{position:relative;isolation:isolate;overflow:hidden;color:#fff;background:var(--night);display:flex;align-items:flex-end;
+  height:100vh;height:100svh;min-height:520px}
+.bh-bg{position:absolute;inset:0;z-index:-2;width:100%;height:100%;object-fit:cover}
+.bh-shade{position:absolute;inset:0;z-index:-1;pointer-events:none}
+.bh-in{position:relative;width:100%}
+
+/* первый экран заходит под шапку, фото начинается от верха окна */
+.bh .lst.bh-l1{margin-top:calc(var(--hdr) * -1)}
+.bh-hero .bh-bg{object-position:64% 38%}
+.bh-hero .bh-shade{background:
+  linear-gradient(90deg,rgba(14,29,48,.86) 0%,rgba(14,29,48,.62) 34%,rgba(14,29,48,.12) 62%,rgba(14,29,48,0) 78%),
+  linear-gradient(0deg,rgba(14,29,48,.5) 0%,rgba(14,29,48,0) 40%)}
+.bh-hero .bh-in{padding-top:calc(var(--hdr) + 20px);padding-bottom:calc(var(--peek) + clamp(26px,6vh,72px))}
+.bh-text{max-width:640px}
+.bh-chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:clamp(14px,2.6vh,26px)}
+.bh-chips .x-chip{margin:0;background:rgba(255,255,255,.12);border-color:rgba(255,255,255,.22);color:#EEF3F8}
+.bh-chips .x-chip svg.i{color:var(--glow)}
+.bh-hero h1{color:#fff;font-size:clamp(2.4rem,min(5.4vw,9.2vh),4.6rem);line-height:1;letter-spacing:-.04em;font-weight:750;margin:0 0 .4em}
+.bh-hero h1 .ln{display:inline}
+.bh-hero h1 .tone>span{color:var(--glow)}
+.bh-hero .lead{color:#E2E9F1;font-size:clamp(1rem,min(1.3vw,2.6vh),1.18rem);line-height:1.5;max-width:34em;margin:0 0 clamp(18px,3vh,30px)}
+.bh-hero .btns{margin:0;gap:10px}
+.bh-hero .btn-glow{background:var(--glow);color:var(--ink);box-shadow:0 12px 30px -14px rgba(143,230,215,.8)}
+.bh-hero .btn-glow:hover{background:#B5F0E6;color:var(--ink)}
+
+/* «Медосмотры сотрудников для организаций» */
+.bh-view-org .bh-bg{object-position:40% 35%}
+.bh-view-org .bh-shade{background:
+  linear-gradient(0deg,rgba(14,29,48,.94) 0%,rgba(14,29,48,.82) 26%,rgba(14,29,48,.4) 50%,rgba(14,29,48,0) 72%),
+  linear-gradient(90deg,rgba(14,29,48,.45),rgba(14,29,48,0) 60%)}
+.bh-view .bh-in{padding-bottom:calc(var(--peek) + clamp(30px,7vh,80px))}
+.bh-view .s-head{display:flex;align-items:flex-end;justify-content:space-between;gap:24px;flex-wrap:wrap;margin:0}
+.bh-view .s-head h2{color:#fff;font-size:clamp(2.1rem,4.4vw,3.8rem);line-height:1.02;max-width:13em}
+.bh-view .s-head p{color:#F1F5F9;max-width:32em;text-shadow:0 1px 14px rgba(8,18,32,.55)}
+.bh-view .s-head .more{color:#fff;font-weight:700}
+.bh-view .s-head .more .ar{background:#fff;color:var(--ink)}
+
+/* ================= листы, которые наезжают ================= */
+.lst-on .bh .lst-sheet,.lst-on .lst-sheet{background:var(--paper)}
+.lst-on .bh-l1 .lst-sheet,.lst-on .bh-l2 .lst-sheet{margin-top:calc(var(--peek) * -1);padding-top:clamp(20px,2.4vw,34px)}
+.lst-on .bh-l3 .lst-sheet{margin-top:0}
+.lst-dim{background:#0E1D30}
+.bh-l1 .lst-pin,.bh-l2 .lst-pin{background:var(--night)}
+html:not(.lst-on) .bh-l1 .lst-sheet,html:not(.lst-on) .bh-l2 .lst-sheet{padding-top:clamp(28px,3vw,40px)}
+
+/* ================= три способа: карточки с фото ================= */
+.bh-doors{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,1.6vw,20px);padding-top:clamp(8px,1vw,14px)}
+@media (max-width:860px){.bh-doors{grid-template-columns:1fr}}
+html[data-fs] .bh-doors{grid-template-columns:1fr}
+.bh .door{--dp:clamp(20px,2vw,28px);padding:0 var(--dp) var(--dp);background:var(--card);color:var(--ink);border-radius:var(--rr);box-shadow:0 1px 2px rgba(21,38,58,.05),0 18px 40px -26px rgba(21,38,58,.4)}
+.bh .door:hover{transform:translateY(-4px)}
+.d-ph{display:block;margin:0 calc(var(--dp) * -1) 4px;aspect-ratio:16/8;overflow:hidden;background:var(--paper-2)}
+.d-ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.bh .door:hover .d-ph img{transform:scale(1.04)}
+.bh .door svg.i.big{position:absolute;top:14px;left:14px;width:26px;height:26px;padding:10px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--blue);box-shadow:0 6px 16px -8px rgba(21,38,58,.5)}
+.bh .door h2.h3{font-size:clamp(1.3rem,1.9vw,1.65rem);margin-top:8px}
+.bh .door p{color:var(--ink-2);font-size:.98rem;line-height:1.5}
+.bh .door .go{padding-top:6px;color:var(--ink);margin-top:auto}
+.bh .door.dark{background:var(--card);color:var(--ink)}
+.bh .door.dark p{color:var(--ink-2)}
+.bh .door.dark svg.i.big{background:rgba(255,255,255,.94);color:var(--blue)}
+.bh .door.dark .ar{background:var(--ink);color:#fff}
+.bh .door.spot::before,.bh .door.dark.spot::before{display:none}
+
+/* цифры */
+.bh .stat{border:0;box-shadow:0 1px 2px rgba(21,38,58,.04)}
+.bh .stat.accent{background:var(--ink)}
+.bh .stat.accent .ar{background:var(--glow)}
+
+/* ================= врачи и исследования (лента карточек с фото) ================= */
+.bh-vrachi{padding:clamp(40px,6vw,80px) 0 0}
+.bh-eyebrow{margin:0 0 16px;font-size:.8125rem;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--mint-ink)}
+.vr-row{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:clamp(10px,1.2vw,16px)}
+.vr-card{position:relative;overflow:hidden;border-radius:var(--rr);aspect-ratio:4/5;background:var(--paper-2);max-height:calc(100vh - 300px);width:100%}
+.vr-card img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
+.vr-card:hover img{transform:scale(1.05)}
+.vr-card::after{content:"";position:absolute;inset:auto 0 0;height:55%;background:linear-gradient(0deg,rgba(14,29,48,.78),rgba(14,29,48,0))}
+.vr-card span{position:absolute;left:16px;right:16px;bottom:14px;z-index:1;color:#fff;font-weight:700;font-size:1.02rem;line-height:1.25}
+.vr-more{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.vr-more li{background:var(--card);border-radius:999px;padding:7px 14px;font-size:.92rem;font-weight:600;color:var(--ink-2)}
+
+/* ================= «Что нужно оформить?» — светлая карточка, компактные строки ================= */
+.bh .band3{background:var(--card);margin:clamp(36px,5vw,64px) clamp(8px,1.4vw,18px) 0;padding:clamp(30px,4.4vh,56px) 0;border-radius:clamp(26px,3vw,44px);box-shadow:0 1px 2px rgba(21,38,58,.04)}
+.bh .band3::before,.bh .band3::after{display:none}
+.bh .b3-head{margin-bottom:clamp(16px,2.6vh,30px)}
+.bh .b3-head h2{font-size:clamp(1.9rem,3.6vw,3rem)}
+.bh .b3-h{color:var(--mint-ink);border-color:var(--line)}
+.bh .b3-w{border-color:var(--line)}
+.bh .b3-row{grid-template-columns:44px minmax(0,1fr);gap:2px 14px;padding:11px 10px;margin-inline:-10px}
+.bh .b3-row:hover{background:var(--paper)}
+.bh .b3-ic{width:44px;height:44px;grid-row:1/3;background:var(--mint-soft);box-shadow:none}
+.bh .b3-ic svg.i{width:22px;height:22px}
+.bh .b3-row:hover .b3-ic{background:var(--ink);color:var(--glow)}
+.bh .b3-name{grid-column:2;font-size:clamp(16px,1.2vw,18px);line-height:1.3;padding-right:4px}
+.bh .b3-price{grid-column:2;grid-row:2;text-align:left;font-size:15px;font-weight:800;color:var(--blue-deep)}
+.bh .b3-ar{display:none}
+.bh .b3-rt{left:auto;right:4px;bottom:13px;color:var(--mint-ink)}
+@media (min-width:1280px){
+  .bh .board3{grid-template-columns:minmax(0,1.18fr) minmax(0,2fr);gap:clamp(24px,3vw,48px)}
+  .bh .b3-col+.b3-col{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);column-gap:clamp(20px,2.4vw,36px);align-content:start}
+  .bh .b3-col+.b3-col .b3-h{grid-column:1/-1}
+}
+@media (max-width:640px){
+  .bh .b3-row{padding:12px 8px 34px}
+  .bh .b3-rt{left:66px;right:auto;bottom:11px}
+}
+
+/* ================= организации: шаги — листом поверх фото ================= */
+.bh .bh-org{padding-top:clamp(8px,1vw,14px)}
+.bh .og-step{border-radius:var(--rr);box-shadow:0 1px 2px rgba(21,38,58,.04)}
+.bh .og-n{background:var(--mint-soft);color:var(--mint-ink);border-radius:50%}
+
+/* ================= маршрут: тёмный, фон — фото коридора под синей вуалью ================= */
+.bh .route-dark{background:var(--night);padding:clamp(26px,4.4vh,64px) 0}
+.bh-route .bh-bg{opacity:.2;filter:grayscale(.4)}
+.bh .route-dark .x-grid{display:none}
+.bh .route-dark .rd-head{margin-bottom:clamp(20px,3.6vh,48px)}
+.bh .route-dark .rd-head h2{font-size:clamp(1.8rem,3.2vw,2.7rem)}
+.bh .route-dark .rd-head p{margin:.25em 0;font-size:.98rem}
+.bh .steps .where{margin-bottom:4px}
+.bh .steps h3{margin-bottom:6px}
+.bh .steps p{font-size:.9rem}
+.bh .steps h3{font-size:1.08rem}
+.bh ol.steps li{background:rgba(255,255,255,.06);padding:16px 16px 18px}
+.bh ol.steps{padding-top:66px}
+.bh ol.steps li .node{top:-66px;width:46px;height:46px}
+.bh ol.steps::before,.bh ol.steps::after{top:22px}
+.bh ol.steps li::before{top:-20px;height:20px;left:38px}
+.bh .route-dark .rd-foot{margin-top:clamp(12px,2vh,24px)}
+.bh .route-dark .callout.glass{padding:14px 18px}
+.bh .route-dark .need-box{padding:14px 18px}
+
+/* ================= остальные блоки: чередуем светлые фоны ================= */
+.bh section.s{padding:clamp(36px,6vh,72px) 0}
+.bh section.s.tight{padding-top:0}
+.bh .s-head{margin-bottom:clamp(16px,3vh,32px)}
+.bh .s-head h2{font-size:clamp(1.9rem,3.6vw,3rem)}
+.bh .s-head p{margin-top:.35em}
+.bh .podbor{padding-bottom:0}
+.bh .pb{padding:clamp(18px,2.6vw,36px);border-radius:clamp(22px,2.4vw,32px);box-shadow:0 1px 2px rgba(21,38,58,.04),0 24px 50px -34px rgba(21,38,58,.4)}
+.bh .pb-opt{background:var(--paper);padding:13px 16px}
+.bh .pb-opt:hover{background:var(--mint-soft)}
+
+/* как нас найти: карта ниже окна не уходит, справа — две колонки */
+.bh .find-plain{background:var(--paper-2);margin:clamp(36px,5vw,64px) clamp(8px,1.4vw,18px) 0;border-radius:clamp(26px,3vw,44px)}
+.bh .find .map,.bh .find .info{border-radius:var(--rr)}
+@media (min-width:1100px){
+  .bh .find{grid-template-columns:minmax(0,.85fr) minmax(0,1.35fr);align-items:stretch}
+  .bh .find .map{height:min(500px,calc(100vh - 230px));min-height:400px}
+  .bh .find .map>img.karta{height:100%;object-fit:cover;object-position:left 45%}
+  .bh .find .info{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);column-gap:clamp(20px,2.4vw,36px);row-gap:16px;align-content:start}
+  .bh .find .info dl.kv{grid-column:1;grid-row:1;margin:0}
+  .bh .find .info .btns{grid-column:1;grid-row:2;align-self:end;margin:0;flex-direction:column;align-items:stretch}
+  .bh .find .info .today-in{grid-column:2;grid-row:1/3;border-top:0;border-left:1px solid var(--line);padding:0 0 0 clamp(20px,2.4vw,36px)}
+  .bh .find .info .today-in .status.big{padding-top:0}
+}
+
+/* цены: белые карточки на молочном фоне вместо тёмных на цветном */
+.bh .prices3{background:none;margin:0}
+.bh .prices3 .pc{background:var(--card);color:var(--ink);box-shadow:0 1px 2px rgba(21,38,58,.04),0 18px 40px -30px rgba(21,38,58,.4);border-radius:var(--rr);padding:clamp(18px,2vw,24px);gap:10px}
+.bh .prices3 .pc:hover{color:var(--ink)}
+.bh .prices3 .pc-ic{background:var(--mint-soft);color:var(--mint-ink)}
+.bh .prices3 .pc:hover .pc-ic{background:var(--ink);color:var(--glow)}
+.bh .prices3 .pc-price{color:var(--blue-deep);font-size:clamp(1.4rem,2vw,1.7rem)}
+.bh .prices3 .pc-go{color:var(--ink-2)}
+@media (min-width:601px){
+  .bh .prices3 .pc{display:grid;grid-template-columns:44px minmax(0,1fr);column-gap:16px;row-gap:8px;align-content:start}
+  .bh .prices3 .pc-ic{grid-row:1/4;width:44px;height:44px}
+  .bh .prices3 .pc-name{min-height:2.6em}
+  .bh .prices3 .pc-price{margin:0}
+}
+.bh .doc{border-radius:var(--rr)}
+.bh .doc .ph{background:var(--mint-soft);color:var(--mint-ink)}
+.bh .rate{background:var(--card);color:var(--ink)}
+.bh .rate .big{color:var(--blue)}
+.bh .rate .btn-line{background:var(--paper)}
+.bh .s-head p{color:var(--ink-2)}
+.bh footer.foot{background:var(--night)}
+
+/* ================= телефон и планшет ================= */
+@media (max-width:980px){
+  .vr-row{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gap) * -1);padding:0 var(--gap) 6px;scrollbar-width:none}
+  .vr-row::-webkit-scrollbar{display:none}
+  .vr-card{flex:0 0 min(60vw,240px);scroll-snap-align:start;max-height:none}
+}
+@media (max-width:720px){
+  :root{--peek:28px}
+  .bh-hero .bh-bg{object-position:70% 50%}
+  .bh-hero .bh-shade{background:linear-gradient(0deg,rgba(14,29,48,.92) 0%,rgba(14,29,48,.72) 45%,rgba(14,29,48,.15) 75%,rgba(14,29,48,.05) 100%)}
+  .bh-hero h1{font-size:clamp(2.1rem,10vw,2.8rem)}
+  .bh-hero .lead{font-size:.98rem}
+  .bh-hero .btns .btn{width:100%}
+  .bh-hero .bh-in{padding-bottom:calc(var(--peek) + 92px + env(safe-area-inset-bottom,0px))}
+  .bh-view .bh-in{padding-bottom:calc(var(--peek) + 96px)}
+  .bh-chips{gap:6px}
+  .bh-chips .x-chip{font-size:.8125rem;padding:6px 12px 6px 9px}
+  .bh-view-org .bh-bg{object-position:30% 40%}
+  .bh-view .s-head h2{font-size:clamp(1.9rem,8.6vw,2.5rem)}
+  .d-ph{aspect-ratio:16/9}
+}
+
+/* ================= для слабовидящих и без картинок ================= */
+html[data-scheme] .bh-hero,html[data-scheme] .bh-view{background:var(--paper)!important;color:var(--ink)!important;height:auto;min-height:0}
+html[data-scheme] .bh-hero *,html[data-scheme] .bh-view *{color:var(--ink)!important}
+html[data-scheme] .bh-bg,html[data-scheme] .bh-shade,html[data-img="off"] .bh-bg,html[data-img="off"] .bh-shade{display:none}
+html[data-img="off"] .d-ph,html[data-img="off"] .vr-card img{display:none}
+html[data-img="off"] .vr-card{aspect-ratio:auto;padding:40px 0 0}
+html[data-scheme] .vr-card span,html[data-img="off"] .vr-card span{position:static;display:block;padding:14px;color:var(--ink)}
+html[data-scheme] .vr-card::after,html[data-img="off"] .vr-card::after{display:none}
+html[data-scheme] .bh .lst.bh-l1,html[data-img="off"] .bh .lst.bh-l1{margin-top:0}
+html[data-scheme] .bh-hero .bh-in,html[data-img="off"] .bh-hero .bh-in{padding-top:40px}
+
+/* ================= 01.12.2026, просьба Татьяны: без скруглений, всё прямоугольное ================= */
+/* как у Барантала: листы ровные, без скруглённых углов и без «уменьшения» картинки под ними */
+:root{--r-lg:0;--r-md:0;--r-sm:0;--rr:0}
+body.bh *,body.bh *::before,body.bh *::after{border-radius:0!important}
+/* круглыми остаются только маленькие круглые значки: стрелки, точки, номера шагов */
+body.bh .ar,body.bh .dot,body.bh .steps .node,body.bh .track .now,body.bh .pin i,body.bh .pin i::after{border-radius:50%!important}
+
+.lst-on .bh-l1 .lst-pin,.lst-on .bh-l2 .lst-pin,.lst-on .bh-l3 .lst-pin{transform:none}
+.lst-on .lst-sheet{box-shadow:0 -18px 40px -24px rgba(10,22,38,.35)}
+
+/* блоки во всю ширину, без «рамок» по бокам */
+.bh .band3,.bh .find-plain,.bh .route-dark,.bh footer.foot,.bh .prices3{margin-left:0;margin-right:0}
+.bh header.top{padding-top:0}
+.bh header.top .wrap{width:100%;max-width:none;padding:0 clamp(16px,3vw,40px);border-left:0;border-right:0;border-top:0;box-shadow:0 1px 0 rgba(21,38,58,.08)}
+html.scrolled .bh header.top .wrap,.bh.scrolled header.top .wrap{box-shadow:0 1px 0 rgba(21,38,58,.1),0 10px 24px -18px rgba(21,38,58,.4)}
