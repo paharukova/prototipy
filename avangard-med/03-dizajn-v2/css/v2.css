@@ -643,3 +643,18 @@ html[data-fs] .doors-float.doors3{grid-template-columns:1fr}
 @media (max-width:980px){.og-steps{grid-template-columns:1fr 1fr}.og-step::after{display:none}}
 @media (max-width:560px){.og-steps{grid-template-columns:1fr}}
 html[data-scheme] .og-step{background:var(--paper);border:2px solid var(--ink);box-shadow:none}
+
+/* --- 02.12.2026: первый экран легче — нет бегущей строки врачей, подсказки и надписи на фоне;
+       на компьютере линия ЭКГ идёт между текстом и кнопками (кнопки опущены ниже), сердце стоит на линии справа --- */
+@media (min-width:981px){
+  .x-hero-ekg .btns{margin-top:clamp(84px,14vh,124px)}
+  .x-hero-ekg>.wrap{padding-bottom:calc(var(--ov) + 40px)}
+  .x-hero-ekg .ekg-anchor{max-height:62vh;aspect-ratio:auto;height:min(420px,52vh)}
+}
+@media (min-width:981px) and (max-height:700px){
+  .x-hero-ekg>.wrap{padding-bottom:calc(var(--ov) + 28px)}
+  .x-hero-ekg .btns{margin-top:clamp(72px,13vh,96px)}
+}
+@media (max-width:980px){
+  .x-hero-ekg>.wrap{padding-bottom:150px}
+}

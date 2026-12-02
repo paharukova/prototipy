@@ -13,6 +13,7 @@
 </head>
 <body>
 <svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="i-eye" viewBox="0 0 24 24"><path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12Z M12 15a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-r" viewBox="0 0 24 24"><path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"/></symbol>
 <symbol id="i-phone" viewBox="0 0 24 24"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
 <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21Z M12 12.5a3 3 0 1 0 0-6 3 3 0 0 0 0 6Z" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linejoin="round"/></symbol>
@@ -29,23 +30,15 @@
 <div class="proto-bar">Прототип сайта «Авангард-Мед». <span class="need">жёлтые</span> — данных пока нет, спросим у клиента.</div>
 <header class="site-head">
   <div class="container">
-    <div class="utility">
-      <span class="utility__hours">Пн–пт: регистратура 8:00–17:00, врачи 8:00–12:00</span>
-      <span class="utility__links">
-        <button type="button" data-soon="Версию для слабовидящих перенесём из дизайна 03, когда выберем стиль">Версия для слабовидящих</button>
-        <a href="../03-dizajn-v2/svedeniya.html">Сведения о медицинской организации</a>
-        <a href="../03-dizajn-v2/pacientam.html">Пациентам</a>
-      </span>
-      <a class="utility__ph" href="tel:+73842900068"><svg><use href="#i-phone"/></svg>+7 3842 90-00-68 доб. 0</a>
-    </div>
     <div class="headbar">
       <a class="brand" href="index.html"><img src="img/logo-96.png" width="46" height="46" alt="Логотип «Авангард-Мед»"><span><b>Авангард-Мед</b><small>медицинский профилактический центр</small></span></a>
-      <nav class="nav" aria-label="Главное меню"><a href="../03-dizajn-v2/medosmotry.html">Медосмотры</a><a href="spravki.html" aria-current="page">Справки</a><a href="../03-dizajn-v2/organizaciyam.html">Организациям</a><a href="../03-dizajn-v2/ceny.html">Цены</a><a href="../03-dizajn-v2/vrachi.html">Врачи</a><a href="../03-dizajn-v2/kak-dobratsya.html">Как добраться</a></nav>
+      <nav class="nav" aria-label="Главное меню"><a href="../03-dizajn-v2/medosmotry.html">Медосмотры</a><a href="../03-dizajn-v2/organizaciyam.html">Организациям</a><a href="spravki.html" aria-current="page">Справки</a><a href="../03-dizajn-v2/ceny.html">Цены</a><a href="../03-dizajn-v2/vrachi.html">Врачи</a><a href="../03-dizajn-v2/kak-dobratsya.html">Как добраться</a></nav>
+      <button type="button" class="eye-btn" aria-label="Версия для слабовидящих" title="Версия для слабовидящих" data-soon="Версию для слабовидящих перенесём из дизайна 03, когда выберем стиль"><svg><use href="#i-eye"/></svg></button>
       <a class="btn" href="tel:+73842900068">Позвонить <span class="circ"><svg><use href="#i-phone"/></svg></span></a>
       <button class="burger" aria-label="Открыть меню" aria-expanded="false"><span></span><span></span><span></span></button>
     </div>
   </div>
-  <nav class="mobile-menu" aria-label="Меню"><a href="../03-dizajn-v2/medosmotry.html">Медосмотры</a><a href="spravki.html" aria-current="page">Справки</a><a href="../03-dizajn-v2/organizaciyam.html">Организациям</a><a href="../03-dizajn-v2/ceny.html">Цены</a><a href="../03-dizajn-v2/vrachi.html">Врачи</a><a href="../03-dizajn-v2/kak-dobratsya.html">Как добраться</a><a href="../03-dizajn-v2/pacientam.html">Пациентам</a><a href="../03-dizajn-v2/svedeniya.html">Сведения о медицинской организации</a><a href="tel:+73842900068">+7 3842 90-00-68 доб. 0</a></nav>
+  <nav class="mobile-menu" aria-label="Меню"><a href="../03-dizajn-v2/medosmotry.html">Медосмотры</a><a href="../03-dizajn-v2/organizaciyam.html">Организациям</a><a href="spravki.html" aria-current="page">Справки</a><a href="../03-dizajn-v2/ceny.html">Цены</a><a href="../03-dizajn-v2/vrachi.html">Врачи</a><a href="../03-dizajn-v2/kak-dobratsya.html">Как добраться</a><a href="../03-dizajn-v2/pacientam.html">Пациентам</a><a href="../03-dizajn-v2/svedeniya.html">Сведения о медицинской организации</a><a href="tel:+73842900068">+7 3842 90-00-68 доб. 0</a></nav>
 </header>
 <main>
 
@@ -146,7 +139,7 @@
 <nav class="action-bar" aria-label="Быстрая связь">
   <a href="tel:+73842900068"><svg><use href="#i-phone"/></svg>Позвонить</a>
   <a href="../03-dizajn-v2/kak-dobratsya.html"><svg><use href="#i-pin"/></svg>Как добраться</a>
-  <a class="main" href="spravki.html">Справки</a>
+  <a class="main" href="../03-dizajn-v2/medosmotry.html">Медосмотры</a>
 </nav>
 <script src="js/av.js"></script>
 </body>

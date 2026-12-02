@@ -110,12 +110,20 @@
       W = r.width; H = r.height; cv.width = W * DPR; cv.height = H * DPR; cv.style.width = W + 'px'; cv.style.height = H + 'px';
       var S = Math.min(a.width, a.height); sc = S / 800;
       ox = a.left - r.left + (a.width - S) / 2; oy = a.top - r.top + (a.height - S) / 2;
-      // линия ЭКГ идёт ниже кнопок и выше бегущей строки: сдвигаем сердце так, чтобы его кончик был там
-      var bt = eh.querySelector('.btns'), tk = eh.querySelector('.x-ticker'), tx = eh.querySelector('.x-text');
-      var want = oy + 700 * sc;
-      if (bt) want = Math.max(want, bt.getBoundingClientRect().bottom - r.top + 44);
-      if (tk) want = Math.min(want, tk.getBoundingClientRect().top - r.top - 26);
-      oy += want - (oy + 700 * sc);
+      var bt = eh.querySelector('.btns'), tk = eh.querySelector('.x-ticker'), tx = eh.querySelector('.x-text'), ld = eh.querySelector('.lead');
+      if (innerWidth > 980 && ld && bt) {
+        // 02.12: на компьютере линия ЭКГ идёт между текстом и кнопками, сердце стоит на ней справа
+        var base0 = (ld.getBoundingClientRect().bottom + bt.getBoundingClientRect().top) / 2 - r.top;
+        var hr = eh.querySelector('.x-chip-hours'), topLim = (hr ? hr.getBoundingClientRect().bottom - r.top : 40) + 22;
+        sc = Math.max(.2, Math.min(sc, (base0 - topLim) / 600)); // верх сердца (с запасом на удар и свечение) — ниже плашки «Открыто»
+        ox = a.left - r.left + (a.width - 800 * sc) / 2; oy = base0 - 700 * sc;
+      } else {
+        // телефон: линия идёт ниже кнопок, сердце под текстом
+        var want = oy + 700 * sc;
+        if (bt) want = Math.max(want, bt.getBoundingClientRect().bottom - r.top + 44);
+        if (tk) want = Math.min(want, tk.getBoundingClientRect().top - r.top - 26);
+        oy += want - (oy + 700 * sc);
+      }
       var T = function (p) { return [ox + p[0] * sc, oy + p[1] * sc]; };
       var tip = T([400, 700]), base = tip[1], amp = Math.max(46, 110 * sc), per = Math.max(150, 300 * sc);
       var textR = tx ? tx.getBoundingClientRect().right - r.left : 0;
@@ -250,6 +258,8 @@
     function start() { if (!running) { running = true; requestAnimationFrame(frame); } }
     build(); t0 = performance.now(); start();
     addEventListener('resize', function () { build(); if (reduce) start(); });
+    // шрифт догружается позже и сдвигает текст — пересчитать, где идёт линия
+    if (document.fonts && document.fonts.ready) document.fonts.ready.then(function () { build(); if (reduce) start(); });
     eh.addEventListener('pointermove', function (e) { var r = eh.getBoundingClientRect(); mouse = [e.clientX - r.left, e.clientY - r.top]; });
     eh.addEventListener('pointerleave', function () { mouse = null; });
     eh.addEventListener('click', function (e) { if (!e.target.closest('a,button')) { beatAt = performance.now(); rings.push(beatAt); } });
