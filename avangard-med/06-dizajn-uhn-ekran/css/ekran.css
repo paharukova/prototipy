@@ -246,3 +246,48 @@ h2 { font-size: clamp(28px, min(3.2vw, 6.2vh), 44px); }
   .hero--home .tile { width: 100%; }
   .facts-band .facts__card { grid-template-columns: 1fr; padding: 22px; }
 }
+
+/* ===== 02.12.2026 (вечер): фото без обрезанных лиц, карта со входом, отзывы без фото ===== */
+/* «Что нужно оформить?»: фото выше, кадр по лицам — блок может быть чуть выше экрана */
+#uslugi .dcard__img { height: clamp(200px, 32vh, 280px); }
+#uslugi .cross--2 > :nth-child(1) .dcard__img img { object-position: 50% 8%; }   /* врач и пациент со снимком */
+#uslugi .cross--2 > :nth-child(2) .dcard__img img { object-position: 60% 62%; }  /* окулист у таблицы */
+/* «Три способа»: лица целиком */
+.way .dcard__img { height: clamp(180px, 30vh, 260px); }
+.way:nth-child(1) .dcard__img img { object-position: 50% 30%; }
+.way:nth-child(2) .dcard__img img, .way:nth-child(3) .dcard__img img { object-position: 50% 25%; }
+/* «Приходите к 8:00»: врач справа от плашки */
+.photo-cta__bg img { object-position: 70% 40%; }
+
+/* «Как нас найти»: карта проезда + фото крылечка с пометкой «Вход здесь» (как в варианте 03) */
+#kak-najti .find { grid-template-columns: 1fr 1.25fr; }
+.find__map { position: relative; min-height: 440px; border-radius: var(--r); overflow: hidden; box-shadow: var(--shadow); background: #EEF1F6; }
+.find__map > img.karta { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 15% 55%; }
+.vhod-card { position: absolute; right: 14px; bottom: 14px; width: min(330px, 60%); margin: 0; padding: 6px 6px 10px; background: #fff; border-radius: 14px; box-shadow: 0 18px 40px -18px rgba(10,20,51,.55); }
+.vhod-card__img { position: relative; border-radius: 10px; overflow: hidden; }
+.vhod-card__img img { display: block; width: 100%; height: auto; aspect-ratio: 4 / 3; object-fit: cover; }
+.vhod-pin { position: absolute; transform: translate(-50%, -100%); display: flex; flex-direction: column; align-items: center; gap: 4px; pointer-events: none; }
+.vhod-pin b { padding: 5px 10px; border-radius: 8px; background: var(--ink); color: #fff; font-size: 13px; white-space: nowrap; }
+.vhod-pin i { width: 10px; height: 10px; border-radius: 50%; background: #fff; box-shadow: 0 0 0 3px var(--ink); }
+.vhod-card figcaption { padding: 8px 6px 0; font-size: 13.5px; line-height: 1.35; color: var(--ink); }
+
+/* Отзывы: фото убрано, плашка с оценкой на всю ширину */
+#otzyvy .testi__wrap { grid-template-columns: 1fr; }
+#otzyvy .testi { max-width: none; }
+#otzyvy .testi__meta { margin-right: 0; }
+
+@media (max-width: 1000px) {
+  #kak-najti .find { grid-template-columns: 1fr; }
+  .find__map { min-height: 460px; }
+}
+@media (max-width: 640px) {
+  .find__map { min-height: 520px; }
+  .vhod-card { left: 10px; right: 10px; width: auto; bottom: 10px; }
+  #uslugi .dcard__img { height: 190px; }
+}
+/* телефон: фото входа под картой, чтобы не закрывало стрелку и дом 103 */
+@media (max-width: 640px) {
+  .find__map { min-height: 0; }
+  .find__map > img.karta { position: static; height: 300px; object-position: 0% 55%; }
+  .vhod-card { position: static; width: auto; margin: 8px; box-shadow: none; }
+}
