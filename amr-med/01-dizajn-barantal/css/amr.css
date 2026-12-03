@@ -1,0 +1,111 @@
+/* АМР-Мед, вариант «Барантал» (03.12.2026). Подключается ПОСЛЕДНИМ, после barantal.css из Авангард-Мед.
+   Вёрстка та же, что у Авангарда, цвет свой: зелёный из логотипа АМР-Мед вместо синего. */
+
+:root{
+  --ink:#14302A;          /* тёмно-зелёный: текст */
+  --ink-2:#4A5D57;
+  --night:#12302A;        /* тёмные блоки */
+  --night-2:#1A4037;
+  --blue:#1E8A57;         /* зелёный логотипа: кнопки и акценты */
+  --blue-deep:#16704A;
+  --blue-soft:#E2F2E9;
+  --glow:#A6EBBE;         /* светло-зелёный на тёмном */
+  --glow-2:#CDEFD9;
+  --mint-soft:#E0F1E6;
+  --mint-ink:#1B7A4B;
+}
+.btn-blue{box-shadow:0 10px 24px -12px rgba(30,138,87,.75)}
+.bh-hero .btn-glow{box-shadow:0 12px 30px -14px rgba(166,235,190,.8)}
+.bh-hero .btn-glow:hover{background:#C3F3D3}
+.lst-dim{background:#0C231E}
+
+/* затемнения на фото — зелёно-тёмные вместо синих */
+.bh-hero .bh-bg{object-position:72% 40%}
+.bh-hero .bh-shade{background:
+  linear-gradient(90deg,rgba(10,34,28,.9) 0%,rgba(10,34,28,.7) 34%,rgba(10,34,28,.18) 60%,rgba(10,34,28,0) 76%),
+  linear-gradient(0deg,rgba(10,34,28,.5) 0%,rgba(10,34,28,0) 40%)}
+.bh-view-org .bh-bg{object-position:50% 60%}
+.bh-view-org .bh-shade{background:
+  linear-gradient(0deg,rgba(10,34,28,.95) 0%,rgba(10,34,28,.8) 28%,rgba(10,34,28,.35) 52%,rgba(10,34,28,0) 74%),
+  linear-gradient(90deg,rgba(10,34,28,.45),rgba(10,34,28,0) 60%)}
+.vr-card::after{background:linear-gradient(0deg,rgba(10,34,28,.85),rgba(10,34,28,0))}
+.bh-route .bh-bg{opacity:.16}
+.d-ph img.top{object-position:50% 20%}
+
+/* лента «Кто выпускает в рейс»: имя и должность */
+.vr-card span b{display:block;font-size:1.02rem}
+.vr-card span small{display:block;font-weight:500;font-size:.86rem;opacity:.9;margin-top:2px}
+.vr-card img{object-position:50% 18%}
+
+/* штрафы */
+.fines{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px);margin-top:clamp(14px,2vh,24px)}
+.fine{background:var(--card);padding:clamp(18px,2vw,26px);border-top:4px solid #C8553D}
+.fine b{display:block;font-size:clamp(1.7rem,3vw,2.4rem);letter-spacing:-.03em;line-height:1.05;color:#A23B26}
+.fine span{display:block;margin-top:6px;color:var(--ink-2)}
+.fines-note{margin-top:12px;color:var(--ink-2);font-size:.92rem}
+@media (max-width:720px){.fines{grid-template-columns:1fr}}
+
+/* география */
+.regions{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(10px,1.4vw,18px)}
+.region{background:var(--card);padding:clamp(18px,2vw,26px)}
+.region .where{font-size:.8125rem;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--mint-ink)}
+.region h3{margin:.35em 0 .3em;font-size:1.15rem}
+.region p{margin:0;color:var(--ink-2)}
+@media (max-width:860px){.regions{grid-template-columns:1fr}}
+
+/* благодарственные письма */
+.letters{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:clamp(10px,1.2vw,16px)}
+.letters a{display:block;background:var(--card);padding:10px;color:var(--ink);text-decoration:none;height:100%;box-shadow:0 1px 2px rgba(20,48,42,.05)}
+.letters img{width:100%;aspect-ratio:3/4;object-fit:cover;object-position:top;display:block;transition:transform .6s var(--ease)}
+.letters a:hover img{transform:scale(1.03)}
+.letters span{display:block;font-size:.88rem;font-weight:700;line-height:1.3;margin-top:10px}
+@media (max-width:1100px){.letters{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:560px){.letters{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;margin-inline:calc(var(--gap) * -1);padding:0 var(--gap) 6px;scrollbar-width:none}
+  .letters li{flex:0 0 62vw;scroll-snap-align:start}}
+.clients{list-style:none;margin:clamp(16px,2.4vh,26px) 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.clients li{background:var(--card);padding:7px 14px;font-size:.92rem;font-weight:600;color:var(--ink-2)}
+.clients li.lbl{background:none;padding-left:0;color:var(--mint-ink);font-weight:800}
+.quote{margin:clamp(20px,3vh,34px) 0 0;background:var(--night);color:#fff;padding:clamp(22px,3vw,40px);display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:start}
+.quote .big{font-size:clamp(2.6rem,5vw,4rem);line-height:.8;color:var(--glow);font-weight:800}
+.quote p{margin:0;font-size:clamp(1.1rem,1.8vw,1.45rem);line-height:1.4;font-weight:600}
+.quote cite{display:block;margin-top:10px;font-style:normal;color:#C9DAD3;font-size:.95rem}
+.quote .btns{margin-top:16px}
+.quote .btn-line{background:transparent!important;color:#fff!important;border-color:rgba(255,255,255,.4)}
+.quote .btn-line:hover{border-color:#fff;color:#fff}
+
+/* частые вопросы */
+.faq-list{background:var(--card);padding:clamp(6px,1vw,12px) clamp(18px,2.4vw,32px)}
+.faq-list details.faq:last-child{border-bottom:0}
+.faq-list details.faq summary{font-size:1.05rem}
+
+/* для пациентов */
+.pat{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.1fr);gap:clamp(20px,3vw,48px);align-items:center;background:var(--card)}
+.pat-ph{height:100%;min-height:340px}
+.pat-ph img{width:100%;height:100%;object-fit:cover;object-position:60% 30%;display:block}
+.pat-tx{padding:clamp(22px,3vw,44px) clamp(20px,3vw,44px) clamp(22px,3vw,44px) 0}
+.pat-tx h2{font-size:clamp(1.8rem,3.2vw,2.6rem);margin:.2em 0 .35em}
+.pat-tx>p{color:var(--ink-2)}
+.pat-docs{list-style:none;margin:18px 0;padding:0;display:grid;gap:10px}
+.pat-docs li{border-top:1px solid var(--line);padding-top:10px}
+.pat-docs b{display:block}
+.pat-docs span{color:var(--ink-2);font-size:.95rem}
+@media (max-width:860px){.pat{grid-template-columns:1fr}.pat-tx{padding:0 20px 24px}.pat-ph{min-height:0;aspect-ratio:3/2}}
+
+/* контакты: карта Яндекса */
+.find .map.ymap{padding:0;overflow:hidden;background:var(--paper-2);min-height:380px}
+.find .map.ymap iframe{display:block;width:100%;height:100%;min-height:380px;border:0}
+
+/* нижняя панель на телефоне: WhatsApp */
+.btn-wa{background:#fff;color:var(--ink);border:1.5px solid var(--line-2)}
+
+/* телефон: фото под текстом темнее снизу, чтобы текст читался */
+@media (max-width:720px){
+  .bh-hero .bh-bg{object-position:68% 30%}
+  .bh-hero .bh-shade{background:linear-gradient(0deg,rgba(10,34,28,.96) 0%,rgba(10,34,28,.86) 50%,rgba(10,34,28,.35) 78%,rgba(10,34,28,.1) 100%)}
+  .bh-view-org .bh-shade{background:linear-gradient(0deg,rgba(10,34,28,.97) 0%,rgba(10,34,28,.88) 40%,rgba(10,34,28,.3) 70%,rgba(10,34,28,0) 100%)}
+  .clients li.lbl{flex-basis:100%;padding-bottom:0}
+}
+
+/* плашки на первом экране: фото светлое, поэтому подложка тёмная */
+.bh-chips .x-chip{background:rgba(10,34,28,.62);border-color:rgba(255,255,255,.18);color:#fff;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.bh-view .s-head p{color:#fff}

@@ -1,0 +1,35 @@
+/* «Лист на лист» (01.12.2026): блок останавливается, следующий наезжает сверху.
+   Работает только когда скрипт listy.js добавил класс lst-on (нет — обычная прокрутка). */
+
+.lst-on .lst{position:relative}
+
+/* нижний лист: прилипает к экрану (высоту «прилипания» считает скрипт) */
+.lst-on .lst-pin{position:sticky;top:0;z-index:1;background:var(--paper);transform-origin:50% 0;
+  transform:scale(calc(1 - .04 * var(--lst-k, 0)))}
+
+/* затемнение нижнего листа, пока на него наезжает верхний */
+.lst-dim{display:none}
+.lst-on .lst-dim{display:block;position:absolute;inset:0;z-index:20;pointer-events:none;
+  background:#0A1626;opacity:calc(.45 * var(--lst-k, 0))}
+
+/* верхний лист: свой фон, скруглённые верхние углы и тень по краю, как у бумаги */
+.lst-on .lst-sheet{position:relative;z-index:2;background:var(--paper);
+  border-radius:clamp(26px,3vw,44px) clamp(26px,3vw,44px) 0 0;
+  box-shadow:0 -30px 60px -24px rgba(10,22,38,.42), 0 -1px 0 rgba(10,22,38,.05);
+  padding-top:clamp(14px,1.6vw,22px)}
+
+/* 1: «дверки» раньше заходили на первый экран — теперь на него заходит весь лист */
+.lst-on .lst-1 .lst-sheet{margin-top:calc(clamp(110px,10vw,140px)*-1)}
+.lst-on .lst-1 .doors-float{margin-top:0}
+@media (max-width:720px){.lst-on .lst-1 .lst-sheet{margin-top:-120px}}
+.lst-on .lst-2 .lst-sheet .band3,.lst-on .lst-3 .lst-sheet .prices3{margin-top:0}
+
+/* режим для слабовидящих и крупный шрифт — без эффекта */
+html[data-scheme] .lst-pin,html[data-fs] .lst-pin{position:relative!important;transform:none!important}
+html[data-scheme] .lst-dim,html[data-fs] .lst-dim{display:none!important}
+html[data-scheme] .lst-sheet,html[data-fs] .lst-sheet{box-shadow:none!important}
+
+@media (prefers-reduced-motion:reduce){
+  .lst-on .lst-pin{position:relative;transform:none}
+  .lst-on .lst-dim{display:none}
+}
