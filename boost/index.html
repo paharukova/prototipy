@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>БУСТ — кроссовки и одежда в Кемерове</title>
+<meta name="description" content="Кроссовки и одежда в Кемерове: каталог с ценами и размерами, примерочная образа, доставка по городу и России.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,600;0,800;1,800;1,900&family=Fira+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 32 32%27%3E%3Crect width=%2732%27 height=%2732%27 rx=%278%27 fill=%27%23ff2d87%27/%3E%3Ctext x=%2716%27 y=%2723%27 font-size=%2720%27 font-family=%27Arial%27 font-weight=%27900%27 font-style=%27italic%27 text-anchor=%27middle%27 fill=%27white%27%3EБ%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a href="#" class="logo" aria-label="БУСТ — на главную">БУСТ</a>
+    <nav class="nav" aria-label="Разделы">
+      <a href="#primerochnaya">Примерочная</a>
+      <a href="#katalog">Каталог</a>
+      <a href="#bonusy">Бонусы</a>
+      <a href="#magaziny">Магазины</a>
+    </nav>
+    <button class="cart-btn" type="button" data-open-cart aria-label="Корзина">
+      <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M6 7h12l-1 13H7L6 7Z M9 7a3 3 0 0 1 6 0" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/></svg>
+      <span class="cart-btn__n" data-cart-count>0</span>
+    </button>
+  </div>
+</header>
+
+<main>
+<section class="hero wrap">
+  <div class="hero__text">
+    <p class="kicker">Кемерово · Дзержинского, 8 · ЦУМ, 3&nbsp;этаж</p>
+    <h1>Кроссовки и&nbsp;одежда. Собери образ прямо на&nbsp;сайте</h1>
+    <p class="lead">Цены, размеры и&nbsp;новинки открываются с&nbsp;любого телефона&nbsp;— без&nbsp;Telegram и&nbsp;VPN. Выбери верх, низ и&nbsp;обувь: модель примерит, а&nbsp;мы&nbsp;соберём заказ.</p>
+    <div class="hero__btns">
+      <a href="#primerochnaya" class="btn btn--grad">Собрать образ</a>
+      <a href="#katalog" class="btn btn--ghost">Смотреть каталог</a>
+    </div>
+    <ul class="facts">
+      <li><b>5,0&nbsp;★</b><span>278 оценок в&nbsp;2ГИС</span></li>
+      <li><b>4,8&nbsp;тыс.</b><span>подписчиков в&nbsp;Telegram</span></li>
+      <li><b>11:00–19:00</b><span>ежедневно</span></li>
+      <li><b>Доставка</b><span>по&nbsp;городу и&nbsp;России</span></li>
+    </ul>
+  </div>
+  <div class="hero__pics" aria-hidden="true">
+    <div class="tilt hero__pic hero__pic--a"><img src="img/items/hoodie-represent.jpg" alt=""></div>
+    <div class="tilt hero__pic hero__pic--b"><img src="img/items/nb-9060-b.jpg" alt=""></div>
+    <div class="tilt hero__pic hero__pic--c"><img src="img/items/jeans-b2.jpg" alt=""></div>
+  </div>
+</section>
+
+<section class="fit" id="primerochnaya">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>Примерочная</h2>
+      <p>Нажимай на&nbsp;вещи&nbsp;— модель переоденется. Собери образ из&nbsp;трёх частей, и&nbsp;откроется подарок.</p>
+    </div>
+
+    <div class="fit__grid">
+      <div class="stage" id="stage">
+        <div class="stage__sky" aria-hidden="true"><span class="stage__sun"></span><span class="stage__floor"></span></div>
+        <div class="stage__fig" id="figure" role="img" aria-label="Модель в выбранном образе"></div>
+        <img class="stage__photo" id="lookPhoto" alt="Образ на модели">
+        <div class="stage__fx" id="fx" aria-hidden="true"></div>
+        <p class="stage__bubble" id="bubble" aria-live="polite"></p>
+        <p class="stage__tries" id="tries">Примерь 3&nbsp;вещи&nbsp;— откроется подарок</p>
+      </div>
+
+      <div class="rack">
+        <div class="rack__tabs" role="tablist" aria-label="Категории">
+          <button role="tab" class="rack__tab is-on" data-cat="top" aria-selected="true">Верх</button>
+          <button role="tab" class="rack__tab" data-cat="bottom" aria-selected="false">Низ</button>
+          <button role="tab" class="rack__tab" data-cat="shoes" aria-selected="false">Обувь</button>
+        </div>
+        <div class="rack__list" id="rack"></div>
+
+        <div class="outfit">
+          <h3 class="outfit__title">Твой&nbsp;образ</h3>
+          <ul class="outfit__list" id="outfit"></ul>
+          <div class="outfit__sum"><span>Весь&nbsp;образ</span><b id="outfitSum">0&nbsp;₽</b></div>
+          <div class="gift" id="gift" hidden>
+            <div class="gift__box" aria-hidden="true">
+              <svg viewBox="0 0 64 64" width="56" height="56"><rect x="8" y="26" width="48" height="32" rx="4" fill="#ff2d87"/><rect x="4" y="18" width="56" height="12" rx="3" fill="#ff5aa2"/><rect x="28" y="18" width="8" height="40" fill="#ffd24a"/><path d="M32 18c-6-12-18-10-14-2 3 4 14 2 14 2Zm0 0c6-12 18-10 14-2-3 4-14 2-14 2Z" fill="#ffd24a"/></svg>
+            </div>
+            <div>
+              <p class="gift__t">Подарок за&nbsp;образ</p>
+              <p class="gift__code">Промокод <b>БУСТОБРАЗ</b>&nbsp;— −500&nbsp;₽ на&nbsp;весь&nbsp;образ</p>
+              <p class="gift__demo">для&nbsp;примера: условия подарка решим вместе</p>
+            </div>
+          </div>
+          <button class="btn btn--grad btn--wide" id="orderLook" type="button" hidden>Заказать весь&nbsp;образ</button>
+          <a class="outfit__tg" href="https://t.me/boost_support" target="_blank" rel="noopener">или&nbsp;спросить менеджера в&nbsp;Telegram</a>
+        </div>
+      </div>
+    </div>
+    <p class="note-demo">В&nbsp;прототипе модель нарисована. На&nbsp;сайте здесь будут фото образов на&nbsp;модели, их&nbsp;можно сделать из&nbsp;ваших&nbsp;же фото вещей.</p>
+  </div>
+</section>
+
+<section class="cat wrap" id="katalog">
+  <div class="sec-head">
+    <h2>Каталог</h2>
+    <p>Свежие поступления из&nbsp;канала с&nbsp;ценами и&nbsp;размерами. Наличие в&nbsp;прототипе показано для&nbsp;примера.</p>
+  </div>
+  <div class="filters">
+    <div class="chips" id="catChips" role="group" aria-label="Раздел">
+      <button class="chip is-on" data-f="all">Всё</button>
+      <button class="chip" data-f="top">Верх</button>
+      <button class="chip" data-f="bottom">Низ</button>
+      <button class="chip" data-f="shoes">Обувь</button>
+      <button class="chip" data-f="warm">Утеплённое</button>
+    </div>
+    <label class="sizesel">Размер
+      <select id="sizeFilter">
+        <option value="">любой</option>
+        <option>S</option><option>M</option><option>L</option><option>XL</option><option>2XL</option>
+        <option>40</option><option>41</option><option>42</option><option>43</option><option>44</option><option>45</option><option>46</option>
+      </select>
+    </label>
+  </div>
+  <div class="grid" id="grid"></div>
+  <div class="need">
+    <b>Нужно от&nbsp;вас</b>
+    Выгрузка каталога из&nbsp;бота (названия, цены, размеры, фото)&nbsp;— на&nbsp;сайте он&nbsp;будет обновляться так&nbsp;же, как&nbsp;сейчас в&nbsp;боте.
+  </div>
+</section>
+
+<section class="bonus" id="bonusy">
+  <div class="wrap bonus__grid">
+    <div class="bonus__card bonus__card--wave">
+      <p class="kicker kicker--light">Новогодний розыгрыш</p>
+      <h3>PlayStation 5&nbsp;Slim с&nbsp;GTA&nbsp;VI</h3>
+      <p>И&nbsp;два сертификата по&nbsp;5&nbsp;000&nbsp;₽. Каждые 6&nbsp;000&nbsp;₽ в&nbsp;чеке&nbsp;— один шанс, количество участий не&nbsp;ограничено. Итоги 31&nbsp;декабря.</p>
+    </div>
+    <div class="bonus__card">
+      <p class="kicker">Бонусная карта</p>
+      <h3>Баллы за&nbsp;покупки</h3>
+      <p>Регистрируйте карту онлайн&nbsp;— на&nbsp;Чёрную пятницу мы&nbsp;начисляли по&nbsp;2&nbsp;000 бонусных баллов.</p>
+      <a class="btn btn--ghost" href="https://boost.getmeback.ru/wallet/frontend#/auth" target="_blank" rel="noopener">Завести карту</a>
+    </div>
+  </div>
+</section>
+
+<section class="shops wrap" id="magaziny">
+  <div class="sec-head">
+    <h2>Магазины и&nbsp;доставка</h2>
+    <p>Можно примерить в&nbsp;магазине или&nbsp;заказать с&nbsp;доставкой.</p>
+  </div>
+  <div class="shops__grid">
+    <div class="shop">
+      <h3>Дзержинского, 8</h3>
+      <p>Ежедневно 11:00–19:00</p>
+      <p class="shop__open" data-open></p>
+      <a class="link" href="https://2gis.ru/kemerovo/search/%D0%91%D1%83%D1%81%D1%82%20%D0%BA%D1%80%D0%BE%D1%81%D1%81%D0%BE%D0%B2%D0%BA%D0%B8" target="_blank" rel="noopener">Маршрут в&nbsp;2ГИС</a>
+    </div>
+    <div class="shop">
+      <h3>ЦУМ, Кирова, 37</h3>
+      <p>3 этаж, бутик 40 · ежедневно 11:00–19:00</p>
+      <p class="shop__open" data-open></p>
+      <a class="link" href="https://2gis.ru/kemerovo/search/%D0%91%D1%83%D1%81%D1%82%20%D0%BA%D1%80%D0%BE%D1%81%D1%81%D0%BE%D0%B2%D0%BA%D0%B8" target="_blank" rel="noopener">Маршрут в&nbsp;2ГИС</a>
+    </div>
+    <div class="shop">
+      <h3>Доставка</h3>
+      <p>По&nbsp;Кемерову и&nbsp;по&nbsp;всей России.</p>
+      <p class="need need--in"><b>Нужно от&nbsp;вас</b> сроки, стоимость, способы оплаты, обмен и&nbsp;возврат.</p>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer class="foot">
+  <div class="wrap foot__in">
+    <div>
+      <a href="#" class="logo">БУСТ</a>
+      <p>Кроссовки и&nbsp;одежда, Кемерово</p>
+    </div>
+    <div class="foot__links">
+      <a href="tel:+79134203435">+7&nbsp;(913)&nbsp;420&#8209;34&#8209;35</a>
+      <a href="https://t.me/boost_support" target="_blank" rel="noopener">Менеджер в&nbsp;Telegram</a>
+      <a href="https://t.me/boost_42" target="_blank" rel="noopener">Канал @boost_42</a>
+    </div>
+    <p class="foot__proto">Прототип сайта. Данные&nbsp;— из&nbsp;открытого Telegram-канала и&nbsp;2ГИС, декабрь 2026. Наличие и&nbsp;промокод&nbsp;— для&nbsp;примера, заказы никуда не&nbsp;отправляются. Сделала Татьяна.</p>
+  </div>
+</footer>
+
+<aside class="drawer" id="drawer" aria-hidden="true">
+  <div class="drawer__bg" data-close-cart></div>
+  <div class="drawer__panel" role="dialog" aria-modal="true" aria-labelledby="drawerTitle">
+    <div class="drawer__head">
+      <h3 id="drawerTitle">Корзина</h3>
+      <button class="x" type="button" data-close-cart aria-label="Закрыть">×</button>
+    </div>
+    <div class="drawer__body" id="cartBody"></div>
+  </div>
+</aside>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="js/data.js"></script>
+<script src="js/figure.js"></script>
+<script src="js/main.js"></script>
+</body>
+</html>

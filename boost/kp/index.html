@@ -1,0 +1,279 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8"><meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex, nofollow">
+<title>Буст&nbsp;— анализ и&nbsp;предложение по&nbsp;сайту</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Exo+2:ital,wght@0,700;1,800;1,900&family=Fira+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* Роли цветов постоянные, значения — под клиента: акцент из логотипа или обложки группы */
+:root{
+  --sage:#c8105f; --sage-dark:#24123f; --sage-ink:#9a0d4a; --gold:#ff8a1f; --mint:#ffc2dc;
+  --bg:#f6f5f8; --paper:#fff; --ink:#17131c; --muted:#5f5867; --line:#e3dfe8; --tint:#fbe9f1; --warn:#fff3e4;
+}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16.5px/1.65 'Fira Sans',system-ui,sans-serif}
+.wrap{max-width:820px;margin:0 auto;padding:0 28px}
+h1,h2,h3{font-family:'Exo 2',system-ui,sans-serif;font-style:italic;font-weight:800;line-height:1.15;margin:0}
+h1{font-size:46px;margin-bottom:16px}
+h2{font-size:32px;margin:0 0 6px}
+h3{font-size:22px;margin:0 0 6px}
+p{margin:11px 0}
+.sub{color:var(--muted);font-size:14.5px}
+p.sub{max-width:72ch}
+header{background:var(--sage-dark) linear-gradient(160deg,#24123f 0%,#4a1d75 55%,#8a2470 100%);color:#fff;padding:56px 0 48px}
+header .eyebrow{letter-spacing:3.4px;text-transform:uppercase;font-size:12px;color:var(--mint);margin-bottom:18px}
+header h1{color:#fff;max-width:24ch}
+header p{color:#f1e3f3;max-width:64ch}
+header .sub{color:#d3b9db;margin-top:20px}
+header a{color:#ffd6e8}
+section{padding:46px 0 6px}
+.sec-num{display:block;width:max-content;font-size:12px;letter-spacing:2.6px;text-transform:uppercase;color:var(--sage);border-bottom:2px solid var(--sage);padding-bottom:5px;margin-bottom:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:22px 24px;margin:14px 0}
+.card .n{font-family:'Exo 2',sans-serif;font-style:italic;font-size:32px;font-weight:700;color:var(--sage);line-height:1;margin-bottom:6px}
+.grid.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:760px){.grid.two{grid-template-columns:1fr} h1{font-size:36px}}
+.adv{list-style:none;padding:0;margin:14px 0}
+.adv li{padding:11px 0 11px 26px;border-bottom:1px solid var(--line);position:relative}
+.adv li:before{content:"";position:absolute;left:4px;top:21px;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.adv li:last-child{border:0}
+.why{background:var(--tint);border-left:3px solid var(--sage);border-radius:0 9px 9px 0;padding:11px 16px;margin-top:12px;font-size:15.5px}
+.seg{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:18px 22px;margin:12px 0}
+.tag{display:inline-block;background:var(--tint);color:var(--sage-ink);font-size:12.5px;letter-spacing:.4px;padding:3px 11px;border-radius:999px;margin-bottom:8px}
+.src{color:var(--muted);font-size:14px;margin-top:2px}
+.note{background:var(--warn);border-radius:12px;padding:16px 20px;margin:18px 0;font-size:15.5px}
+.note strong{color:#9a4a00}
+ol.tasks{padding-left:22px}
+ol.tasks li{margin:12px 0}
+.cta{background:var(--sage-dark);color:#fff;border-radius:16px;padding:34px;text-align:center;margin:22px 0}
+.cta h3{color:#fff;font-size:28px}
+.cta a.btn{display:inline-block;background:var(--mint);color:var(--sage-dark);padding:14px 30px;border-radius:999px;text-decoration:none;font-weight:700;margin-top:14px}
+.cta .url{display:block;margin-top:13px;color:#ffd6e8;font-size:15px;word-break:break-all}
+.cta p{color:#f1e3f3;max-width:56ch;margin:0 auto}
+.offer{background:var(--paper);border:1px solid var(--line);border-radius:13px;padding:22px 24px;margin:14px 0}
+.offer-main{border:2px solid var(--sage);background:#fff7fb}
+.badge{display:inline-block;background:var(--sage);color:#fff;font-size:12px;letter-spacing:1.4px;text-transform:uppercase;padding:3px 11px;border-radius:6px;margin-bottom:9px}
+blockquote{margin:14px 0;padding:14px 20px;background:var(--paper);border-left:3px solid var(--gold);border-radius:0 9px 9px 0;font-style:italic;color:#353B36}
+footer{margin-top:56px;padding:30px 0 60px;border-top:1px solid var(--line);color:var(--muted);font-size:14px}
+footer p{max-width:70ch}
+footer a{color:var(--sage-dark)}
+@media print{
+  body{background:#fff;font-size:11.5pt}
+  .wrap{max-width:100%;padding:0 14mm}
+  header{padding:16mm 0 11mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  section{padding:7mm 0 0}
+  h2{margin-top:2mm}
+  .adv li{padding:7px 0 7px 24px}
+  p{margin:8px 0}
+  .card,.seg,.offer,.cta,.note,.why,blockquote{page-break-inside:avoid;break-inside:avoid;-webkit-print-color-adjust:exact;print-color-adjust:exact}
+  h2,h3,.sec-num{page-break-after:avoid;break-after:avoid}
+  .card,.seg,.offer{padding:16px 20px;margin:10px 0}
+  .why{margin-top:9px;padding:9px 14px}
+  .cta{padding:24px;margin:16px 0}
+  footer{margin-top:28px;padding:18px 0 20px}
+  h1{font-size:28pt}h2{font-size:20pt}h3{font-size:14pt}
+  a{color:inherit;text-decoration:none}
+  @page{margin:0}
+}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="eyebrow">Анализ и&nbsp;предложение · Татьяна</div>
+    <h1>Буст: разбор канала, конкурентов и&nbsp;предложение по&nbsp;сайту</h1>
+    <p>Здравствуйте, перед&nbsp;тем&nbsp;как&nbsp;что-то&nbsp;предлагать, я&nbsp;разобрала ваш&nbsp;Telegram-канал: 91 запись за&nbsp;месяц, с&nbsp;4&nbsp;ноября по&nbsp;5&nbsp;декабря, все&nbsp;цены, размеры и&nbsp;акции. Посмотрела вашу карточку в&nbsp;2ГИС и&nbsp;проверила, где&nbsp;ещё&nbsp;в&nbsp;Кемерове продают кроссовки и&nbsp;мужскую одежду и&nbsp;есть&nbsp;ли у&nbsp;них сайты. Ниже&nbsp;— что&nbsp;я&nbsp;увидела и&nbsp;что&nbsp;предлагаю сделать.</p>
+    <p class="sub">Источники: канал <a href="https://t.me/boost_42">t.me/boost_42</a>, карточка «Буст» в&nbsp;2ГИС, сайт keytchi.ru, поиск в&nbsp;интернете. Данные собраны 5&nbsp;декабря 2026&nbsp;года.</p>
+  </div>
+</header>
+
+<div class="wrap">
+
+<section>
+  <span class="sec-num">01 · Главные выводы</span>
+  <h2>Пять вещей, которые я&nbsp;увидела</h2>
+  <div class="card">
+    <div class="n">1</div>
+    <h3>Каталог есть, но&nbsp;он&nbsp;заперт в&nbsp;Telegram-боте</h3>
+    <p>В&nbsp;75 постах из&nbsp;91 за&nbsp;последний месяц стоит ссылка «📦КАТАЛОГ» на&nbsp;бота @boost_42_bot, и&nbsp;в&nbsp;45 из&nbsp;них рядом приписка «нужно включить/выключить VPN» или&nbsp;«VPN вкл/выкл». Значит, чтобы&nbsp;просто посмотреть цены, человеку нужен Telegram, а&nbsp;иногда ещё&nbsp;и&nbsp;возня с&nbsp;VPN. А&nbsp;Telegram в&nbsp;России работает с&nbsp;ограничениями, и&nbsp;часть покупателей до&nbsp;каталога не&nbsp;дойдёт.</p>
+  </div>
+  <div class="card">
+    <div class="n">2</div>
+    <h3>Каталог Буста не&nbsp;найти в&nbsp;Яндексе</h3>
+    <p>Бот и&nbsp;канал поисковики не&nbsp;показывают. Я&nbsp;поискала «кроссовки Кемерово интернет-магазин»: в&nbsp;выдаче федеральные сети вроде Спортмастера, а&nbsp;местных магазинов кроссовок с&nbsp;сайтом нет.&nbsp;Тот,&nbsp;кто ищет Salomon или&nbsp;New Balance в&nbsp;Кемерове, сначала попадает к&nbsp;большим сетям, и&nbsp;про&nbsp;Буст не&nbsp;узнаёт.</p>
+  </div>
+  <div class="card">
+    <div class="n">3</div>
+    <h3>Вас любят: 5,0 в&nbsp;2ГИС и&nbsp;почти 5 тысяч в&nbsp;канале</h3>
+    <p>В&nbsp;2ГИС у&nbsp;Буста 278 оценок, 207 отзывов и&nbsp;средняя 5,0, три филиала. В&nbsp;Telegram-канале 4,88 тыс. подписчиков, посты ноября смотрели по&nbsp;1,1–1,5 тыс. раз. Это&nbsp;сильная база, но&nbsp;она&nbsp;живёт внутри Telegram и&nbsp;2ГИС. Сайт соберёт её&nbsp;в&nbsp;одном месте, которое открывается у&nbsp;всех.</p>
+  </div>
+  <div class="card">
+    <div class="n">4</div>
+    <h3>Вы&nbsp;продаёте образ, а&nbsp;покупатель видит вещи по&nbsp;одной</h3>
+    <p>В&nbsp;канале худи, джинсы и&nbsp;кроссовки идут отдельными постами, а&nbsp;в&nbsp;розыгрыше участвует чек от&nbsp;6&nbsp;000&nbsp;₽. Одна пара кроссовок у&nbsp;вас стоит 4&nbsp;900–7&nbsp;900&nbsp;₽, худи 4&nbsp;200–5&nbsp;500&nbsp;₽. Если&nbsp;человек собирает образ целиком, чек сразу проходит этот&nbsp;порог. На&nbsp;сайте это&nbsp;можно сделать игрой: примерочная, где&nbsp;модель надевает выбранные вещи.</p>
+  </div>
+  <div class="card">
+    <div class="n">5</div>
+    <h3>Местные бренды уже&nbsp;продают через&nbsp;сайт</h3>
+    <p>Keytchi с&nbsp;улицы Терешковой продаёт через&nbsp;свой интернет-магазин keytchi.ru и&nbsp;доставляет в&nbsp;Кемерово, Новосибирск и&nbsp;Томск. У&nbsp;BARIOR и&nbsp;Kross142Kem, которые тоже продают мужскую одежду и&nbsp;кроссовки, сайта я&nbsp;не&nbsp;нашла. Место «магазин кроссовок и&nbsp;уличной одежды в&nbsp;Кемерове с&nbsp;сайтом» пока свободно.</p>
+  </div>
+</section>
+
+<section>
+  <span class="sec-num">02 · Ваши преимущества</span>
+  <h2>Что&nbsp;у&nbsp;вас уже&nbsp;сильного</h2>
+  <p class="sub">Это&nbsp;не&nbsp;мои придумки&nbsp;— всё взято из&nbsp;вашего канала и&nbsp;карточки в&nbsp;2ГИС.</p>
+  <ul class="adv">
+    <li><b>Оценка 5,0 при&nbsp;278 оценках.</b> В&nbsp;2ГИС у&nbsp;Буста 207 отзывов и&nbsp;три филиала. Такой рейтинг при&nbsp;таком числе оценок&nbsp;— редкость.</li>
+    <li><b>Два магазина в&nbsp;центре.</b> Дзержинского, 8 и&nbsp;ЦУМ на&nbsp;Кирова, 37 (3 этаж, бутик 40), ежедневно с&nbsp;11:00 до&nbsp;19:00.</li>
+    <li><b>Доставка по&nbsp;всей стране.</b> «Доставка по&nbsp;Кемерово и&nbsp;всей России»&nbsp;— в&nbsp;описании канала и&nbsp;почти в&nbsp;каждом посте.</li>
+    <li><b>Новинки почти каждый день.</b> За&nbsp;месяц в&nbsp;канале 91 запись, в&nbsp;70 из&nbsp;них есть цена.</li>
+    <li><b>Понятные карточки товара уже&nbsp;есть.</b> В&nbsp;каждом посте название, размеры и&nbsp;цена: «📏Размеры: 40-46», «💰Цена: 5.900₽». Для&nbsp;обуви ещё&nbsp;и&nbsp;утеплитель: «Мех» или&nbsp;«Термо».</li>
+    <li><b>Сильный зимний ассортимент.</b> Утеплённые кроссовки и&nbsp;ботинки: New Balance 9060&nbsp;— 5&nbsp;500&nbsp;₽, Salomon X-ALP&nbsp;— 5&nbsp;900&nbsp;₽, Timberland 6&nbsp;— 7&nbsp;900&nbsp;₽.</li>
+    <li><b>Каталог уже&nbsp;собран.</b> Все&nbsp;товары лежат в&nbsp;боте&nbsp;— значит, цены, размеры и&nbsp;фото уже&nbsp;в&nbsp;одном месте, и&nbsp;перенести их&nbsp;на&nbsp;сайт будет проще.</li>
+    <li><b>Своя бонусная карта.</b> «Мы&nbsp;уже&nbsp;начислили 2&nbsp;000 бонусных баллов на&nbsp;счет бонусной карты»&nbsp;— так&nbsp;вы&nbsp;поздравили покупателей с&nbsp;Чёрной пятницей.</li>
+    <li><b>Розыгрыш, который поднимает чек.</b> PlayStation 5 Slim с&nbsp;GTA VI и&nbsp;два сертификата по&nbsp;5&nbsp;000&nbsp;₽: «Каждые 6&nbsp;000&nbsp;₽ в&nbsp;чеке&nbsp;— один шанс на&nbsp;победу».</li>
+    <li><b>Фото в&nbsp;одном стиле.</b> Все&nbsp;вещи сняты раскладкой на&nbsp;сером бетоне. На&nbsp;сайте каталог будет смотреться цельно без&nbsp;новой съёмки.</li>
+  </ul>
+</section>
+
+<section>
+  <span class="sec-num">03 · Сейчас</span>
+  <h2>Что&nbsp;работает и&nbsp;что&nbsp;провисает</h2>
+  <div class="grid two">
+    <div class="card">
+      <h3>Работает</h3>
+      <ul class="adv">
+        <li>Живой канал: 4,88 тыс. подписчиков, 1–1,5 тыс. просмотров на&nbsp;пост</li>
+        <li>Рейтинг 5,0 и&nbsp;278 оценок в&nbsp;2ГИС</li>
+        <li>Каталог в&nbsp;боте и&nbsp;менеджер в&nbsp;Telegram</li>
+        <li>Бонусная карта, акции и&nbsp;новогодний розыгрыш</li>
+        <li>Доставка по&nbsp;городу и&nbsp;России</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3>Провисает</h3>
+      <ul class="adv">
+        <li>Нет&nbsp;сайта&nbsp;— каталог видят только те,&nbsp;кто уже&nbsp;сидит в&nbsp;Telegram</li>
+        <li>Рядом с&nbsp;каталогом приходится писать «включить/выключить VPN»</li>
+        <li>Буст не&nbsp;найти в&nbsp;Яндексе по&nbsp;запросам «кроссовки Кемерово»</li>
+        <li>Сроки и&nbsp;стоимость доставки нигде не&nbsp;написаны</li>
+        <li>Заказ&nbsp;— только через&nbsp;переписку с&nbsp;менеджером</li>
+        <li>Образ собрать неудобно: худи, джинсы и&nbsp;кроссовки в&nbsp;разных постах</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<section>
+  <span class="sec-num">04 · Конкуренты</span>
+  <h2>Где&nbsp;ещё&nbsp;в&nbsp;Кемерове покупают кроссовки и&nbsp;уличную одежду</h2>
+  <p>Я&nbsp;посмотрела магазины с&nbsp;похожим ассортиментом: есть&nbsp;ли у&nbsp;них сайт, как&nbsp;они&nbsp;продают и&nbsp;какие у&nbsp;них оценки в&nbsp;2ГИС.</p>
+  <div class="card">
+    <span class="tag">есть сайт</span>
+    <h3>Keytchi, Терешковой, 16а</h3>
+    <p class="src">keytchi.ru · интернет-магазин женской и&nbsp;мужской одежды</p>
+    <p>На&nbsp;сайте каталог с&nbsp;ценами и&nbsp;выбором размера, доставка. Магазины в&nbsp;Кемерове, Новосибирске и&nbsp;Томске.</p>
+    <div class="why">Покупатель в&nbsp;Кемерове уже&nbsp;привыкает выбирать одежду местного магазина на&nbsp;сайте. У&nbsp;вас сильнее кроссовки и&nbsp;зимняя обувь&nbsp;— на&nbsp;сайте это&nbsp;станет видно сразу.</div>
+  </div>
+  <div class="card">
+    <span class="tag">сайта не&nbsp;нашла</span>
+    <h3>BARIOR, Кемерово и&nbsp;Новокузнецк</h3>
+    <p class="src">Telegram barior42, 4,3 тыс. подписчиков · 2ГИС 5,0, 44 оценки</p>
+    <p>Мужская одежда, четыре магазина. Продают так&nbsp;же, как&nbsp;вы:&nbsp;канал и&nbsp;переписка.</p>
+    <div class="why">Модель продаж у&nbsp;вас одинаковая. Кто из&nbsp;вас первым сделает сайт, тот&nbsp;и&nbsp;заберёт покупателей из&nbsp;поиска.</div>
+  </div>
+  <div class="card">
+    <span class="tag">сайта не&nbsp;нашла</span>
+    <h3>Kross142Kem, ТРЦ «Спутник»</h3>
+    <p class="src">Telegram · 2ГИС 4,9, 203 оценки</p>
+    <p>Кроссовки и&nbsp;мужская одежда&nbsp;— ближе всех к&nbsp;вам по&nbsp;ассортименту. Продают через&nbsp;личный Telegram.</p>
+    <div class="why">У&nbsp;вас выше оценка и&nbsp;больше отзывов. На&nbsp;сайте это&nbsp;работает лучше любой рекламы: человек видит рейтинг и&nbsp;сразу цены.</div>
+  </div>
+  <div class="note"><strong>Кто на&nbsp;самом деле забирает поиск.</strong> По&nbsp;запросу «кроссовки Кемерово интернет-магазин» поисковик показывает Спортмастер и&nbsp;другие федеральные сети. Местного магазина кроссовок с&nbsp;сайтом в&nbsp;выдаче нет&nbsp;— это&nbsp;место свободно.</div>
+</section>
+
+<section>
+  <span class="sec-num">05 · Покупатели</span>
+  <h2>Кто к&nbsp;вам приходит</h2>
+  <div class="seg"><span class="tag">основной</span>
+    <h3>Парни, которые следят за&nbsp;новинками</h3>
+    <p>Их&nbsp;вопрос: «Что&nbsp;нового пришло и&nbsp;есть&nbsp;ли мой&nbsp;размер?» Сейчас ответ&nbsp;— листать канал и&nbsp;писать менеджеру.</p></div>
+  <div class="seg"><span class="tag">сезон</span>
+    <h3>Ищут тёплую обувь на&nbsp;зиму</h3>
+    <p>«Какие кроссовки с&nbsp;мехом и&nbsp;сколько стоят?» В&nbsp;канале это&nbsp;уже&nbsp;есть: «Утеплитель: Мех», «Термо», размеры 40–46.</p></div>
+  <div class="seg"><span class="tag">доставка по&nbsp;России</span>
+    <h3>Покупатели из&nbsp;других городов</h3>
+    <p>«Сколько ехать, сколько стоит доставка и&nbsp;как&nbsp;оплатить?» Им нужен ответ до&nbsp;первого сообщения менеджеру.</p></div>
+  <div class="seg"><span class="tag">декабрь</span>
+    <h3>Ищут подарок</h3>
+    <p>«Что&nbsp;подарить парню, если&nbsp;не&nbsp;знаю размер?» Им помогают готовые образы и&nbsp;понятная сумма.</p></div>
+  <div class="seg"><span class="tag">повторные покупки</span>
+    <h3>Постоянные покупатели с&nbsp;бонусной картой</h3>
+    <p>«Сколько у&nbsp;меня баллов и&nbsp;что&nbsp;можно на&nbsp;них взять?» Сайт может показывать это&nbsp;прямо при&nbsp;заказе.</p></div>
+</section>
+
+<section>
+  <span class="sec-num">06 · Логика сайта</span>
+  <h2>Что&nbsp;должен решать сайт</h2>
+  <ol class="tasks">
+    <li><b>Открываться у&nbsp;всех.</b> Без&nbsp;Telegram и&nbsp;VPN, с&nbsp;любого телефона и&nbsp;по&nbsp;ссылке из&nbsp;2ГИС.</li>
+    <li><b>Сразу показывать цену и&nbsp;размер.</b> Каталог с&nbsp;фильтрами: верх, низ, обувь, утеплённое, нужный размер.</li>
+    <li><b>Собирать образ целиком.</b> Примерочная: человек выбирает верх, низ и&nbsp;обувь, видит сумму образа и&nbsp;получает подарок.</li>
+    <li><b>Принимать заказ без&nbsp;переписки.</b> Корзина и&nbsp;короткая форма, заказ приходит менеджеру в&nbsp;Telegram. Кнопка «спросить менеджера» остаётся.</li>
+    <li><b>Отвечать про&nbsp;доставку.</b> Сроки, стоимость, оплата, обмен&nbsp;— один раз и&nbsp;понятно.</li>
+    <li><b>Забирать поиск.</b> Страницы под&nbsp;запросы вроде «Salomon Кемерово» и&nbsp;«утеплённые кроссовки» приводят людей из&nbsp;Яндекса.</li>
+  </ol>
+</section>
+
+<section>
+  <span class="sec-num">07 · Прототип</span>
+  <h2>Чтобы&nbsp;не&nbsp;объяснять словами</h2>
+  <p>Я&nbsp;собрала прототип сайта на&nbsp;ваших данных: вещи, цены и&nbsp;размеры&nbsp;— из&nbsp;постов канала за&nbsp;ноябрь и&nbsp;декабрь, фото&nbsp;— тоже ваши.</p>
+  <p>Главная фишка&nbsp;— примерочная. Выбираешь худи, джинсы и&nbsp;кроссовки, модель переодевается и&nbsp;радуется, а&nbsp;после&nbsp;трёх вещей открывается подарок и&nbsp;кнопка «Заказать весь&nbsp;образ». Ниже&nbsp;— каталог с&nbsp;фильтрами, корзина и&nbsp;оформление заказа, бонусы, розыгрыш и&nbsp;адреса магазинов.</p>
+  <p>Дальше проще один раз открыть и&nbsp;посмотреть самому.</p>
+  <div class="cta">
+    <h3>Прототип сайта Буста</h3>
+    <p>Открывается с&nbsp;компьютера и&nbsp;телефона, регистрация не&nbsp;нужна.</p>
+    <a class="btn" href="https://paharukova.github.io/prototipy/boost/">Открыть прототип</a>
+    <span class="url">paharukova.github.io/prototipy/boost</span>
+  </div>
+  <p class="sub">Честно: модель в&nbsp;примерочной пока нарисована&nbsp;— в&nbsp;рабочем сайте здесь будут фото образов на&nbsp;модели. Наличие и&nbsp;промокод показаны для&nbsp;примера. Кнопки ничего не&nbsp;отправляют&nbsp;— это&nbsp;демонстрация, а&nbsp;не&nbsp;готовый сайт.</p>
+</section>
+
+<section>
+  <span class="sec-num">08 · Чем&nbsp;зацепить покупателя</span>
+  <h2>Варианты, из&nbsp;которых можно выбрать</h2>
+  <div class="offer offer-main">
+    <span class="badge">заложено в&nbsp;прототип</span>
+    <h3>А.&nbsp;Примерочная «Собери образ» с&nbsp;подарком</h3>
+    <p>Человек собирает образ из&nbsp;трёх вещей и&nbsp;получает промокод на&nbsp;весь&nbsp;образ. Худи, джинсы и&nbsp;кроссовки вместе стоят от&nbsp;13,6 до&nbsp;17,6 тыс. ₽&nbsp;— это&nbsp;сразу два шанса в&nbsp;вашем новогоднем розыгрыше. Игра удерживает на&nbsp;сайте и&nbsp;поднимает чек.</p>
+  </div>
+  <div class="offer">
+    <h3>Б. «Образы недели»</h3>
+    <p>Вы&nbsp;уже&nbsp;выкладываете «Образы с&nbsp;новинками на&nbsp;каждый день». На&nbsp;сайте каждый такой образ&nbsp;— одна кнопка: весь&nbsp;комплект в&nbsp;корзину.</p>
+  </div>
+  <div class="offer">
+    <h3>В.&nbsp;Подборка «Тёплое на&nbsp;зиму»</h3>
+    <p>Отдельная страница с&nbsp;утеплёнными кроссовками и&nbsp;ботинками: мех или&nbsp;термо, размеры 40–46. У&nbsp;вас уже&nbsp;была подборка «утеплённых моделей по&nbsp;сниженным ценам».</p>
+  </div>
+  <div class="offer">
+    <h3>Г. Бонусная карта при&nbsp;заказе</h3>
+    <p>Регистрация карты и&nbsp;баллы прямо в&nbsp;оформлении заказа. Ваша программа лояльности уже&nbsp;работает&nbsp;— сайт просто сделает её&nbsp;заметнее.</p>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap" style="padding:0">
+    <p>Данные собраны 5 декабря 2026 года: канал <a href="https://t.me/boost_42">t.me/boost_42</a>, карточка «Буст» в&nbsp;2ГИС, сайт keytchi.ru, данные о&nbsp;BARIOR и&nbsp;Kross142Kem из&nbsp;2ГИС и&nbsp;Telegram (ноябрь 2026), поиск в&nbsp;интернете.</p>
+    <p><b>Татьяна</b> — разработка сайтов для&nbsp;малого бизнеса. Прототип: paharukova.github.io/prototipy/boost · <a href="KP-Буст.pdf">PDF-версия этого документа</a></p>
+  </div>
+</footer>
+
+</div>
+</body>
+</html>
