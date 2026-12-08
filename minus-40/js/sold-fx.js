@@ -1,9 +1,9 @@
 /* =========================================================
    MINUS 40 — блок «Почти sold out»: «последние штуки»
    Когда блок появляется на экране, огромная цифра за курткой
-   и счётчик «Осталось» бегут с 5 до 1, полоска заполняется.
+   и счётчик «Осталось» бегут с 5 до 2, полоска заполняется.
    (08.12: было 30 → 2, но это спорило с текстом про штучный товар.
-   Теперь каждый размер в одном экземпляре: 5 размеров = 5 курток, остался последний)
+   Хит возим небольшими партиями по одному на размер: в партии 5, осталось 2)
    (Тепловизор и иней убраны 08.12, старая версия — _src/do-pravok-08-12-vecher/sold-fx.js)
    ========================================================= */
 (() => {
@@ -18,7 +18,7 @@
   /* огромная цифра за курткой */
   const big = document.createElement("div");
   big.className = "fx-big"; big.setAttribute("aria-hidden", "true");
-  big.innerHTML = "<b>1</b><span>остался</span>";
+  big.innerHTML = "<b>2</b><span>осталось</span>";
   stage.before(big);
   const bigNum = big.querySelector("b"), bigWord = big.querySelector("span");
 
@@ -35,7 +35,7 @@
       if (id !== run) return;
       const p = dur ? clamp((now - t0) / dur, 0, 1) : 1;
       const e = 1 - Math.pow(1 - p, 3);              // в конце замедляется
-      const left = Math.round(5 - 4 * e), word = left === 1 ? "остался" : "осталось";
+      const left = Math.round(5 - 3 * e), word = "осталось";
       bigNum.textContent = left; bigWord.textContent = word;
       if (stockTxt) stockTxt.textContent = left + " из 5";
       if (stockWord) stockWord.textContent = word[0].toUpperCase() + word.slice(1);

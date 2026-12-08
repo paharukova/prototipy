@@ -66,7 +66,7 @@
 
       ${p.hit ? `<div class="pp-hit">
         <div class="stock"><span style="--p:${Math.round(p.hit.sold / p.hit.of * 100)}%"></span></div>
-        <p class="stock-txt"><b>Хит дропа:</b> разобрали ${p.hit.sold} из&nbsp;${p.hit.of}. Следующая поставка не&nbsp;раньше марта.</p>
+        <p class="stock-txt"><b>Хит дропа:</b> возим небольшими партиями, в&nbsp;этой осталось ${p.hit.of - p.hit.sold} из&nbsp;${p.hit.of}. Следующая партия — в&nbsp;пятницу.</p>
       </div>` : ""}
 
       <div class="pp-warm">

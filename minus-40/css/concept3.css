@@ -415,8 +415,13 @@ html { scroll-padding-top: 76px; }   /* заголовки разделов не
 @keyframes fog-giveup { to { background: none; } }
 @media (prefers-reduced-motion: reduce) { .hero.fog-wait .frost { background: none; } }
 
-/* «Не в студии», бегущие парни: голова у фото в самом верху — кадр прижимаем к верху, режем снег снизу */
-.live-grid img.live-top { object-position: 50% 0%; }
+/* «Не в студии», бегущие парни: 08.12 фото расширено (дорисованы небо и снег по краям и сверху),
+   поэтому в рамку влезают целиком — и голова, и ноги. Оригинал: _src/do-pravok-08-12-foto/dvoe-begut.jpg */
 
 /* «Новое в эту пятницу»: под заголовком — сколько штук (перенесено 08.12 из текста справа) */
 .drop-few { margin: 14px 0 0; color: var(--white); font-size: clamp(15px, 1.15vw, 18px); line-height: 1.4; }
+
+/* «Почти sold out»: про партии — внутри карточки под счётчиком (08.12, раньше стояло справа вверху) */
+.tag-note { margin: -9px 0 14px; color: var(--dim); font-size: 12.5px; line-height: 1.45; }
+/* карточка хита шире и ниже, чтобы не наезжать на подпись у рукава (08.12) */
+@media (min-width: 761px) { .week .tag { width: 380px; } }
