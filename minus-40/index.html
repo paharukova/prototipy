@@ -1,0 +1,319 @@
+<!doctype html>
+<html lang="ru" data-effect="fog-write" class="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>MINUS 40 — мужская верхняя одежда для сибирской зимы</title>
+<meta name="description" content="Мужские пуховики, куртки и бомберы. Новый дроп каждую пятницу, почти всё в 2–3 экземплярах. Шоурум в Кемерово.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/concept2.css?v=12">
+<link rel="stylesheet" href="css/concept3.css?v=26">
+<link rel="stylesheet" href="css/m40.css?v=4">
+<script>
+document.documentElement.classList.add("js");
+/* логотип в шапке прячем: в него прилетит надпись со стекла (если анимация не выключена в системе) */
+if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentElement.classList.add("logo-wait");
+</script>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+</svg>
+
+<!-- шапка магазина: на первом экране лежит поверх фото, при прокрутке закрепляется сверху -->
+<header class="top site-top" id="site-top">
+  <nav class="pillnav" aria-label="Разделы">
+    <a href="index.html" aria-current="page">Главная</a><a href="m40-catalog.html">Каталог</a><a href="#sale">Сейл</a><a href="#showroom">Шоурум</a>
+  </nav>
+  <a class="logo" href="index.html" aria-label="MINUS 40, на главную">MINUS<span class="logo-num">40°</span></a>
+  <div class="tools">
+    <a href="m40-catalog.html#q"><svg class="ic"><use href="#i-search"/></svg><span>Поиск</span></a>
+    <a href="m40-cart.html" aria-label="Корзина"><svg class="ic"><use href="#i-bag"/></svg><span>Корзина</span><b class="cart-count" id="cart-count">0</b></a>
+    <button class="menu-btn" type="button" aria-label="Меню"><svg class="ic"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main>
+
+<!-- ===== 1. Первый экран: палец пишет MINUS 40 на запотевшем стекле, потом стекло оттаивает ===== -->
+<div class="v2-wrap hero-wrap">
+<section class="v2 hero" aria-labelledby="hero-h">
+  <img class="v2-photo" src="img/catalog/hudi.jpg" width="1086" height="1448" alt="Парень в сером пуховике с высоким капюшоном и шапке">
+  <canvas class="frost" aria-hidden="true"></canvas>
+
+  <h1 class="sr" id="hero-h">MINUS 40 — мужская верхняя одежда для сибирской зимы</h1>
+  <!-- фраза «что продаём»: появляется, когда надпись со стекла улетела в шапку -->
+  <div class="hero-foot">
+    <p class="hero-lead"><span>Мужские пуховики и&nbsp;парки</span> <span>для&nbsp;сибирской зимы</span></p>
+    <a class="btn btn-round hero-cta" href="#catalog">Смотреть дроп <svg class="ic"><use href="#i-arrow"/></svg></a>
+  </div>
+</section>
+</div>
+
+<!-- бегущая строка под фото: тихая, только факты, которых нет в фразе на фото
+     (одна и та же группа повторена, чтобы строка шла без разрывов на широком экране) -->
+<div class="ticker" aria-hidden="true">
+  <div class="ticker-track">
+    <span>Новый дроп каждую пятницу</span><i>✱</i><span>Почти всё в&nbsp;2–3 экземплярах</span><i>✱</i><span>Шоурум в&nbsp;Кемерово</span><i>✱</i><span>Новый дроп каждую пятницу</span><i>✱</i><span>Почти всё в&nbsp;2–3 экземплярах</span><i>✱</i><span>Шоурум в&nbsp;Кемерово</span><i>✱</i><span>Новый дроп каждую пятницу</span><i>✱</i><span>Почти всё в&nbsp;2–3 экземплярах</span><i>✱</i><span>Шоурум в&nbsp;Кемерово</span><i>✱</i>
+    <span>Новый дроп каждую пятницу</span><i>✱</i><span>Почти всё в&nbsp;2–3 экземплярах</span><i>✱</i><span>Шоурум в&nbsp;Кемерово</span><i>✱</i><span>Новый дроп каждую пятницу</span><i>✱</i><span>Почти всё в&nbsp;2–3 экземплярах</span><i>✱</i><span>Шоурум в&nbsp;Кемерово</span><i>✱</i><span>Новый дроп каждую пятницу</span><i>✱</i><span>Почти всё в&nbsp;2–3 экземплярах</span><i>✱</i><span>Шоурум в&nbsp;Кемерово</span><i>✱</i>
+  </div>
+</div>
+
+<!-- ===== 2. Каталог: дроп недели карточками ===== -->
+<section class="drop" id="catalog" aria-labelledby="drop-h">
+  <div class="sec-top reveal">
+    <div>
+      <p class="small">Дроп 12 · зима 2026</p>
+      <h2 class="sec-h" id="drop-h">Новое в&nbsp;эту пятницу</h2>
+    </div>
+    <p class="sec-lead">Почти всё в&nbsp;2–3 экземплярах, успей забрать свой размер. Нажми на&nbsp;размер под&nbsp;фото, и&nbsp;вещь сразу ляжет в&nbsp;корзину.</p>
+  </div>
+
+  <ul class="cards">
+    <li class="card reveal" style="--i:0">
+      <a class="card-photo" href="m40-product.html?id=shahta"><img src="img/catalog/puhovik-shahta.jpg" width="1086" height="1448" alt="Парень в чёрном объёмном пуховике с капюшоном стоит у окна и смотрит на свет" loading="lazy"><span class="badge">Новинка</span></a>
+      <div class="card-head"><h3 class="card-name"><a href="m40-product.html?id=shahta">Пуховик «Шахта»</a></h3><p class="card-price">13&nbsp;490&nbsp;₽</p></div>
+      <p class="card-meta">Чёрный · оверсайз, капюшон, до&nbsp;−30°</p>
+      <div class="card-sizes" data-quick="shahta" data-name="Пуховик «Шахта»" aria-label="Быстро добавить в корзину, размер">
+        <button>M</button><button>L</button><button>XL</button>
+      </div>
+    </li>
+    <li class="card reveal" style="--i:1">
+      <a class="card-photo" href="m40-product.html?id=polyarka"><img src="img/catalog/puhovik-polyarka.jpg" width="1086" height="1448" alt="Парень в шапке, круглых очках и тёмно-синем стёганом пуховике поверх красного худи стоит во дворе у многоэтажки" loading="lazy"><span class="badge">Новинка</span></a>
+      <div class="card-head"><h3 class="card-name"><a href="m40-product.html?id=polyarka">Пуховик «Полярка»</a></h3><p class="card-price">9&nbsp;990&nbsp;₽</p></div>
+      <p class="card-meta">Тёмно-синий · лёгкий, носится поверх худи</p>
+      <div class="card-sizes" data-quick="polyarka" data-name="Пуховик «Полярка»" aria-label="Быстро добавить в корзину, размер">
+        <button>M</button><button>L</button><button>XL</button>
+      </div>
+    </li>
+    <li class="card reveal" style="--i:2">
+      <a class="card-photo" href="m40-product.html?id=trassa"><img src="img/catalog/puhovik-trassa.jpg" width="1086" height="1448" alt="Парень в шапке и молочном пуховике с тёмной полосой по рукаву смотрит вниз" loading="lazy"><span class="badge">Новинка</span></a>
+      <div class="card-head"><h3 class="card-name"><a href="m40-product.html?id=trassa">Пуховик «Трасса»</a></h3><p class="card-price">11&nbsp;490&nbsp;₽</p></div>
+      <p class="card-meta">Молочный · полоса по&nbsp;рукаву</p>
+      <div class="card-sizes" data-quick="trassa" data-name="Пуховик «Трасса»" aria-label="Быстро добавить в корзину, размер">
+        <button>S</button><button>M</button><button>L</button><button disabled title="Нет в наличии">XL</button>
+      </div>
+    </li>
+    <li class="card reveal" style="--i:0">
+      <a class="card-photo" href="m40-product.html?id=bajkal"><img src="img/catalog/puhovik-bajkal.jpg?v=2" width="1086" height="1448" alt="Парень в ярко-синем пуховике с капюшоном греет руки дыханием, за ним снежное поле" loading="lazy"><span class="badge">Новинка</span></a>
+      <div class="card-head"><h3 class="card-name"><a href="m40-product.html?id=bajkal">Пуховик «Байкал»</a></h3><p class="card-price">13&nbsp;900&nbsp;₽</p></div>
+      <p class="card-meta">Ярко-синий · высокий капюшон, до&nbsp;−35°</p>
+      <div class="card-sizes" data-quick="bajkal" data-name="Пуховик «Байкал»" aria-label="Быстро добавить в корзину, размер">
+        <button>M</button><button>L</button><button>XL</button>
+      </div>
+    </li>
+    <li class="card reveal" style="--i:1">
+      <a class="card-photo" href="m40-product.html?id=shafran"><img src="img/catalog/puhovik-shafran-odin.jpg" width="1086" height="1448" alt="Парень в жёлтом пуховике с капюшоном стоит у светлой рифлёной стены под голубым небом" loading="lazy"><span class="badge">Новинка</span></a>
+      <div class="card-head"><h3 class="card-name"><a href="m40-product.html?id=shafran">Пуховик «Шафран»</a></h3><p class="card-price">12&nbsp;490&nbsp;₽</p></div>
+      <p class="card-meta">Жёлтый · затяжка на&nbsp;талии</p>
+      <div class="card-sizes" data-quick="shafran" data-name="Пуховик «Шафран»" aria-label="Быстро добавить в корзину, размер">
+        <button>L</button><button>XL</button>
+      </div>
+    </li>
+    <li class="card card-more reveal" style="--i:2">
+      <a href="m40-catalog.html">
+        <span class="more-num">+13</span>
+        <span class="more-text">вещей в&nbsp;каталоге: парки, дублёнки, длинные пуховики, жилеты</span>
+        <span class="more-link">Весь каталог <svg class="ic"><use href="#i-arrow"/></svg></span>
+      </a>
+    </li>
+  </ul>
+</section>
+
+<!-- ===== 2а. Панорама: настоящее поле, настоящий мороз ===== -->
+<section class="pano" aria-label="Зима вживую">
+  <img src="img/zhivye/pole-solnce.jpg" width="2000" height="1333" alt="Трое парней в пуховиках стоят на заснеженном поле против низкого солнца, от них тянутся длинные тени" loading="lazy">
+  <p class="pano-text reveal"><span class="small">Зима вживую</span>Минус сорок&nbsp;— это просто погода</p>
+</section>
+
+<!-- ===== 2б. Следующий дроп заморожен ===== -->
+<div class="frame">
+<section class="next" id="next" aria-labelledby="next-h">
+  <div class="next-info">
+    <p class="small">Дроп 13 · пятница, 12:00</p>
+    <h2 class="sec-h" id="next-h">Следующий дроп заморожен</h2>
+    <p class="sec-lead">Разморозим в&nbsp;пятницу в&nbsp;полдень. Но&nbsp;одну вещь можно посмотреть уже сейчас: стукни по&nbsp;карточке три раза и&nbsp;разбей лёд.</p>
+    <div class="countdown" aria-label="До дропа осталось">
+      <div><b data-cd="d">0</b><span>дн</span></div>
+      <div><b data-cd="h">00</b><span>ч</span></div>
+      <div><b data-cd="m">00</b><span>мин</span></div>
+      <div><b data-cd="s">00</b><span>сек</span></div>
+    </div>
+    <button class="btn btn-line" type="button" data-remind>Напомнить в&nbsp;Telegram</button>
+  </div>
+  <ul class="next-cards">
+    <li class="ncard" data-name="Пуховик «Туман»" data-price="13&nbsp;490&nbsp;₽" data-meta="Серый · высокий капюшон, до&nbsp;−35°" data-alt="Парень в сером пуховике с высоким капюшоном">
+      <div class="ncard-photo"><img src="img/catalog/puhovik-tuman.jpg?v=3" width="1086" height="1448" alt="Вещь следующего дропа, пока подо льдом"><canvas aria-hidden="true"></canvas><span class="ncard-tap">Стукни 3&nbsp;раза</span></div>
+      <div class="ncard-body"><h3 class="card-name">Вещь&nbsp;1</h3><p class="card-meta">Заморожена до&nbsp;пятницы</p></div>
+    </li>
+    <li class="ncard" data-name="Пуховик «Уголь»" data-price="13&nbsp;900&nbsp;₽" data-meta="Чёрный глянец · до&nbsp;−30°" data-alt="Чёрный глянцевый мужской пуховик с капюшоном">
+      <div class="ncard-photo ncard-cut"><img src="img/kurtka-muzhskaya.webp" alt="Вещь следующего дропа, пока подо льдом"><canvas aria-hidden="true"></canvas><span class="ncard-tap">Стукни 3&nbsp;раза</span></div>
+      <div class="ncard-body"><h3 class="card-name">Вещь&nbsp;2</h3><p class="card-meta">Заморожена до&nbsp;пятницы</p></div>
+    </li>
+    <li class="ncard ncard-more">
+      <div class="ncard-photo"><canvas aria-hidden="true"></canvas><span class="ncard-tap ncard-big"><b>+4</b>вещи откроем в&nbsp;пятницу</span></div>
+      <div class="ncard-body"><h3 class="card-name">Ещё 4&nbsp;вещи</h3><p class="card-meta">Шапки, шарфы и&nbsp;новые цвета</p></div>
+    </li>
+  </ul>
+</section>
+</div>
+
+<!-- ===== 3. Почти sold out: хит дропа крупно, с подписями ===== -->
+<div class="frame">
+<section class="v1 week" id="hit" aria-labelledby="week-h">
+  <span class="corner c-tl"></span><span class="corner c-tr"></span>
+  <span class="corner c-bl"></span><span class="corner c-br"></span>
+
+  <div class="v1-left-top">
+    <h2 class="sec-h" id="week-h">Почти<br>sold out</h2>
+    <p class="small"><b>Хит дропа</b> · разобрали 28 из&nbsp;30</p>
+  </div>
+
+  <p class="small v1-right-top">Его разбирают быстрее всего. Следующая поставка не&nbsp;раньше марта.</p>
+
+  <div class="v1-stage">
+    <img class="v1-jacket" src="img/kurtka-oranzhevaya.webp" width="1107" height="1291" alt="Ярко-оранжевый мужской пуховик с капюшоном и карманом на груди" loading="lazy">
+    <div class="spot left" style="--x:36%;--y:23%;--len:17cqw;--d:.5s"><span class="spot-dot"></span><span class="spot-label">Капюшон на&nbsp;кнопках, снимается</span></div>
+    <div class="spot right" style="--x:83%;--y:52%;--len:17cqw;--d:.7s"><span class="spot-dot"></span><span class="spot-label">Плотный нейлон, не&nbsp;промокает</span></div>
+    <div class="spot left" style="--x:12.5%;--y:95.3%;--len:14cqw;--d:.9s"><span class="spot-dot"></span><span class="spot-label">Манжеты на&nbsp;резинке</span></div>
+  </div>
+
+  <aside class="tag" aria-label="Хит дропа">
+    <div class="tag-head"><h3 class="tag-name"><a href="m40-product.html?id=sever">Пуховик «Север»</a></h3><p class="tag-price">13&nbsp;900&nbsp;₽</p></div>
+    <p class="tag-meta">Оранжевый · держит до −30°</p>
+    <div class="stock"><span style="--p:93%"></span></div>
+    <p class="stock-txt">Осталось <b>2 из 30</b></p>
+    <div class="sizes" data-sizes role="radiogroup" aria-label="Размер">
+      <button role="radio" aria-checked="false" disabled title="Нет в наличии">S</button>
+      <button role="radio" aria-checked="true">M</button>
+      <button role="radio" aria-checked="false" disabled title="Нет в наличии">L</button>
+      <button role="radio" aria-checked="false">XL</button>
+      <button role="radio" aria-checked="false" disabled title="Нет в наличии">XXL</button>
+    </div>
+    <button class="btn" type="button" data-add data-id="sever">В корзину</button>
+  </aside>
+
+</section>
+</div>
+
+<!-- ===== Зима вживую: настоящие фото, не из студии каталога ===== -->
+<div class="frame">
+<section class="live" id="live" aria-labelledby="live-h">
+  <div class="sec-top reveal">
+    <div>
+      <p class="small">Зима вживую</p>
+      <h2 class="sec-h" id="live-h">Не&nbsp;в&nbsp;студии</h2>
+    </div>
+    <p class="sec-lead">Пуховик живёт на&nbsp;улице, а&nbsp;не&nbsp;на&nbsp;вешалке. Отметь <b>@minus40</b> в&nbsp;сторис, и&nbsp;твоё фото появится здесь.</p>
+  </div>
+  <ul class="live-grid">
+    <li class="reveal" style="--i:0"><img src="img/zhivye/dvoe-begut.jpg" width="889" height="1333" alt="Двое парней в пуховиках бегут по снегу, из-под ног летит снег" loading="lazy"></li>
+    <li class="reveal" style="--i:1"><img class="live-low" src="img/zhivye/troe-idut.jpg" width="1300" height="1950" alt="Трое парней в пуховиках идут по заснеженному полю навстречу" loading="lazy"></li>
+    <li class="reveal" style="--i:2"><img src="img/zhivye/sneg-kapyushon.jpg" width="1300" height="1950" alt="Парень в сером пуховике натянул капюшон худи до носа, вокруг снег" loading="lazy"></li>
+  </ul>
+  <a class="btn btn-line live-btn reveal" href="#">Прислать своё фото <svg class="ic"><use href="#i-arrow"/></svg></a>
+</section>
+</div>
+
+<!-- ===== 4. Осенний сейл: межсезонье со скидкой ===== -->
+<section class="drop sale" id="sale" aria-labelledby="sale-h">
+  <div class="sec-top reveal">
+    <div>
+      <p class="small">Финал осени</p>
+      <h2 class="sec-h" id="sale-h">Осень уходит</h2>
+    </div>
+    <p class="sec-lead">Бомберы и&nbsp;лёгкие куртки на&nbsp;межсезонье. Зимой убираем, весной пригодятся: забери сейчас за&nbsp;полцены.</p>
+  </div>
+
+  <ul class="cards">
+    <li class="card card-more card-sale reveal" style="--i:0">
+      <a href="m40-catalog.html?sale=1">
+        <span class="more-num">−40%</span>
+        <span class="more-text">на&nbsp;осеннюю коллекцию до&nbsp;31&nbsp;декабря. Размеры заканчиваются.</span>
+        <span class="more-link">Весь сейл <svg class="ic"><use href="#i-arrow"/></svg></span>
+      </a>
+    </li>
+    <li class="card reveal" style="--i:1">
+      <a class="card-photo" href="m40-product.html?id=pilot"><img src="img/catalog/bomber.jpg?v=3" width="1086" height="1448" alt="Бородатый парень в чёрном бомбере поверх красной футболки" loading="lazy"><span class="badge badge-hot">−40%</span></a>
+      <div class="card-head"><h3 class="card-name"><a href="m40-product.html?id=pilot">Бомбер «Пилот»</a></h3><p class="card-price"><s>8&nbsp;900&nbsp;₽</s> 5&nbsp;340&nbsp;₽</p></div>
+      <p class="card-meta">Чёрный · до&nbsp;−5°, на&nbsp;осень и&nbsp;весну</p>
+      <div class="card-sizes" data-quick="pilot" data-name="Бомбер «Пилот»" aria-label="Быстро добавить в корзину, размер">
+        <button>M</button><button>L</button><button>XL</button>
+      </div>
+    </li>
+    <li class="card reveal" style="--i:2">
+      <a class="card-photo" href="m40-product.html?id=lesorub"><img src="img/catalog/kurtka-kletka.jpg?v=2" width="1086" height="1448" alt="Парень в утеплённой куртке-рубашке в серо-чёрную клетку" loading="lazy"><span class="badge badge-hot">−40%</span></a>
+      <div class="card-head"><h3 class="card-name"><a href="m40-product.html?id=lesorub">Куртка-рубашка «Лесоруб»</a></h3><p class="card-price"><s>7&nbsp;490&nbsp;₽</s> 4&nbsp;490&nbsp;₽</p></div>
+      <p class="card-meta">Серая клетка · шерсть, до&nbsp;0°</p>
+      <div class="card-sizes" data-quick="lesorub" data-name="Куртка-рубашка «Лесоруб»" aria-label="Быстро добавить в корзину, размер">
+        <button>S</button><button>M</button><button>L</button>
+      </div>
+    </li>
+  </ul>
+</section>
+
+<!-- ===== 5. Шоурум и условия ===== -->
+<div class="frame">
+<section class="room reveal" id="showroom" aria-labelledby="room-h">
+  <div class="room-main">
+    <p class="small">Шоурум в&nbsp;Кемерово</p>
+    <h2 class="sec-h" id="room-h">Примерь до&nbsp;покупки</h2>
+    <p class="room-text">Приходи без записи: покажем весь дроп, подберём размер и&nbsp;отложим вещь на&nbsp;сутки, если нужно подумать.</p>
+    <dl class="room-facts">
+      <div><dt>Адрес</dt><dd>ул. Весенняя, 5, 2&nbsp;этаж</dd></div>
+      <div><dt>Часы</dt><dd>каждый день, 11:00–21:00</dd></div>
+      <div><dt>Телефон</dt><dd><a href="#">+7 900 000-00-00</a></dd></div>
+    </dl>
+    <div class="room-btns">
+      <a class="btn" href="#">Построить маршрут <svg class="ic"><use href="#i-arrow"/></svg></a>
+      <a class="btn btn-line" href="#">Написать в Telegram</a>
+    </div>
+  </div>
+  <ul class="room-cards">
+    <li><span class="rc-num">01</span><h3>Доставка</h3><p>По&nbsp;Кемерово в&nbsp;день заказа, по&nbsp;России от&nbsp;2&nbsp;дней. Бесплатно от&nbsp;10&nbsp;000&nbsp;₽.</p></li>
+    <li><span class="rc-num">02</span><h3>Примерка при&nbsp;курьере</h3><p>Не&nbsp;подошло — отдаёшь курьеру и&nbsp;платишь только за&nbsp;доставку.</p></li>
+    <li><span class="rc-num">03</span><h3>Обмен 14&nbsp;дней</h3><p>Поменяем размер или вернём деньги, если вещь не&nbsp;носили.</p></li>
+  </ul>
+</section>
+</div>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="index.html">MINUS<span class="logo-num">40°</span></a>
+      <p>Мужская верхняя одежда для&nbsp;сибирской зимы. Новый дроп каждую пятницу.</p>
+    </div>
+    <nav aria-label="Каталог">
+      <h3>Каталог</h3>
+      <a href="m40-catalog.html?type=puhovik">Пуховики</a><a href="m40-catalog.html?type=parka">Парки</a><a href="m40-catalog.html?type=kurtka">Куртки и бомберы</a>
+    </nav>
+    <nav aria-label="Покупателям">
+      <h3>Покупателям</h3>
+      <a href="#showroom">Доставка</a><a href="#showroom">Обмен и&nbsp;возврат</a><a href="m40-product.html?id=gorod#size-table">Таблица размеров</a>
+    </nav>
+    <nav aria-label="Связаться">
+      <h3>Связаться</h3>
+      <a href="#">Telegram</a><a href="#">ВКонтакте</a><a href="#">+7 900 000-00-00</a>
+    </nav>
+  </div>
+  <p class="foot-note">© 2026 MINUS 40 · Демо интернет-магазина, концепт</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/m40.js?v=6"></script>
+<script src="js/concept2.js?v=9"></script>
+<script src="js/ice.js?v=6"></script>
+<script src="js/fog-write.js?v=14"></script>
+<script src="js/next-drop.js?v=2"></script>
+<script src="js/sold-fx.js?v=7"></script>
+</body>
+</html>

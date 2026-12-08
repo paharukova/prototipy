@@ -1,0 +1,146 @@
+<!doctype html>
+<html lang="ru" class="sq">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Каталог — MINUS 40, мужская верхняя одежда в Кемерово</title>
+<meta name="description" content="Мужские пуховики, парки, дублёнки и куртки. Фильтр «Твоя зима»: покажем вещи, в которых не замёрзнешь.">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/concept2.css?v=12">
+<link rel="stylesheet" href="css/concept3.css?v=26">
+<link rel="stylesheet" href="css/m40.css?v=4">
+<script>document.documentElement.classList.add("js");</script>
+</head>
+<body class="inner">
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-bag" viewBox="0 0 24 24"><path d="M5 8h14l-1 12H6L5 8Z"/><path d="M9 8V6.5a3 3 0 0 1 6 0V8"/></symbol>
+  <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M7 17 17 7"/><path d="M8.5 7H17v8.5"/></symbol>
+  <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 8h16M4 16h16"/></symbol>
+</svg>
+
+<header class="top site-top stuck" id="site-top">
+  <nav class="pillnav" aria-label="Разделы">
+    <a href="index.html">Главная</a><a href="m40-catalog.html" aria-current="page" id="nav-cat">Каталог</a><a href="m40-catalog.html?sale=1" id="nav-sale">Сейл</a><a href="index.html#showroom">Шоурум</a>
+  </nav>
+  <a class="logo" href="index.html" aria-label="MINUS 40, на главную">MINUS<span class="logo-num">40°</span></a>
+  <div class="tools">
+    <a href="#q" data-focus-search><svg class="ic"><use href="#i-search"/></svg><span>Поиск</span></a>
+    <a href="m40-cart.html" aria-label="Корзина"><svg class="ic"><use href="#i-bag"/></svg><span>Корзина</span><b class="cart-count" id="cart-count">0</b></a>
+    <button class="menu-btn" type="button" aria-label="Меню"><svg class="ic"><use href="#i-menu"/></svg></button>
+  </div>
+</header>
+
+<main class="page">
+
+  <div class="page-top">
+    <div>
+      <p class="small" id="crumb"><a href="index.html">Главная</a> / Каталог</p>
+      <h1 class="page-h"><span id="page-title">Каталог</span><sup class="page-num" id="found-num"></sup></h1>
+    </div>
+    <p class="sec-lead" id="page-lead">Дроп&nbsp;12, зима 2026. Почти всё в&nbsp;2–3 экземплярах. Нажми на&nbsp;размер под&nbsp;фото, и&nbsp;вещь сразу ляжет в&nbsp;корзину.</p>
+  </div>
+
+  <!-- ===== сейл: свой простой экран вместо фильтра «Твоя зима» ===== -->
+  <section class="sale-head" id="sale-head" hidden aria-label="Осенний сейл">
+    <p class="sale-big">−40%</p>
+    <div class="sale-info">
+      <p class="sale-h">Осень уходит</p>
+      <p>Бомберы и&nbsp;лёгкие куртки на&nbsp;межсезонье. Скидка до&nbsp;31&nbsp;декабря, размеры заканчиваются.</p>
+      <a class="sale-back" href="m40-catalog.html">← Весь каталог</a>
+    </div>
+  </section>
+
+  <!-- ===== фильтр «Твоя зима» ===== -->
+  <section class="winter" id="winter-box" aria-labelledby="winter-h">
+    <div class="winter-info">
+      <h2 class="winter-h" id="winter-h">Твоя зима</h2>
+      <p>Сдвинь ползунок: сколько бывает там, где ты ходишь. Покажем только вещи, в&nbsp;которых не&nbsp;замёрзнешь.</p>
+    </div>
+    <div class="winter-ctrl">
+      <div class="winter-read">
+        <output class="winter-num" id="winter-num" for="winter">любая</output>
+        <p class="winter-say" id="winter-say">Показываем всё: от&nbsp;осенних курток до&nbsp;дублёнок</p>
+      </div>
+      <input class="winter-range" id="winter" type="range" min="0" max="40" step="5" value="0" aria-label="Твоя зима, градусов мороза" aria-describedby="winter-say">
+      <div class="winter-marks">
+        <button type="button" data-t="0">Любая</button>
+        <button type="button" data-t="10">−10°</button>
+        <button type="button" data-t="20">−20°</button>
+        <button type="button" data-t="30">−30°</button>
+        <button type="button" data-t="40">−40°</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ===== разделы, поиск, сортировка ===== -->
+  <div class="filters">
+    <div class="chips" role="group" aria-label="Что ищешь" id="chips">
+      <button type="button" data-type="" aria-pressed="true">Всё</button>
+      <button type="button" data-type="puhovik" aria-pressed="false">Пуховики</button>
+      <button type="button" data-type="parka" aria-pressed="false">Парки</button>
+      <button type="button" data-type="dublenka" aria-pressed="false">Дублёнки</button>
+      <button type="button" data-type="kurtka" aria-pressed="false">Куртки и&nbsp;бомберы</button>
+      <button type="button" data-type="sale" aria-pressed="false" class="chip-sale">Сейл −40%</button>
+    </div>
+    <div class="filters-right">
+      <label class="search">
+        <svg class="ic" aria-hidden="true"><use href="#i-search"/></svg>
+        <span class="sr">Поиск по каталогу</span>
+        <input id="q" type="search" placeholder="Поиск: парка, чёрный…" autocomplete="off">
+      </label>
+      <label class="sort">
+        <span class="sr">Сортировка</span>
+        <select id="sort">
+          <option value="">Сначала новое</option>
+          <option value="warm">Сначала теплее</option>
+          <option value="cheap">Сначала дешевле</option>
+          <option value="dear">Сначала дороже</option>
+        </select>
+      </label>
+    </div>
+  </div>
+
+  <p class="found" id="found" aria-live="polite"></p>
+  <ul class="cards cat-grid" id="grid"></ul>
+
+  <div class="empty" id="empty" hidden>
+    <p class="empty-h">Под такой мороз ничего не&nbsp;нашли</p>
+    <p class="sec-lead">Попробуй зиму помягче или убери поиск. А&nbsp;в&nbsp;пятницу придёт длинный пуховик до&nbsp;−40°.</p>
+    <button class="btn" type="button" id="reset">Сбросить фильтры</button>
+  </div>
+
+</main>
+
+<footer class="foot">
+  <div class="foot-grid">
+    <div class="foot-brand">
+      <a class="logo" href="index.html">MINUS<span class="logo-num">40°</span></a>
+      <p>Мужская верхняя одежда для&nbsp;сибирской зимы. Новый дроп каждую пятницу.</p>
+    </div>
+    <nav aria-label="Каталог">
+      <h3>Каталог</h3>
+      <a href="m40-catalog.html?type=puhovik">Пуховики</a><a href="m40-catalog.html?type=parka">Парки</a><a href="m40-catalog.html?type=kurtka">Куртки и бомберы</a>
+    </nav>
+    <nav aria-label="Покупателям">
+      <h3>Покупателям</h3>
+      <a href="index.html#showroom">Доставка</a><a href="index.html#showroom">Обмен и&nbsp;возврат</a><a href="m40-product.html?id=gorod#size-table">Таблица размеров</a>
+    </nav>
+    <nav aria-label="Связаться">
+      <h3>Связаться</h3>
+      <a href="#">Telegram</a><a href="#">ВКонтакте</a><a href="tel:+79000000000">+7 900 000-00-00</a>
+    </nav>
+  </div>
+  <p class="foot-note">© 2026 MINUS 40 · Демо интернет-магазина: бренд выдуманный, оплата не проводится</p>
+</footer>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<script src="js/m40.js?v=6"></script>
+<script src="js/ice.js?v=6"></script>
+<script src="js/m40-catalog.js?v=3"></script>
+</body>
+</html>

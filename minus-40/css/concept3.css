@@ -1,0 +1,403 @@
+/* =========================================================
+   index.html: надпись на стекле + погода, «Следующий дроп во льду»
+   (дополнения к concept2.css)
+   ========================================================= */
+
+/* ---------- шапка магазина: закреплена сверху ---------- */
+/* на первом экране — прозрачная, лежит на фото; после прокрутки — тёмная полоса во всю ширину */
+.site-top {
+  position: fixed; inset: 12px 12px auto; z-index: 50;
+  padding: 18px 20px; border-radius: 28px 28px 0 0;
+  pointer-events: none;   /* пустые места шапки не мешают рисовать на стекле */
+  transition: inset .45s var(--ease), padding .45s var(--ease), background .45s, border-radius .45s, box-shadow .45s;
+}
+.site-top > * { pointer-events: auto; }
+.site-top .logo { justify-self: center; font-size: clamp(26px, 2.7vw, 40px); transition: font-size .45s var(--ease), opacity .5s; }
+.site-top.stuck .logo { font-size: 24px; }
+.site-top.stuck {
+  inset: 0 0 auto; padding: 10px var(--pad); border-radius: 0;
+  background: rgba(22, 23, 24, .82);
+  -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
+  box-shadow: 0 1px 0 rgba(255,255,255,.08);
+}
+.site-top.stuck .pillnav { background: rgba(255,255,255,.05); }
+html { scroll-padding-top: 76px; }   /* заголовки разделов не прячутся под шапкой */
+
+/* ---------- первый экран: только стекло с надписью и кнопка ---------- */
+.hero::before { background: linear-gradient(to top, rgba(10,10,11,.6) 0%, rgba(10,10,11,.25) 22%, transparent 45%); }
+/* низ первого экрана: фраза «что продаём» и кнопка */
+.hero-foot {
+  position: absolute; z-index: 2; left: clamp(20px, 4vw, 52px); bottom: clamp(22px, 4vw, 52px);
+  display: grid; justify-items: start; gap: clamp(16px, 2vw, 26px);
+}
+/* фраза в две строки, заглавными, серебристая — как логотип */
+.hero-lead {
+  margin: 0;
+  font-size: clamp(18px, 1.9vw, 28px); font-weight: 500; line-height: 1.18; letter-spacing: .03em;
+  text-transform: uppercase;
+}
+.hero-lead span {
+  display: block; width: fit-content; white-space: nowrap;
+  /* серебро: светлый верх, тёмная полоса чуть ниже середины, снова светлый низ — как у металла;
+     поверх иногда пробегает блик, как по логотипу */
+  background:
+    linear-gradient(100deg, transparent 42%, rgba(255,255,255,.95) 50%, transparent 58%) 100% 0 / 300% 100% no-repeat,
+    linear-gradient(180deg, #ffffff 0%, #f0f0ef 30%, #8d9093 54%, #d4d5d6 72%, #ffffff 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+  filter: blur(0) drop-shadow(0 1px 10px rgba(0, 0, 0, .35));
+  transition: opacity 1s .4s, transform 1.2s .4s var(--ease), filter 1.2s .4s var(--ease);
+  animation: glint-lead 8s 6s ease-in-out infinite;
+}
+@keyframes glint-lead {
+  0%, 78% { background-position: 100% 0, 0 0; }
+  100% { background-position: 0 0, 0 0; }
+}
+.hero-lead span:nth-child(2) { transition-delay: .6s; }   /* вторая строка чуть позже первой */
+/* пока надпись летит в шапку, фразы нет; потом она проявляется, как из тумана */
+.logo-wait .hero-lead span { opacity: 0; transform: translateY(.35em); filter: blur(10px) drop-shadow(0 1px 10px rgba(0, 0, 0, .35)); }
+.hero-foot .hero-cta { position: static; }
+.frost-hint { bottom: auto; top: 88px; }
+.wipe-ring { border-color: rgba(255,255,255,.65); }
+
+/* ---------- бегущая строка: тихая полоска мелким шрифтом, не спорит с фразой на фото ---------- */
+:root { --tick: clamp(40px, 3.4vw, 50px); }
+.ticker { border-bottom: 1px solid rgba(255,255,255,.07); }
+.ticker-track { animation-duration: 70s; }
+.ticker-track > * { margin-right: clamp(16px, 1.6vw, 24px); }
+.ticker span { font-size: clamp(11.5px, .9vw, 13px); font-weight: 500; letter-spacing: .12em; color: var(--dim); }
+.ticker i { font-size: 10px; opacity: .35; }
+
+/* ---------- «Следующий дроп во льду» ---------- */
+.next {
+  border-radius: 28px; padding: clamp(28px, 4vw, 64px);
+  background: linear-gradient(160deg, #26282a 0%, #18191a 70%);
+  border: 1px solid rgba(255,255,255,.07);
+  display: grid; grid-template-columns: minmax(260px, .8fr) 2fr; gap: clamp(28px, 4vw, 64px); align-items: center;
+}
+.next-info .small { margin-bottom: 12px; }
+.next-info .sec-lead { margin: 18px 0 26px; }
+.countdown { display: flex; gap: 8px; margin-bottom: 26px; }
+.countdown div {
+  min-width: 64px; padding: 12px 8px 10px; border-radius: 14px; text-align: center;
+  background: rgba(255,255,255,.06); border: 1px solid var(--glass-line);
+}
+.countdown b { display: block; font-size: clamp(26px, 2.6vw, 36px); font-weight: 300; line-height: 1; font-variant-numeric: tabular-nums; letter-spacing: -.03em; }
+.countdown span { display: block; margin-top: 6px; font-size: 11px; color: var(--dim); text-transform: uppercase; letter-spacing: .06em; }
+
+.next-cards { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 1.4vw, 20px); }
+.ncard { display: grid; align-content: start; }
+.ncard-photo {
+  position: relative; aspect-ratio: 3 / 4; border-radius: 20px; overflow: hidden; margin-bottom: 14px;
+  background: #4f5254; cursor: crosshair; touch-action: manipulation;
+  -webkit-user-select: none; user-select: none;
+}
+.ncard-photo img { position: absolute; inset: 0; width: 100%; height: 100% !important; object-fit: cover; opacity: 0; transition: opacity .3s; }
+.ncard-cut img { object-fit: contain; padding: 8%; }
+.ncard-photo canvas { position: absolute; inset: 0; z-index: 1; width: 100%; height: 100%; pointer-events: none; }
+.ncard.open .ncard-photo img { opacity: 1; }
+.ncard.open .ncard-photo { cursor: default; }
+
+/* подпись поверх льда */
+.ncard-tap {
+  position: absolute; z-index: 2; left: 50%; bottom: 14px; transform: translateX(-50%);
+  padding: 8px 14px; border-radius: 999px; white-space: nowrap; pointer-events: none;
+  background: rgba(20,21,22,.55); border: 1px solid var(--glass-line);
+  -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  font-size: 12.5px; transition: opacity .4s;
+}
+.ncard-tap.gone { opacity: 0; }
+.ncard-big {
+  inset: 0; left: 0; bottom: 0; transform: none; border: 0; background: none; backdrop-filter: none; -webkit-backdrop-filter: none;
+  display: grid; place-content: center; text-align: center; white-space: normal; padding: 20px;
+  font-size: 14px; color: var(--ink); text-shadow: 0 1px 12px rgba(255,255,255,.6);
+}
+.ncard-big b { display: block; font-size: clamp(56px, 6vw, 88px); font-weight: 300; line-height: 1; letter-spacing: -.04em; margin-bottom: 6px; }
+.ncard-more .ncard-photo { cursor: not-allowed; }
+
+.ncard-body .card-meta { margin-bottom: 6px; }
+.ncard-when { margin: 0; font-size: 12.5px; color: var(--dim); }
+
+/* анимация выключена в системе: вещи просто размыты */
+.ncard.noice .ncard-photo img { opacity: 1; filter: blur(18px) grayscale(.6); transform: scale(1.15); }
+.ncard.noice .ncard-tap { display: none; }
+.ncard-more.noice .ncard-photo { background: #b9bcbe; }
+
+@media (max-width: 1100px) {
+  .site-top { grid-template-columns: auto 1fr auto; }
+  .next { grid-template-columns: 1fr; }
+}
+@media (max-width: 760px) {
+  .site-top { inset: 8px 8px auto; padding: 14px; border-radius: 22px 22px 0 0; grid-template-columns: 1fr auto; }
+  .site-top .logo { justify-self: start; }
+  .site-top.stuck { padding: 10px 14px; }
+  .hero { min-height: calc(100svh - 8px - var(--tick)); padding: 0; }
+  .hero .v2-photo { height: 100% !important; top: 0; bottom: 0; }
+  .hero::before { background: linear-gradient(to top, rgba(10,10,11,.65) 0%, rgba(10,10,11,.3) 24%, transparent 46%); }
+  .hero-foot { left: 16px; right: 16px; bottom: 16px; justify-items: stretch; }
+  .hero-lead { font-size: 19px; }
+  .next { border-radius: 22px; padding: 28px 16px 20px; }
+  .next-cards { grid-template-columns: 1fr 1fr; gap: 10px; }
+  .ncard-more { grid-column: span 2; }
+  .ncard-more .ncard-photo { aspect-ratio: 2 / 1; }
+  .countdown div { min-width: 0; flex: 1; }
+  .ncard-photo { border-radius: 16px; }
+  .ncard-tap { font-size: 11.5px; padding: 7px 11px; }
+}
+@media (max-width: 370px) {
+  .hero-lead { font-size: 16px; }   /* самые узкие телефоны: строка влезает целиком */
+}
+
+/* =========================================================
+   «На весь экран»: блоки во всю ширину, прямые углы (выбрано 07.12)
+   включается классом .sq на <html>; без него — прежние скруглённые блоки
+   ========================================================= */
+.sq { --r: 0px; }
+/* всё прямоугольное, круглыми остаются только точки и счётчик корзины */
+.sq *:not(.cart-count):not(.spot-dot):not(.wipe-ring):not(.live-dot):not(.hint-dot) { border-radius: 0 !important; }
+.sq .hero-wrap, .sq .frame { padding: 0; }
+.sq .hero { min-height: calc(100svh - var(--tick)); }
+.sq .site-top { inset: 0 0 auto; }
+.sq .site-top.stuck { padding: 10px var(--pad); }
+/* соседние блоки во всю ширину разделяем тонкой линией */
+.sq .next, .sq .week, .sq .room { border: 0; border-top: 1px solid rgba(255,255,255,.08); }
+.sq .ticker { border-top: 1px solid rgba(255,255,255,.08); }
+@media (max-width: 760px) {
+  .sq .site-top { inset: 0 0 auto; }
+  .sq .hero { min-height: calc(100svh - var(--tick)); }
+}
+
+
+/* =========================================================
+   «Зима вживую»: настоящие фото, живые позы и свет
+   ========================================================= */
+.live {
+  padding: clamp(56px, 8vw, 120px) clamp(20px, 4vw, 64px) clamp(48px, 6vw, 96px);
+  background: linear-gradient(170deg, #1d1f20 0%, #121314 80%);
+}
+.live .sec-lead b { color: var(--white); font-weight: 500; }
+/* три фото одного размера и одной формы (2:3, как сами снимки) */
+.live-grid {
+  list-style: none; margin: 0; padding: 0;
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: clamp(10px, 1.4vw, 20px);
+}
+/* фото всегда во всю ширину колонки (без пустых промежутков); если экран низкий — фото чуть ниже, края обрезаются */
+.live-grid li { position: relative; overflow: hidden; border-radius: 20px; background: #2a2c2e; width: 100%; aspect-ratio: 2 / 3; max-height: max(460px, calc(100svh - 180px)); }
+.live-grid img {
+  width: 100%; height: 100%; object-fit: cover; display: block;
+  transition: transform 1.4s var(--ease);
+}
+.live-grid li:hover img { transform: scale(1.04); }
+.live-btn { margin-top: clamp(24px, 3vw, 40px); }
+.sq .live { border-top: 1px solid rgba(255,255,255,.08); }
+@media (max-width: 760px) {
+  .live { padding: 48px 16px 32px; }
+  /* на телефоне фото листаются пальцем вбок, все одного размера */
+  .live-grid {
+    display: flex; gap: 8px; overflow-x: auto; scroll-snap-type: x mandatory;
+    margin: 0 -16px; padding: 0 16px; scrollbar-width: none;
+  }
+  .live-grid::-webkit-scrollbar { display: none; }
+  .live-grid li { flex: 0 0 78%; scroll-snap-align: center; max-height: none; border-radius: 16px; }
+  .live-btn { width: 100%; }
+}
+
+
+/* =========================================================
+   Морозный логотип MINUS 40°: серебро без голубизны (как весь сайт), внутри узор инея,
+   иногда по ним пробегает блик (добавлено 07.12)
+   ========================================================= */
+.logo {
+  background:
+    linear-gradient(100deg, transparent 42%, rgba(255,255,255,.95) 50%, transparent 58%) 100% 0 / 300% 100% no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='34' height='34'%3E%3Cg stroke='%23fff' stroke-width='.7' stroke-opacity='.8' fill='none'%3E%3Cpath d='M4 6l5 3M6 3l1 6M20 4l6 6M23 3l-2 8M12 18l7 2M15 15l1 7M27 22l4 6M29 20l-1 9M5 26l6 1M8 23v7'/%3E%3C/g%3E%3Cg fill='%23fff' fill-opacity='.85'%3E%3Ccircle cx='17' cy='9' r='.8'/%3E%3Ccircle cx='3' cy='17' r='.6'/%3E%3Ccircle cx='24' cy='30' r='.7'/%3E%3Ccircle cx='31' cy='13' r='.6'/%3E%3C/g%3E%3C/svg%3E") 0 0 / 34px 34px,
+    linear-gradient(175deg, #ffffff 0%, #ececea 34%, #a9acaf 52%, #f4f4f2 68%, #c2c4c6 100%);
+  -webkit-background-clip: text; background-clip: text;
+  color: transparent; -webkit-text-fill-color: transparent;
+  filter: drop-shadow(0 0 .3em rgba(255, 255, 255, .22));
+  animation: glint 8s 4s ease-in-out infinite;
+}
+.logo .logo-num { font-weight: 400; }
+@keyframes glint {
+  0%, 78% { background-position: 100% 0, 0 0, 0 0; }
+  100% { background-position: 0 0, 0 0, 0 0; }
+}
+/* на главной логотип ждёт, пока в него прилетит надпись со стекла */
+.logo-wait .site-top .logo { opacity: 0; }
+/* момент, когда крупинки долетели: логотип вспыхивает и остывает */
+.logo.frost-in { animation: frost-in 1.3s var(--ease), glint 8s 4s ease-in-out infinite; }
+@keyframes frost-in {
+  from { filter: brightness(2.4) drop-shadow(0 0 .6em rgba(255, 255, 255, .9)); }
+  to { filter: drop-shadow(0 0 .3em rgba(255, 255, 255, .22)); }
+}
+/* холст с летящими крупинками — поверх всего, клики не перехватывает */
+.fly-frost { position: fixed; inset: 0; z-index: 60; width: 100vw; height: 100vh; pointer-events: none; transition: opacity .9s; }
+.fly-frost.gone { opacity: 0; }
+@media (max-width: 760px) {
+  .site-top .logo { font-size: 27px; }
+  .site-top.stuck .logo { font-size: 21px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .logo, .logo.frost-in, .hero-lead span { animation: none; }
+}
+
+/* =========================================================
+   Панорама на весь экран: настоящая съёмка на снегу (после каталога)
+   ========================================================= */
+.pano {
+  position: relative; overflow: hidden;
+  height: 100svh; min-height: 520px; max-height: 1100px;
+  background: #cdd5d9;
+}
+.pano img {
+  position: absolute; inset: 0; width: 100%; height: 100%;
+  object-fit: cover; object-position: 50% 55%; display: block;
+}
+/* светлое фото: текст тёмный, без плашек */
+.pano-text {
+  position: absolute; left: var(--pad, clamp(20px, 4vw, 64px)); bottom: clamp(28px, 6vw, 72px);
+  margin: 0; max-width: 16ch;
+  color: #17181a; font-size: clamp(26px, 3.6vw, 54px); font-weight: 600; line-height: 1.04; letter-spacing: .005em;
+  text-transform: uppercase;
+}
+.pano-text .small { display: block; margin-bottom: 14px; color: rgba(23,24,26,.62); font-weight: 500; letter-spacing: .08em; }
+@media (max-width: 760px) {
+  .pano { height: 78svh; min-height: 440px; }
+  .pano img { object-position: 50% 50%; }
+}
+/* «Не в студии»: на фото с идущими парнями люди внизу кадра, небо сверху */
+.live-grid img.live-low { object-position: 50% 78%; }
+
+/* =========================================================
+   «Осень уходит» помещается в один экран (08.12):
+   на компьютере заголовок слева, плитка −40% и две вещи справа в один ряд
+   ========================================================= */
+@media (min-width: 1000px) {
+  .sale {
+    display: grid; grid-template-columns: minmax(240px, 1fr) 3fr; gap: clamp(28px, 3vw, 56px);
+    align-items: start;
+    padding-top: clamp(48px, 5vw, 80px); padding-bottom: clamp(48px, 5vw, 80px);
+  }
+  .sale .sec-top { flex-direction: column; align-items: flex-start; margin: 0; position: sticky; top: 96px; }
+  .sale .cards { gap: clamp(12px, 1.4vw, 20px); }
+  .sale .card-photo { aspect-ratio: 3 / 4; max-height: 56svh; }
+  .sale .card-sale .more-num { font-size: clamp(64px, 6.4vw, 112px); }
+}
+
+/* ---------- каталог: экран сейла (08.12) ---------- */
+.winter[hidden], .sale-head[hidden] { display: none !important; }
+.sale-head {
+  display: grid; grid-template-columns: auto 1fr; align-items: end; gap: 16px clamp(24px, 4vw, 64px);
+  margin: 0 0 clamp(24px, 3vw, 40px); padding: clamp(24px, 3.4vw, 48px);
+  background: var(--white); color: var(--ink);
+}
+.sale-big { margin: 0; font-size: clamp(88px, 13vw, 200px); font-weight: 500; line-height: .82; letter-spacing: -.05em; }
+.sale-info p { margin: 0; max-width: 40ch; color: rgba(15, 16, 17, .66); font-size: 15px; }
+.sale-info .sale-h { margin: 0 0 10px; color: var(--ink); font-size: clamp(24px, 2.4vw, 36px); font-weight: 600; text-transform: uppercase; letter-spacing: -.01em; line-height: 1; }
+.sale-back {
+  display: inline-flex; align-items: center; height: 44px; margin-top: 18px; padding: 0 20px;
+  background: var(--ink); color: var(--white); font-size: 12px; font-weight: 600; letter-spacing: .08em; text-transform: uppercase;
+}
+.sale-back:hover { opacity: .85; }
+@media (max-width: 760px) {
+  .sale-head { grid-template-columns: 1fr; padding: 22px; }
+}
+
+/* =========================================================
+   «Почти sold out»: последние штуки (js/sold-fx.js)
+   ========================================================= */
+.v1-jacket { transform: translate3d(var(--mx, 0), var(--my, 0), 0) rotate(var(--rot, 0deg)); }
+.week .spot { z-index: 3; }
+
+/* подписи к точкам: серая плашка за краем куртки, от неё линия до кружочка
+   (--len — длина линии, задаётся у каждой точки в index.html; cqw = процент ширины куртки) */
+.week .v1-stage { container-type: inline-size; }
+.week .spot-label {
+  top: 0; transform: translateY(-50%);
+  padding: 8px 12px; border: 1px solid rgba(244,244,242,.12);
+  background: rgba(24,25,27,.72); -webkit-backdrop-filter: blur(8px); backdrop-filter: blur(8px);
+  line-height: 1.2;
+}
+.week .spot.left .spot-label { right: calc(7px + var(--len, 40px)); padding-left: 12px; text-align: left; }
+.week .spot.right .spot-label { left: calc(7px + var(--len, 40px)); padding-right: 12px; }
+.week .spot-label::after {
+  content: ""; position: absolute; top: 50%; width: var(--len, 40px); height: 1px;
+  background: rgba(244,244,242,.6);
+}
+.week .spot.left .spot-label::after { left: 100%; }
+.week .spot.right .spot-label::after { right: 100%; }
+
+/* огромная цифра за курткой */
+.fx-big {
+  position: absolute; z-index: 1; left: calc(var(--pad) + 26px); top: 54%; transform: translateY(-50%);
+  display: grid; justify-items: start; pointer-events: none;
+  opacity: 0; transition: opacity .5s;
+}
+.week[data-fx="2"] .fx-big { opacity: 1; }
+.fx-big b {
+  font-size: clamp(150px, 27vh, 290px); font-weight: 800; line-height: .8; letter-spacing: -.06em;
+  color: transparent; -webkit-text-stroke: 2px rgba(244,244,242,.28);
+  font-variant-numeric: tabular-nums; transition: color .6s, -webkit-text-stroke-color .6s;
+}
+.fx-big span {
+  margin: 14px 0 0 8px; font-size: 13px; letter-spacing: .3em; text-transform: uppercase; color: var(--dim);
+}
+.week.fx-done .fx-big b { color: rgba(244,244,242,.1); -webkit-text-stroke-color: rgba(244,244,242,.5); animation: fx-thump .7s var(--ease); }
+@keyframes fx-thump { 40% { transform: scale(1.06); } }
+.stock span { transition: width .2s linear; }
+
+@media (max-width: 760px) {
+  .fx-big { position: static; order: 2; transform: none; }
+  .fx-big b { font-size: 130px; }
+}
+
+/* =========================================================
+   «Подобрать размер» на странице товара (js/size-fit.js)
+   ========================================================= */
+.fit {
+  margin: 0; padding: clamp(22px, 2.4vw, 32px); background: var(--ink); color: var(--white);
+  display: grid; gap: 18px;
+  --dim: rgba(244,244,242,.66); --line: rgba(244,244,242,.22);
+}
+.fit-h { margin: 0; font-size: clamp(19px, 1.7vw, 24px); font-weight: 600; text-transform: uppercase; letter-spacing: -.01em; line-height: 1.1; }
+.fit-name { font-size: 12px; letter-spacing: .06em; text-transform: uppercase; color: var(--dim); }
+.fit-row { display: grid; grid-template-columns: 1fr auto; gap: 8px 12px; align-items: baseline; }
+.fit-row output { font-weight: 600; font-variant-numeric: tabular-nums; }
+.fit-row input { grid-column: 1 / -1; }
+.fit input[type=range] {
+  -webkit-appearance: none; appearance: none; width: 100%; height: 28px; margin: 0; background: transparent; cursor: pointer;
+}
+.fit input[type=range]::-webkit-slider-runnable-track {
+  height: 3px; background: linear-gradient(to right, var(--white) var(--fill, 50%), rgba(244,244,242,.2) var(--fill, 50%));
+}
+.fit input[type=range]::-moz-range-track { height: 3px; background: rgba(244,244,242,.2); }
+.fit input[type=range]::-moz-range-progress { height: 3px; background: var(--white); }
+.fit input[type=range]::-webkit-slider-thumb {
+  -webkit-appearance: none; width: 22px; height: 22px; margin-top: -9.5px; background: var(--white); border: 0;
+  box-shadow: 0 0 0 6px rgba(244,244,242,.12);
+}
+.fit input[type=range]::-moz-range-thumb { width: 22px; height: 22px; background: var(--white); border: 0; border-radius: 0; }
+.fit-how { margin: 0; padding: 0; border: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 6px; }
+.fit-how legend { padding: 0; margin-bottom: 10px; }
+.fit-how label { position: relative; }
+.fit-how input { position: absolute; opacity: 0; inset: 0; margin: 0; cursor: pointer; }
+.fit-how span {
+  display: grid; place-items: center; height: 44px; padding: 0 6px; text-align: center;
+  border: 1px solid var(--line); font-size: 13px; font-weight: 500; transition: background .2s, color .2s, border-color .2s;
+}
+.fit-how input:hover + span { border-color: var(--white); }
+.fit-how input:checked + span { background: var(--white); color: var(--ink); border-color: var(--white); }
+.fit-how input:focus-visible + span { outline: 2px solid var(--white); outline-offset: 3px; }
+.fit-res { display: grid; grid-template-columns: auto 1fr; gap: 18px; align-items: center; padding-top: 16px; border-top: 1px solid var(--line); }
+.fit-size {
+  min-width: 2.2ch; font-size: clamp(56px, 5vw, 76px); font-weight: 600; line-height: .9; letter-spacing: -.04em; text-align: center;
+}
+.fit-size.pop { animation: fit-pop .45s var(--ease); }
+@keyframes fit-pop { from { transform: translateY(10px); opacity: 0; } }
+.fit-txt { margin: 0; font-size: 14.5px; line-height: 1.4; }
+.fit-note { margin: 6px 0 0; font-size: 12.5px; color: var(--dim); }
+.fit-note:empty { display: none; }
+@media (max-width: 760px) {
+  .fit-how span { font-size: 12px; }
+  .fit-res { gap: 14px; }
+}
