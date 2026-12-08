@@ -17,7 +17,7 @@
       box.innerHTML = `
         <div class="empty">
           <p class="empty-h">Пока пусто</p>
-          <p class="sec-lead">Новый дроп выходит каждую пятницу, почти всё в&nbsp;2–3 экземплярах. Начни с&nbsp;того, что уже есть.</p>
+          <p class="sec-lead">Новый дроп выходит каждую пятницу, каждый размер в&nbsp;одном экземпляре. Начни с&nbsp;того, что уже есть.</p>
           <a class="btn" href="m40-catalog.html">В каталог <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
         <ul class="cards cat-grid">${pick.map(card).join("")}</ul>`;

@@ -1,7 +1,10 @@
 /* =========================================================
    MINUS 40 — блок «Почти sold out»: «последние штуки»
    Когда блок появляется на экране, огромная цифра за курткой
-   и счётчик «Осталось» бегут с 30 до 2, полоска заполняется.
+   и счётчик «Осталось» бегут с 5 до 1, полоска заполняется.
+   (08.12: было 30 → 2, но это спорило с текстом про штучный товар.
+   Теперь каждый размер в одном экземпляре: 5 размеров = 5 курток, остался последний)
+   (Тепловизор и иней убраны 08.12, старая версия — _src/do-pravok-08-12-vecher/sold-fx.js)
    ========================================================= */
 (() => {
   const sec = document.getElementById("hit");
@@ -15,28 +18,29 @@
   /* огромная цифра за курткой */
   const big = document.createElement("div");
   big.className = "fx-big"; big.setAttribute("aria-hidden", "true");
-  big.innerHTML = "<b>2</b><span>осталось</span>";
+  big.innerHTML = "<b>1</b><span>остался</span>";
   stage.before(big);
-  const bigNum = big.querySelector("b");
+  const bigNum = big.querySelector("b"), bigWord = big.querySelector("span");
 
   const stockBar = sec.querySelector(".stock span");
-  const stockTxt = sec.querySelector(".stock-txt b");
+  const stockTxt = sec.querySelector(".stock-txt b"), stockWord = sec.querySelector(".stock-txt span");
   const soldTxt = sec.querySelector(".v1-left-top .small");
   sec.dataset.fx = "2";
 
   let run = 0;
   function runCount() {
-    const id = ++run, t0 = performance.now(), dur = reduce ? 0 : 2600;
+    const id = ++run, t0 = performance.now(), dur = reduce ? 0 : 1800;
     sec.classList.remove("fx-done");
     const step = now => {
       if (id !== run) return;
       const p = dur ? clamp((now - t0) / dur, 0, 1) : 1;
       const e = 1 - Math.pow(1 - p, 3);              // в конце замедляется
-      const left = Math.round(30 - 28 * e);
-      bigNum.textContent = left;
-      if (stockTxt) stockTxt.textContent = left + " из 30";
-      if (soldTxt) soldTxt.innerHTML = `<b>Хит дропа</b> · разобрали ${30 - left} из&nbsp;30`;
-      if (stockBar) stockBar.style.width = (100 * (30 - left) / 30).toFixed(1) + "%";
+      const left = Math.round(5 - 4 * e), word = left === 1 ? "остался" : "осталось";
+      bigNum.textContent = left; bigWord.textContent = word;
+      if (stockTxt) stockTxt.textContent = left + " из 5";
+      if (stockWord) stockWord.textContent = word[0].toUpperCase() + word.slice(1);
+      if (soldTxt) soldTxt.innerHTML = `<b>Хит дропа</b> · разобрали ${5 - left} из&nbsp;5`;
+      if (stockBar) stockBar.style.width = (100 * (5 - left) / 5).toFixed(1) + "%";
       if (p < 1) requestAnimationFrame(step); else sec.classList.add("fx-done");
     };
     requestAnimationFrame(step);

@@ -41,7 +41,7 @@
     .slice(0, 4);
 
   box.innerHTML = `
-  <p class="small crumbs"><a href="index.html">Главная</a> / <a href="m40-catalog.html">Каталог</a> / <a href="m40-catalog.html?${p.sale ? "sale=1" : "type=" + p.type}">${p.sale ? "Сейл" : TYPES[p.type]}</a></p>
+  <p class="small crumbs"><a href="concept3.html">Главная</a> / <a href="m40-catalog.html">Каталог</a> / <a href="m40-catalog.html?${p.sale ? "sale=1" : "type=" + p.type}">${p.sale ? "Сейл" : TYPES[p.type]}</a></p>
 
   <div class="pp-grid">
     <div class="pp-media">
@@ -110,7 +110,7 @@
         <div class="sizes pp-sizes" role="radiogroup" aria-labelledby="size-label">
           ${SIZES.map(s => {
             const k = (p.stock || {})[s] || 0;
-            return `<button type="button" role="radio" aria-checked="false" data-size="${s}" ${k ? "" : 'disabled title="Нет в наличии"'}>${s}${k === 1 ? "<small>1&nbsp;шт.</small>" : ""}</button>`;
+            return `<button type="button" role="radio" aria-checked="false" data-size="${s}" ${k ? "" : 'disabled title="Нет в наличии"'}>${s}</button>`;
           }).join("")}
         </div>
         <p class="pp-msg" id="pp-msg" role="alert"></p>
