@@ -9,8 +9,9 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="img/catalog/hudi.jpg" fetchpriority="high">
 <link rel="stylesheet" href="css/concept2.css?v=12">
-<link rel="stylesheet" href="css/concept3.css?v=26">
+<link rel="stylesheet" href="css/concept3.css?v=27">
 <link rel="stylesheet" href="css/m40.css?v=4">
 <script>
 document.documentElement.classList.add("js");
@@ -44,8 +45,8 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEl
 
 <!-- ===== 1. Первый экран: палец пишет MINUS 40 на запотевшем стекле, потом стекло оттаивает ===== -->
 <div class="v2-wrap hero-wrap">
-<section class="v2 hero" aria-labelledby="hero-h">
-  <img class="v2-photo" src="img/catalog/hudi.jpg" width="1086" height="1448" alt="Парень в сером пуховике с высоким капюшоном и шапке">
+<section class="v2 hero fog-wait" aria-labelledby="hero-h">
+  <img class="v2-photo" src="img/catalog/hudi.jpg" fetchpriority="high" width="1086" height="1448" alt="Парень в сером пуховике с высоким капюшоном и шапке">
   <canvas class="frost" aria-hidden="true"></canvas>
 
   <h1 class="sr" id="hero-h">MINUS 40 — мужская верхняя одежда для сибирской зимы</h1>
@@ -214,7 +215,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEl
     <p class="sec-lead">Пуховик живёт на&nbsp;улице, а&nbsp;не&nbsp;на&nbsp;вешалке. Отметь <b>@minus40</b> в&nbsp;сторис, и&nbsp;твоё фото появится здесь.</p>
   </div>
   <ul class="live-grid">
-    <li class="reveal" style="--i:0"><img src="img/zhivye/dvoe-begut.jpg" width="889" height="1333" alt="Двое парней в пуховиках бегут по снегу, из-под ног летит снег" loading="lazy"></li>
+    <li class="reveal" style="--i:0"><img class="live-top" src="img/zhivye/dvoe-begut.jpg" width="889" height="1333" alt="Двое парней в пуховиках бегут по снегу, из-под ног летит снег" loading="lazy"></li>
     <li class="reveal" style="--i:1"><img class="live-low" src="img/zhivye/troe-idut.jpg" width="1300" height="1950" alt="Трое парней в пуховиках идут по заснеженному полю навстречу" loading="lazy"></li>
     <li class="reveal" style="--i:2"><img src="img/zhivye/sneg-kapyushon.jpg" width="1300" height="1950" alt="Парень в сером пуховике натянул капюшон худи до носа, вокруг снег" loading="lazy"></li>
   </ul>
@@ -312,7 +313,7 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEl
 <script src="js/m40.js?v=6"></script>
 <script src="js/concept2.js?v=9"></script>
 <script src="js/ice.js?v=6"></script>
-<script src="js/fog-write.js?v=14"></script>
+<script src="js/fog-write.js?v=15"></script>
 <script src="js/next-drop.js?v=2"></script>
 <script src="js/sold-fx.js?v=7"></script>
 </body>

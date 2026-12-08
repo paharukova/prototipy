@@ -1,5 +1,5 @@
 /* =========================================================
-   Первый экран index.html: «надпись пальцем по запотевшему стеклу»
+   Первый экран concept3.html: «надпись пальцем по запотевшему стеклу»
    1) стекло запотевает, по краям иней
    2) «палец» сам крупно пишет на стекле MINUS 40, по буквам стекают капли
    3) через 2 секунды стекло оттаивает: от букв во все стороны,
@@ -26,7 +26,7 @@
   const rnd = (a, b) => a + Math.random() * (b - a);
 
   /* если анимация выключена в системе — стекла нет, остаётся просто фото */
-  if (reduce) return;
+  if (reduce) { hero.classList.remove("fog-wait"); return; }
 
   /* ---------- буквы «пальцем»: каждая — набор линий в квадрате высотой 1 ---------- */
   function curve(pts, n) {   // плавная линия через точки (сплайн Катмулла — Рома)
@@ -449,12 +449,14 @@
   }
 
   /* ---------- запуск: фото загрузилось → стекло запотевает → палец пишет ---------- */
+  /* 08.12: стекло уже запотевшее с первой секунды — чистое фото до надписи не мелькает.
+     Пока фото грузится, вместо него серая «дымка» из CSS (класс fog-wait у героя) */
   function start() {
     build();
-    started = true; intro = true;
+    started = true;
+    ctx.drawImage(off, 0, 0);   // сразу полностью запотевшее стекло
+    hero.classList.remove("fog-wait");
     setTimeout(() => {
-      intro = false;
-      ctx.drawImage(off, 0, 0);   // стекло полностью запотело
       setTimeout(() => write((seeds, trail, r) => {
         written = true;
         setTimeout(() => {   // надпись держится 2 секунды, потом замерзает инеем и улетает в шапку, а стекло оттаивает
@@ -462,11 +464,14 @@
           setTimeout(() => thaw(seeds), 500);
         }, 2000);
       }), 300);
-    }, 1400);
+    }, 500);
     requestAnimationFrame(frame);
   }
 
-  if (photo.complete && photo.naturalWidth) start(); else photo.addEventListener("load", start, { once: true });
+  if (photo.complete && photo.naturalWidth) start(); else {
+    photo.addEventListener("load", start, { once: true });
+    photo.addEventListener("error", () => hero.classList.remove("fog-wait"), { once: true });
+  }
 
   if ("IntersectionObserver" in window) {   // первый экран не виден — не тратим силы
     new IntersectionObserver(([en]) => {
