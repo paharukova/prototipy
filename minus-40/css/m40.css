@@ -460,10 +460,13 @@
   .opt-price { grid-column: 2; }
 }
 
-/* плашки «Новинка», «Осталось 2», «−40%» — внизу фото, чтобы не закрывать лица */
-.card-photo .badge { top: auto; bottom: 12px; }
-.badges { top: auto; bottom: 14px; }
-/* у замороженной вещи лица не видно, а внизу надпись «Откроем в пятницу» — плашка остаётся сверху */
-.card-frozen .card-photo .badge { top: 12px; bottom: auto; }
-/* лёд разбит, вещь видно — плашка тоже уходит вниз (надпись «Откроем в пятницу» к этому времени гаснет) */
-.card-frozen.open .card-photo .badge { top: auto; bottom: 12px; }
+/* плашки «Новинка», «Осталось 2», «−40%»: на компьютере — сверху (фото крупные, до лица не достают),
+   на телефоне — внизу фото, чтобы не закрывать лица */
+@media (max-width: 760px) {
+  .card-photo .badge { top: auto; bottom: 12px; }
+  .badges { top: auto; bottom: 14px; }
+  /* у замороженной вещи лица не видно, а внизу надпись «Стукни 3 раза» — плашка остаётся сверху */
+  .card-frozen .card-photo .badge { top: 12px; bottom: auto; }
+  /* лёд разбит, вещь видно — плашка тоже уходит вниз */
+  .card-frozen.open .card-photo .badge { top: auto; bottom: 12px; }
+}
