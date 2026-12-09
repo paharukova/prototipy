@@ -9,9 +9,11 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Geologica:wght@300;400;500;600;800&display=swap" rel="stylesheet">
-<link rel="preload" as="image" href="img/catalog/hudi.jpg" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero/pole.jpg" media="(max-width: 760px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero/pole-shir-sprava.jpg" media="(min-width: 761px) and (max-width: 1500px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/hero/pole-shir.jpg" media="(min-width: 1501px)" fetchpriority="high">
 <link rel="stylesheet" href="css/concept2.css?v=12">
-<link rel="stylesheet" href="css/concept3.css?v=32">
+<link rel="stylesheet" href="css/concept3.css?v=40">
 <link rel="stylesheet" href="css/m40.css?v=6">
 <script>
 document.documentElement.classList.add("js");
@@ -46,7 +48,18 @@ if (!matchMedia("(prefers-reduced-motion: reduce)").matches) document.documentEl
 <!-- ===== 1. Первый экран: палец пишет MINUS 40 на запотевшем стекле, потом стекло оттаивает ===== -->
 <div class="v2-wrap hero-wrap">
 <section class="v2 hero fog-wait" aria-labelledby="hero-h">
-  <img class="v2-photo" src="img/catalog/hudi.jpg" fetchpriority="high" width="1086" height="1448" alt="Парень в сером пуховике с высоким капюшоном и шапке">
+  <!-- телефон: вертикальное фото; компьютер: то же фото, расширенное до широкого.
+       Ноутбуки (до 1500px): парень стоит правее, чтобы фраза внизу слева не наезжала на куртку -->
+  <picture>
+    <source media="(max-width: 760px)" srcset="img/hero/pole.jpg">
+    <source media="(max-width: 1500px)" srcset="img/hero/pole-shir-sprava.jpg">
+    <img class="v2-photo" src="img/hero/pole-shir.jpg" fetchpriority="high" alt="Парень в сером пуховике и шапке в снежном поле">
+  </picture>
+  <picture>
+    <source media="(max-width: 760px)" srcset="img/hero/pole.jpg">
+    <source media="(max-width: 1500px)" srcset="img/hero/pole-shir-sprava.jpg">
+    <img class="hero-bg" src="img/hero/pole-shir.jpg" alt="" aria-hidden="true">
+  </picture>
   <canvas class="frost" aria-hidden="true"></canvas>
 
   <h1 class="sr" id="hero-h">MINUS 40 — мужская верхняя одежда для сибирской зимы</h1>

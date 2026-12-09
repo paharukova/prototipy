@@ -24,7 +24,46 @@
 html { scroll-padding-top: 76px; }   /* заголовки разделов не прячутся под шапкой */
 
 /* ---------- первый экран: только стекло с надписью и кнопка ---------- */
-.hero::before { background: linear-gradient(to top, rgba(10,10,11,.6) 0%, rgba(10,10,11,.25) 22%, transparent 45%); }
+/* фото в снежном поле (09.12). На компьютере фото на весь экран: края не затемняем,
+   только лёгкая полоса сверху под логотипом и меню; фраза внизу тёмная (см. ниже) */
+.hero::before { background: linear-gradient(to bottom, rgba(10,10,11,.3) 0%, transparent 16%); }
+/* широкое фото и так закрывает экран целиком — растушёвка краёв не нужна */
+@media (min-width: 761px) {
+  .hero .v2-photo { -webkit-mask-image: none; mask-image: none; }
+  /* фраза лежит на белом снегу: делаем её тёмным металлом (графит), без затемнения под ней */
+  .hero .hero-lead span {
+    background:
+      linear-gradient(100deg, transparent 42%, rgba(255,255,255,.7) 50%, transparent 58%) 100% 0 / 300% 100% no-repeat,
+      linear-gradient(180deg, #3a3d40 0%, #232527 45%, #5d6165 62%, #2b2d30 100%);
+    -webkit-background-clip: text; background-clip: text;
+    filter: blur(0) drop-shadow(0 1px 8px rgba(255, 255, 255, .45));
+  }
+  .logo-wait .hero .hero-lead span { filter: blur(10px) drop-shadow(0 1px 8px rgba(255, 255, 255, .45)); }
+  /* кнопка тоже графитовая, чтобы не терялась на снегу */
+  .hero-foot .hero-cta { background: #1f2123; color: #f4f4f2; }
+  .hero-foot .hero-cta:hover { background: #34373a; }
+  /* логотип над светлым небом: тёмная тень вокруг букв, пока шапка лежит на фото */
+  .site-top:not(.stuck) .logo:not(.frost-in) { filter: drop-shadow(0 1px 8px rgba(10,10,11,.5)); }
+}
+/* Снег и небо светлые, а буквы на стекле показывают настоящее фото — и выходили бледными.
+   Пока палец пишет, фото под стеклом притемнено (само стекло рисуется отдельно и не меняется),
+   а во время оттаивания плавно возвращается к обычной яркости.
+   Заставка: надпись ~0,5–3 с, держится до ~4,5 с, оттаивает до ~8 с (js/fog-write.js не трогаем) */
+.hero .v2-photo { animation: v2in 1.6s var(--ease) both, fog-dim 7s linear both; }
+@keyframes fog-dim {
+  0%, 64% { filter: contrast(1.06) brightness(.55); }
+  100% { filter: contrast(1.06) brightness(1); }
+}
+@media (prefers-reduced-motion: reduce) { .hero .v2-photo { animation: none; } }
+/* если экран шире фото (очень широкие мониторы): по бокам вместо серых полос —
+   то же фото, растянутое на весь экран и сильно размытое (небо и снег продолжаются) */
+.hero .hero-bg {
+  position: absolute; inset: -40px; z-index: -1; width: calc(100% + 80px); height: calc(100% + 80px) !important;
+  object-fit: cover; filter: blur(28px) brightness(.92) saturate(.8); pointer-events: none;
+}
+.hero { isolation: isolate; }
+/* <picture> не должен становиться лишней ячейкой сетки первого экрана */
+.hero picture { display: contents; }
 /* низ первого экрана: фраза «что продаём» и кнопка */
 .hero-foot {
   position: absolute; z-index: 2; left: clamp(20px, 4vw, 52px); bottom: clamp(22px, 4vw, 52px);
@@ -133,7 +172,7 @@ html { scroll-padding-top: 76px; }   /* заголовки разделов не
   .site-top.stuck { padding: 10px 14px; }
   .hero { min-height: calc(100svh - 8px - var(--tick)); padding: 0; }
   .hero .v2-photo { height: 100% !important; top: 0; bottom: 0; }
-  .hero::before { background: linear-gradient(to top, rgba(10,10,11,.65) 0%, rgba(10,10,11,.3) 24%, transparent 46%); }
+  .hero::before { background: linear-gradient(to top, rgba(10,10,11,.74) 0%, rgba(10,10,11,.42) 26%, transparent 52%), linear-gradient(to bottom, rgba(10,10,11,.38) 0%, transparent 20%); }
   .hero-foot { left: 16px; right: 16px; bottom: 16px; justify-items: stretch; }
   .hero-lead { font-size: 19px; }
   .next { border-radius: 22px; padding: 28px 16px 20px; }
