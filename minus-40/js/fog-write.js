@@ -242,7 +242,7 @@
     const seeds = [].concat(...strokes).map(p => [p[0], p[1]]);   // точки букв — отсюда начнёт оттаивать
     /* толщина пальца: на телефоне буквы мелкие, поэтому и линия тоньше, иначе надпись сливается */
     const r = W < 700 ? Math.max(5, h * .07) : Math.max(12, h * .105);
-    const speed = Math.max(1.1, h / 70);   // пикселей в миллисекунду
+    const speed = Math.max(1.1, h / 70);   // пикселей в миллисекунду (09.12: Татьяне нравится именно эта скорость письма)
     /* точки вдоль всех линий букв через равные промежутки — отсюда потом взлетят крупинки инея */
     const trail = [];
     strokes.forEach(st => {
@@ -295,7 +295,7 @@
     }
     const mc = document.createElement("canvas"); mc.width = gw; mc.height = gh;
     const mx = mc.getContext("2d"), img = mx.createImageData(gw, gh), data = img.data;
-    const EDGE = 90, DUR = 4200, t0 = performance.now();
+    const EDGE = 90, DUR = 3200, t0 = performance.now();   // 09.12: оттаивает быстрее, было 4200
     (function step(now) {
       const k = Math.min((now - t0) / DUR, 1);
       const e = k < .5 ? 2 * k * k : 1 - Math.pow(-2 * k + 2, 2) / 2;   // плавно разгоняется и плавно затихает
@@ -390,7 +390,7 @@
     src.sort((a, b) => a[0] - b[0]);
     targets.sort((a, b) => a[0] - b[0]);
     const minX = src[0][0], spanX = Math.max(1, src[N - 1][0] - minX);
-    const FREEZE = 700;   // сколько буквы «замерзают» на стекле, прежде чем взлететь
+    const FREEZE = 400;   // сколько буквы «замерзают» на стекле, прежде чем взлететь
     const parts = src.map(([sx, sy], i) => {
       const [ex, ey] = targets[Math.floor(i * targets.length / N)];
       const xn = (sx - minX) / spanX, q = Math.random();
@@ -402,8 +402,8 @@
         sx, sy, ex: ex + rnd(-.6, .6), ey: ey + rnd(-.6, .6),
         c1x: sx + rnd(-50, 50), c1y: sy - rnd(30, 110),       // сначала отрываются от стекла вверх
         c2x: ex + rnd(-90, 90), c2y: ey + rnd(70, 220),       // потом подлетают к логотипу снизу
-        grow: xn * 420 + rnd(0, 220),                          // иней расползается по буквам слева направо
-        delay: FREEZE + xn * 450 + rnd(0, 380), dur: rnd(1600, 2200),   // летят плавно, без рывка
+        grow: xn * 280 + rnd(0, 150),                          // иней расползается по буквам слева направо
+        delay: FREEZE + xn * 300 + rnd(0, 250), dur: rnd(1100, 1500),   // летят плавно, без рывка
         kind, img, d0, d1: kind === "glint" ? 6 : kind === "small" ? 4 : 8,
         rot: rnd(0, Math.PI * 2), spin: rnd(-2.2, 2.2) / 1000, tw: rnd(0, 6)
       };
@@ -459,12 +459,12 @@
     setTimeout(() => {
       setTimeout(() => write((seeds, trail, r) => {
         written = true;
-        setTimeout(() => {   // надпись держится 2 секунды, потом замерзает инеем и улетает в шапку, а стекло оттаивает
+        setTimeout(() => {   // надпись держится 1,5 секунды, потом замерзает инеем и улетает в шапку, а стекло оттаивает
           flyToLogo(trail, r);
-          setTimeout(() => thaw(seeds), 500);
-        }, 2000);
-      }), 300);
-    }, 500);
+          setTimeout(() => thaw(seeds), 300);
+        }, 1500);
+      }), 150);
+    }, 250);
     requestAnimationFrame(frame);
   }
 
@@ -486,7 +486,7 @@
       if (!started || thawing || Math.abs(innerWidth - lastW) < 2) return;   // на телефоне прячется адресная строка — не перерисовываем
       lastW = innerWidth; build(); ctx.drawImage(off, 0, 0);
       drips = [];
-      if (written) write((seeds, trail, r) => setTimeout(() => { flyToLogo(trail, r); setTimeout(() => thaw(seeds), 500); }, 2000));   // надпись стёрлась вместе со стеклом — пишем заново
+      if (written) write((seeds, trail, r) => setTimeout(() => { flyToLogo(trail, r); setTimeout(() => thaw(seeds), 300); }, 1500));   // надпись стёрлась вместе со стеклом — пишем заново
     }, 200);
   });
 })();

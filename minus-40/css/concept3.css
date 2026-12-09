@@ -339,7 +339,7 @@ html { scroll-padding-top: 76px; }   /* заголовки разделов не
 }
 .week[data-fx="2"] .fx-big { opacity: 1; }
 .fx-big b {
-  font-size: clamp(150px, 27vh, 290px); font-weight: 800; line-height: .8; letter-spacing: -.06em;
+  font-size: clamp(110px, 20vh, 215px); font-weight: 800;   /* 09.12: чуть меньше, было clamp(150px, 27vh, 290px) */ line-height: .8; letter-spacing: -.06em;
   color: transparent; -webkit-text-stroke: 2px rgba(244,244,242,.28);
   font-variant-numeric: tabular-nums; transition: color .6s, -webkit-text-stroke-color .6s;
 }
@@ -352,7 +352,7 @@ html { scroll-padding-top: 76px; }   /* заголовки разделов не
 
 @media (max-width: 760px) {
   .fx-big { position: static; order: 2; transform: none; }
-  .fx-big b { font-size: 130px; }
+  .fx-big b { font-size: 96px; }   /* 09.12: было 130px */
 }
 
 /* =========================================================

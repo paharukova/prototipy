@@ -24,7 +24,6 @@
 
   const stockBar = sec.querySelector(".stock span");
   const stockTxt = sec.querySelector(".stock-txt b"), stockWord = sec.querySelector(".stock-txt span");
-  const soldTxt = sec.querySelector(".v1-left-top .small");
   sec.dataset.fx = "2";
 
   let run = 0;
@@ -39,7 +38,6 @@
       bigNum.textContent = left; bigWord.textContent = word;
       if (stockTxt) stockTxt.textContent = left + " из 5";
       if (stockWord) stockWord.textContent = word[0].toUpperCase() + word.slice(1);
-      if (soldTxt) soldTxt.innerHTML = `<b>Хит дропа</b> · разобрали ${5 - left} из&nbsp;5`;
       if (stockBar) stockBar.style.width = (100 * (5 - left) / 5).toFixed(1) + "%";
       if (p < 1) requestAnimationFrame(step); else sec.classList.add("fx-done");
     };
