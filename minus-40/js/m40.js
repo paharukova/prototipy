@@ -245,7 +245,7 @@
   /* шкала мороза: 0° … −40°, закрашено до того, сколько держит вещь */
   function frostbar(p, big) {
     const pct = Math.min(100, Math.abs(p.warm) / 40 * 100);
-    return `<div class="frostbar${big ? " frostbar-big" : ""}" title="Держит до ${deg(p.warm)}">
+    return `<div class="frostbar${big ? " frostbar-big" : ""}" title="Тепло до ${deg(p.warm)}">
       <span class="frostbar-line"><i style="--p:${pct}%"></i></span>
       <span class="frostbar-txt">до&nbsp;${deg(p.warm)}</span>
     </div>`;
@@ -255,7 +255,7 @@
 
   /* карточка товара в сетке (такая же, как на главной) */
   function card(p, i = 0) {
-    const href = p.frozen ? "concept3.html#next" : `m40-product.html?id=${p.id}`;
+    const href = p.frozen ? "index.html#next" : `m40-product.html?id=${p.id}`;
     const ratio = p.w && p.h ? `width="${p.w}" height="${p.h}"` : 'width="1086" height="1448"';
     const sizes = p.frozen
       ? '<p class="card-frozen-note">Разморозим в&nbsp;пятницу в&nbsp;12:00</p>'
@@ -354,11 +354,11 @@
     panel.className = "mnav"; panel.id = "mnav"; panel.hidden = true;
     panel.setAttribute("aria-label", "Меню");
     panel.innerHTML = `
-      <a href="concept3.html">Главная</a>
+      <a href="index.html">Главная</a>
       <a href="m40-catalog.html">Каталог</a>
       <a href="m40-catalog.html?sale=1">Сейл −40%</a>
-      <a href="concept3.html#next">Следующий дроп</a>
-      <a href="concept3.html#showroom">Шоурум</a>
+      <a href="index.html#next">Следующий дроп</a>
+      <a href="index.html#showroom">Шоурум</a>
       <a href="m40-cart.html">Корзина</a>`;
     top.after(panel);
     btn.setAttribute("aria-controls", "mnav");

@@ -41,7 +41,7 @@
     .slice(0, 4);
 
   box.innerHTML = `
-  <p class="small crumbs"><a href="concept3.html">Главная</a> / <a href="m40-catalog.html">Каталог</a> / <a href="m40-catalog.html?${p.sale ? "sale=1" : "type=" + p.type}">${p.sale ? "Сейл" : TYPES[p.type]}</a></p>
+  <p class="small crumbs"><a href="index.html">Главная</a> / <a href="m40-catalog.html">Каталог</a> / <a href="m40-catalog.html?${p.sale ? "sale=1" : "type=" + p.type}">${p.sale ? "Сейл" : TYPES[p.type]}</a></p>
 
   <div class="pp-grid">
     <div class="pp-media">
