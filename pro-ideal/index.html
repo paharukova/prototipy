@@ -10,6 +10,7 @@
 <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@300;400;500&family=IBM+Plex+Sans:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.19.0/dist/tabler-icons.min.css">
 <link rel="stylesheet" href="css/style.css">
+<link rel="stylesheet" href="css/demo.css">
 </head>
 <body>
 <!--HEADER-->
@@ -21,7 +22,7 @@
     </a>
     <nav class="nav" aria-label="Разделы">
       <a href="index.html#napravleniya">Направления</a>
-      <a href="proekty.html">Проекты</a>
+      <a href="index.html#proekty">Проекты</a>
       <a href="index.html#pod-klyuch">Под&nbsp;ключ</a>
       <a href="index.html#etapy">Как&nbsp;работаем</a>
       <a href="index.html#otzyvy">Отзывы</a>
@@ -43,7 +44,7 @@
     <p class="lead">Кухни, шкафы и&nbsp;мебель для&nbsp;всего дома по&nbsp;вашим размерам: от&nbsp;дизайн-проекта до&nbsp;монтажа.</p>
     <div class="hero-btns">
       <a class="btn light" href="#raschet">Рассчитать стоимость <i class="ti ti-arrow-right"></i></a>
-      <a class="btn line" href="proekty.html">Смотреть работы</a>
+      <a class="btn line" href="#proekty">Смотреть работы</a>
     </div>
     <div class="stats">
       <div><b>4,9 ★</b><span>рейтинг в&nbsp;2ГИС, 164 оценки</span></div>
@@ -62,8 +63,8 @@
       <ul class="why-list" style="margin-top:44px">
         <li><span class="n">01</span><h3>Продумываем каждую деталь</h3><p>Подбираем материалы, фурнитуру и&nbsp;технику, показываем 3D-визуализацию до&nbsp;начала производства. Правки вносим до&nbsp;запуска в&nbsp;цех.</p></li>
         <li><span class="n">02</span><h3>Любые материалы под&nbsp;ваш&nbsp;бюджет</h3><p>ЛДСП, МДФ или&nbsp;массив дерева. Столешница из&nbsp;недорогого постформинга, HPL-компакта или&nbsp;искусственного камня. Фурнитура от&nbsp;доступной до&nbsp;премиальной&nbsp;— решаете вы.</p></li>
-        <li><span class="n">03</span><h3>Нестандартные решения</h3><p>Ниши, мансарды, эркеры, радиусные фасады, сложные планировки. Проектируем под&nbsp;конкретное помещение.</p></li>
-        <li><span class="n">04</span><h3>Одна команда от&nbsp;замера до&nbsp;уборки</h3><p>Замер, проект, производство, доставка, сборка и&nbsp;клининг после&nbsp;монтажа: уберём за&nbsp;собой и&nbsp;вынесем мусор.</p></li>
+        <li class="is-locked"><span class="n">03</span><h3>Нестандартные решения</h3><div class="ghost" aria-hidden="true"><i></i><i></i><i style="width:62%"></i></div></li>
+        <li class="is-locked"><span class="n">04</span><h3>Одна команда от&nbsp;замера до&nbsp;уборки</h3><div class="ghost" aria-hidden="true"><i></i><i></i><i style="width:62%"></i></div></li>
       </ul>
     </div>
     <figure class="why-photo">
@@ -80,14 +81,14 @@
       <p>Можно заказать одну кухню, а&nbsp;можно обставить всю квартиру или&nbsp;дом. Нажмите на&nbsp;направление и&nbsp;посмотрите, что&nbsp;мы&nbsp;уже&nbsp;сделали.</p>
     </div>
     <div class="dirs">
-      <a class="dir big" href="kuhni.html"><img src="img/w342-1.jpg" alt="Пудровая кухня с золотой фурнитурой" loading="lazy"><div class="dir-t"><div><b>Кухни</b><small data-count="kuhni"></small></div><i class="ti ti-arrow-up-right"></i></div></a>
-      <a class="dir big" href="proekty.html#shkafy"><img src="img/w543-1.jpg" alt="Гардеробная с тёплым деревом" loading="lazy" style="object-position:50% 45%"><div class="dir-t"><div><b>Шкафы и&nbsp;гардеробные</b><small data-count="shkafy"></small></div><i class="ti ti-arrow-up-right"></i></div></a>
-      <a class="dir" href="proekty.html#prihozhie"><img src="img/w486-1.jpg" alt="Прихожая с полукруглым зеркалом" loading="lazy"><div class="dir-t"><div><b>Прихожие</b><small data-count="prihozhie"></small></div><i class="ti ti-arrow-up-right"></i></div></a>
-      <a class="dir" href="proekty.html#gostinye"><img src="img/w490-1.jpg" alt="ТВ-зона с мраморной панелью" loading="lazy"><div class="dir-t"><div><b>Гостиные и&nbsp;ТВ-зоны</b><small data-count="gostinye"></small></div><i class="ti ti-arrow-up-right"></i></div></a>
-      <a class="dir" href="proekty.html#detskie"><img src="img/w369-1.jpg" alt="Детская комната для мальчика" loading="lazy"><div class="dir-t"><div><b>Детские</b><small data-count="detskie"></small></div><i class="ti ti-arrow-up-right"></i></div></a>
-      <a class="dir" href="proekty.html#vannye"><img src="img/w465-1.jpg" alt="Ванная с мраморной отделкой" loading="lazy"><div class="dir-t"><div><b>Ванные</b><small data-count="vannye"></small></div><i class="ti ti-arrow-up-right"></i></div></a>
-      <a class="dir" href="proekty.html#stoly"><img src="img/w448-1.jpg" alt="Стол из слэба дуба" loading="lazy"><div class="dir-t"><div><b>Столы из&nbsp;массива</b><small>дуб, карагач, тополь</small></div><i class="ti ti-arrow-up-right"></i></div></a>
-      <a class="dir" href="#pod-klyuch"><img src="img/w458-2.jpg" alt="3D-визуализация прихожей" loading="lazy"><div class="dir-t"><div><b>Дизайн-проекты</b><small>3D-визуализация и&nbsp;надзор</small></div><i class="ti ti-arrow-up-right"></i></div></a>
+      <a class="dir big" href="#proekty"><img src="img/w342-1.jpg" alt="Пудровая кухня с золотой фурнитурой" loading="lazy"><div class="dir-t"><div><b>Кухни</b><small>11 проектов</small></div><i class="ti ti-arrow-up-right"></i></div></a>
+      <a class="dir big" href="#proekty"><img src="img/w543-1.jpg" alt="Гардеробная с тёплым деревом" loading="lazy" style="object-position:50% 45%"><div class="dir-t"><div><b>Шкафы и&nbsp;гардеробные</b><small>3 проекта</small></div><i class="ti ti-arrow-up-right"></i></div></a>
+      <a class="dir" href="#proekty"><img src="img/w486-1.jpg" alt="Прихожая с полукруглым зеркалом" loading="lazy"><div class="dir-t"><div><b>Прихожие</b><small>2 проекта</small></div><i class="ti ti-arrow-up-right"></i></div></a>
+      <a class="dir is-locked" href="#" data-lock><img src="img/blur/dir-3.jpg" alt="ТВ-зона с мраморной панелью" loading="lazy"><div class="dir-t"><div><b>Гостиные и&nbsp;ТВ-зоны</b><small><i class="ti ti-lock"></i> после договора</small></div><i class="ti ti-lock"></i></div></a>
+      <a class="dir is-locked" href="#" data-lock><img src="img/blur/dir-4.jpg" alt="Детская комната для мальчика" loading="lazy"><div class="dir-t"><div><b>Детские</b><small><i class="ti ti-lock"></i> после договора</small></div><i class="ti ti-lock"></i></div></a>
+      <a class="dir is-locked" href="#" data-lock><img src="img/blur/dir-5.jpg" alt="Ванная с мраморной отделкой" loading="lazy"><div class="dir-t"><div><b>Ванные</b><small><i class="ti ti-lock"></i> после договора</small></div><i class="ti ti-lock"></i></div></a>
+      <a class="dir is-locked" href="#" data-lock><img src="img/blur/dir-6.jpg" alt="Стол из слэба дуба" loading="lazy"><div class="dir-t"><div><b>Столы из&nbsp;массива</b><small><i class="ti ti-lock"></i> после договора</small></div><i class="ti ti-lock"></i></div></a>
+      <a class="dir is-locked" href="#" data-lock><img src="img/blur/dir-7.jpg" alt="3D-визуализация прихожей" loading="lazy"><div class="dir-t"><div><b>Дизайн-проекты</b><small><i class="ti ti-lock"></i> после договора</small></div><i class="ti ti-lock"></i></div></a>
     </div>
   </div>
 </section>
@@ -100,17 +101,15 @@
       <p style="margin-top:20px">Разрабатываем дизайн-проект квартиры или&nbsp;дома, делаем отделку, изготавливаем всю мебель и&nbsp;ведём надзор на&nbsp;всех этапах. Не&nbsp;нужно отдельно искать дизайнера, отделочников и&nbsp;мебельщиков.</p>
       <ul class="ticks">
         <li>Дизайн-проект и&nbsp;фотореалистичная 3D-визуализация</li>
-        <li>Подбор отделочных материалов, мебели и&nbsp;бытовой техники</li>
-        <li>Дизайнерская отделка квартир и&nbsp;домов под&nbsp;ключ</li>
-        <li>Кураторский надзор на&nbsp;всех этапах отделки</li>
+        <li>Подбор отделочных материалов, мебели и&nbsp;бытовой техники</li><li class="is-locked"><div class="ghost" aria-hidden="true"><i></i><i></i><i style="width:62%"></i></div></li><li class="is-locked"><div class="ghost" aria-hidden="true"><i></i><i></i><i style="width:62%"></i></div></li>
       </ul>
       <p class="quote-post">«Мы&nbsp;сделали полностью дизайн-проект данного дома и&nbsp;полностью его&nbsp;обставили»<span class="src" style="font-style:normal">из&nbsp;поста о&nbsp;кухне в&nbsp;загородном доме</span></p>
       <div style="margin-top:34px"><a class="btn light" href="#raschet">Обсудить проект <i class="ti ti-arrow-right"></i></a></div>
     </div>
     <div class="turnkey-ph">
       <img src="img/w432-2.jpg" alt="Кухня в загородном доме" loading="lazy">
-      <img src="img/w465-2.jpg" alt="Ванная с мраморной отделкой" loading="lazy">
-      <img src="img/w458-1.jpg" alt="3D-визуализация интерьера" loading="lazy">
+      <figure class="ph-locked"><img src="img/blur/tk-2.jpg" alt="" loading="lazy"><span class="lock-tag"><i class="ti ti-lock"></i>Откроется после договора</span></figure>
+      <figure class="ph-locked"><img src="img/blur/tk-3.jpg" alt="" loading="lazy"></figure>
     </div>
   </div>
 </section>
@@ -121,8 +120,8 @@
       <div><div class="eyebrow">Проекты</div><h2>Наши работы</h2></div>
       <p>Квартиры и&nbsp;дома в&nbsp;Кемерово и&nbsp;области. Откройте любую работу: там&nbsp;все&nbsp;фото, видео и&nbsp;что&nbsp;именно мы&nbsp;сделали.</p>
     </div>
-    <div class="projects" id="projects" data-pick="kuhnya-mramor,kuhnya-grafit,kuhnya-seraya,garderobnaya,tv-mramor,vannaya-mramor"></div>
-    <div class="more"><a class="btn dark-line" href="proekty.html">Все&nbsp;проекты <i class="ti ti-arrow-right"></i></a></div>
+    <div class="projects" id="projects" data-pick="kuhnya-mramor,kuhnya-grafit,garderobnaya"></div>
+    <div class="more"><a class="btn dark-line" href="#" data-lock><i class="ti ti-lock"></i>Все&nbsp;26 проектов&nbsp;— после договора</a></div>
   </div>
 </section>
 
@@ -135,8 +134,8 @@
     <div class="terms">
       <div><b>0&nbsp;₽</b><h3>Выезд дизайнера на&nbsp;замер</h3><p>Приезжаем, снимаем размеры, обсуждаем задачу и&nbsp;бюджет.</p><p style="margin-top:10px"><span class="need">Подтвердите, что&nbsp;актуально</span></p></div>
       <div><b>3D</b><h3>Проект и&nbsp;визуализация</h3><p>Входят в&nbsp;подготовку. Правки вносим до&nbsp;запуска в&nbsp;производство.</p></div>
-      <div><b>%</b><h3>Рассрочка</h3><p>От&nbsp;компании и&nbsp;банков.</p><p style="margin-top:10px"><span class="need">Нужно от&nbsp;вас: условия</span></p></div>
-      <div><b><i class="ti ti-sparkles" style="font-size:32px"></i></b><h3>Клининг после&nbsp;сборки</h3><p>Уберём за&nbsp;собой и&nbsp;вынесем мусор после&nbsp;монтажа.</p></div>
+      <div class="is-locked"><b>%</b><h3>Рассрочка</h3><div class="ghost" aria-hidden="true"><i></i><i></i><i style="width:62%"></i></div></div>
+      <div class="is-locked"><b><i class="ti ti-sparkles" style="font-size:32px"></i></b><h3>Клининг после&nbsp;сборки</h3><div class="ghost" aria-hidden="true"><i></i><i></i><i style="width:62%"></i></div></div>
     </div>
     <div class="price-note">
       <div>
@@ -144,13 +143,7 @@
         <p>Самый частый вопрос, который нам задают. Цену считаем по&nbsp;проекту: размеры, материалы, фурнитура, сложность. После&nbsp;замера выдаём фиксированную смету. Нашли дешевле? Сделаем расчёт выгоднее.</p>
         <div style="margin-top:24px"><a class="btn copper" href="#raschet">Рассчитать мою мебель <i class="ti ti-arrow-right"></i></a></div>
       </div>
-      <ul class="prices">
-        <li><span>Прямая кухня</span><span class="need">от&nbsp;… ₽, нужно от&nbsp;вас</span></li>
-        <li><span>Угловая кухня</span><span class="need">от&nbsp;… ₽</span></li>
-        <li><span>Шкаф-купе</span><span class="need">от&nbsp;… ₽</span></li>
-        <li><span>Гардеробная</span><span class="need">от&nbsp;… ₽</span></li>
-        <li><span>Дизайн-проект</span><span class="need">от&nbsp;… ₽ за&nbsp;м²</span></li>
-      </ul>
+      <div class="prices-locked"><div class="ghost" aria-hidden="true"><i></i><i></i><i style="width:62%"></i></div><div class="ghost" aria-hidden="true"><i></i><i></i><i style="width:62%"></i></div><span class="lock-tag"><i class="ti ti-lock"></i>Откроется после договора</span></div>
     </div>
   </div>
 </section>
@@ -165,9 +158,9 @@
       <div class="step"><div class="n">01</div><h3>Заявка и&nbsp;консультация</h3><p>Оставьте заявку, позвоните или&nbsp;напишите в&nbsp;Telegram, WhatsApp или&nbsp;MAX. Обсудим задачу, стиль и&nbsp;бюджет.</p></div>
       <div class="step"><div class="n">02</div><h3>Замер</h3><p>Выезжаем на&nbsp;объект, снимаем точные размеры, смотрим коммуникации и&nbsp;обсуждаем пожелания.</p></div>
       <div class="step"><div class="n">03</div><h3>3D-проект и&nbsp;смета</h3><p>Готовим 3D-визуализацию и&nbsp;фиксированную смету. Правки вносим до&nbsp;запуска в&nbsp;производство.</p></div>
-      <div class="step"><div class="n">04</div><h3>Договор и&nbsp;производство</h3><p>Изготавливаем мебель на&nbsp;своём производстве в&nbsp;Кемерово. <span class="need">Нужно от&nbsp;вас: обычный срок</span></p></div>
-      <div class="step"><div class="n">05</div><h3>Доставка и&nbsp;монтаж</h3><p>Перед&nbsp;установкой&nbsp;— контрольный замер. Аккуратный подъём, сборка, регулировка и&nbsp;уборка после&nbsp;себя.</p></div>
-      <div class="step"><div class="n">06</div><h3>Гарантия и&nbsp;сервис</h3><p>Гарантийные условия&nbsp;— в&nbsp;договоре. Обслуживание и&nbsp;регулировка, если&nbsp;понадобится.</p></div>
+      <div class="step is-locked"><div class="n">04</div><h3>Договор и&nbsp;производство</h3><div class="ghost" aria-hidden="true"><i></i><i></i><i style="width:62%"></i></div></div>
+      <div class="step is-locked"><div class="n">05</div><h3>Доставка и&nbsp;монтаж</h3><div class="ghost" aria-hidden="true"><i></i><i></i><i style="width:62%"></i></div></div>
+      <div class="step is-locked"><div class="n">06</div><h3>Гарантия и&nbsp;сервис</h3><div class="ghost" aria-hidden="true"><i></i><i></i><i style="width:62%"></i></div></div>
     </div>
   </div>
 </section>
@@ -176,7 +169,7 @@
   <div class="wrap prod">
     <div class="prod-media">
       <figure><video src="video/proizvodstvo.mp4" poster="video/proizvodstvo.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Наше производство</figcaption></figure>
-      <figure><video src="video/kuhnya-vecher.mp4" poster="video/kuhnya-vecher.jpg" muted loop playsinline preload="none" data-auto></video><figcaption>Вечером: подсветка в&nbsp;шкафах и&nbsp;над&nbsp;столешницей</figcaption></figure>
+      <figure class="ph-locked"><img src="img/blur/vid-2.jpg" alt=""><span class="lock-tag"><i class="ti ti-lock"></i>Откроется после договора</span><figcaption>Ещё видео ваших работ</figcaption></figure>
     </div>
     <div>
       <div class="eyebrow">Производство</div>
@@ -185,8 +178,8 @@
       <div class="feats">
         <div><i class="ti ti-settings-2"></i><h3>Современное оборудование</h3><p>Мебель изготавливаем сами, в&nbsp;нашем цехе.</p></div>
         <div><i class="ti ti-calendar-check"></i><h3>Сроки по&nbsp;договору</h3><p>«Мебель изготовили точно в&nbsp;срок»&nbsp;— пишут в&nbsp;отзывах.</p></div>
-        <div><i class="ti ti-tool"></i><h3>Немецкая фурнитура</h3><p>Петли и&nbsp;ящики с&nbsp;доводчиками, плавное закрывание.</p></div>
-        <div><i class="ti ti-map-pin"></i><h3>Доставка в&nbsp;4 города</h3><p>Кемерово и&nbsp;область, Новокузнецк, Новосибирск, Томск.</p></div>
+        <div class="is-locked"><i class="ti ti-tool"></i><h3>Немецкая фурнитура</h3><div class="ghost" aria-hidden="true"><i></i><i></i><i style="width:62%"></i></div></div>
+        <div class="is-locked"><i class="ti ti-map-pin"></i><h3>Доставка в&nbsp;4 города</h3><div class="ghost" aria-hidden="true"><i></i><i></i><i style="width:62%"></i></div></div>
       </div>
     </div>
   </div>
@@ -201,10 +194,10 @@
     <div class="reviews">
       <div class="rev"><p>Кухня встала идеально по&nbsp;размерам, нет&nbsp;зазоров и&nbsp;никаких погрешностей… Сборка была 2 дня. Парни внимательные и&nbsp;аккуратные. Пользуюсь уже&nbsp;5 месяцев, безусловно довольна своим выбором!</p><div class="who"><b>Валентина Р.</b><span>2ГИС, сентябрь 2026</span></div></div>
       <div class="rev chat"><p>Степан, Вам огромное спасибо, за&nbsp;ваш&nbsp;профессиональный подход к&nbsp;делу!!! Ребята у&nbsp;вас топ!!! … Нам сказали у&nbsp;нас кухня как&nbsp;из&nbsp;П интерес)</p><div class="who"><b>Максим</b><span>сообщение после&nbsp;установки кухни</span></div></div>
-      <div class="rev"><p>Внимательно выслушали наши пожелания, предложили несколько вариантов и&nbsp;помогли определиться с&nbsp;материалами. Мебель изготовили точно в&nbsp;срок, доставили, собрали быстро и&nbsp;без&nbsp;проблем. Перед&nbsp;установкой был контрольный замер.</p><div class="who"><b>Людмила К.</b><span>2ГИС, февраль 2025</span></div></div>
-      <div class="rev"><p>По&nbsp;моему бюджету спроектировали кухню, а&nbsp;так&nbsp;же помогли подобрать технику для&nbsp;кухни с&nbsp;доставкой, не&nbsp;пришлось бегать по&nbsp;магазинам, очень удобно. Кухня получилась шикарная.</p><div class="who"><b>Lara L.</b><span>2ГИС, февраль 2025</span></div></div>
-      <div class="rev"><p>Всегда шли нам на&nbsp;встречу по&nbsp;времени и&nbsp;дате, работая по&nbsp;выходным, потому что&nbsp;мы&nbsp;иногородние… Обращались уже&nbsp;два раза: первый&nbsp;— встраивали кухню, и&nbsp;второй&nbsp;— шкафы во&nbsp;все&nbsp;комнаты.</p><div class="who"><b>Дарья А.</b><span>2ГИС, февраль 2025</span></div></div>
-      <div class="rev"><p>Очень долго искал себе подходящую кухню, но&nbsp;ни&nbsp;кто не&nbsp;смог воплотить мои хотелки в&nbsp;реальность. Очень впечатлила студия, ребята точно знают толк в&nbsp;красивой, качественной мебели.</p><div class="who"><b>Вячеслав С.</b><span>2ГИС, май 2023</span></div></div>
+      <div class="rev is-locked"><div class="ghost" aria-hidden="true"><i></i><i></i><i style="width:62%"></i></div><div class="ghost" aria-hidden="true"><i></i><i></i><i style="width:62%"></i></div><div class="who"><b>Ещё 4 отзыва из&nbsp;2ГИС</b><span class="lock-tag"><i class="ti ti-lock"></i>Откроется после договора</span></div></div>
+      
+      
+      
     </div>
   </div>
 </section>
@@ -243,53 +236,11 @@
           </div>
         </div>
         <div class="cstep" hidden>
-          <h3>Какая планировка кухни?</h3><p class="hint">Если&nbsp;заказываете не&nbsp;кухню&nbsp;— просто нажмите «Дальше»</p>
-          <div class="opts" data-q="plan">
-            <button type="button" class="opt" data-v="Прямая">Прямая<small>вдоль одной стены</small></button>
-            <button type="button" class="opt" data-v="Угловая">Угловая<small>Г-образная</small></button>
-            <button type="button" class="opt" data-v="П-образная">П-образная<small>вдоль трёх стен</small></button>
-            <button type="button" class="opt" data-v="С островом">С&nbsp;островом<small>или&nbsp;барной стойкой</small></button>
-            <button type="button" class="opt" data-v="Не знаю">Пока не&nbsp;знаю<small>поможем на&nbsp;замере</small></button>
+          <div class="calc-locked">
+            <i class="ti ti-lock"></i>
+            <h3>Остальные 4 шага откроются после договора</h3>
+            <p>Планировка, фасады, столешница и&nbsp;заявка на&nbsp;расчёт с&nbsp;согласием по&nbsp;152-ФЗ. На&nbsp;готовом сайте заявки будут приходить вам в&nbsp;Telegram, MAX или&nbsp;на&nbsp;почту.</p>
           </div>
-        </div>
-        <div class="cstep" hidden>
-          <h3>Из&nbsp;чего фасады?</h3><p class="hint">От&nbsp;этого больше всего зависит цена</p>
-          <div class="opts" data-q="facade">
-            <button type="button" class="opt" data-v="ЛДСП">ЛДСП<small>практично и&nbsp;доступно</small></button>
-            <button type="button" class="opt" data-v="МДФ-эмаль">МДФ-эмаль<small>матовые, без&nbsp;ручек, любой цвет</small></button>
-            <button type="button" class="opt" data-v="Шпон или массив">Шпон или&nbsp;массив<small>натуральное дерево</small></button>
-            <button type="button" class="opt" data-v="Посоветуйте">Посоветуйте<small>подберём под&nbsp;бюджет</small></button>
-          </div>
-        </div>
-        <div class="cstep" hidden>
-          <h3>Какая столешница?</h3><p class="hint">Для&nbsp;кухни или&nbsp;ванной</p>
-          <div class="opts" data-q="top">
-            <button type="button" class="opt" data-v="Постформинг">Постформинг<small>недорого</small></button>
-            <button type="button" class="opt" data-v="HPL-компакт">HPL-компакт<small>тонкая и&nbsp;прочная</small></button>
-            <button type="button" class="opt" data-v="Искусственный камень">Искусственный камень<small>с&nbsp;интегрированной мойкой</small></button>
-            <button type="button" class="opt" data-v="Посоветуйте">Посоветуйте<small>подберём под&nbsp;бюджет</small></button>
-          </div>
-        </div>
-        <div class="cstep" hidden>
-          <h3>Куда&nbsp;прислать расчёт?</h3><p class="hint">Перезвоним или&nbsp;напишем в&nbsp;рабочее время, с&nbsp;10:00 до&nbsp;19:00</p>
-          <form novalidate data-demo>
-            <div class="row2">
-              <div class="fld"><label for="c-name">Как&nbsp;к&nbsp;вам обращаться</label><input id="c-name" name="name" autocomplete="given-name" required><div class="err">Напишите имя</div></div>
-              <div class="fld"><label for="c-tel">Телефон</label><input id="c-tel" name="tel" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7" required><div class="err">Проверьте номер</div></div>
-            </div>
-            <div class="fld"><label>Как&nbsp;удобнее связаться</label>
-              <div class="chips">
-                <label><input type="radio" name="how" value="Позвонить" checked><span>Позвонить</span></label>
-                <label><input type="radio" name="how" value="Telegram"><span>Telegram</span></label>
-                <label><input type="radio" name="how" value="WhatsApp"><span>WhatsApp</span></label>
-                <label><input type="radio" name="how" value="MAX"><span>MAX</span></label>
-              </div>
-            </div>
-            <div class="fld"><label for="c-msg">Размеры или&nbsp;пожелания</label><textarea id="c-msg" name="msg" placeholder="Например: угловая кухня 3×2 м, хочу как на фото с чёрным фартуком"></textarea></div>
-            <label class="agree"><input type="checkbox" name="agree" required><span>Согласен(на) на&nbsp;обработку персональных данных по <a href="soglasie.html" target="_blank">согласию</a> и <a href="politika.html" target="_blank">политике</a></span></label>
-            <div style="margin-top:18px"><button class="btn copper" type="submit">Получить расчёт <i class="ti ti-arrow-right"></i></button></div>
-            <p class="demo-note">Прототип: форма проверяет поля, но&nbsp;заявку не&nbsp;отправляет.</p>
-          </form>
         </div>
         <div class="calc-nav">
           <button type="button" class="btn dark-line small" id="c-back"><i class="ti ti-arrow-left"></i>Назад</button>
@@ -307,10 +258,10 @@
       <details><summary>С&nbsp;чего начать заказ?<i class="ti ti-plus"></i></summary><p>Оставьте заявку или&nbsp;позвоните. Организуем выезд на&nbsp;замер, обсудим задачи и&nbsp;бюджет, подготовим 3D-проект и&nbsp;смету.</p></details>
       <details><summary>Сколько стоит мебель?<i class="ti ti-plus"></i></summary><p>Стоимость рассчитываем по&nbsp;проекту: габариты, материалы, фурнитура, сложность. После&nbsp;замера и&nbsp;технического задания выдаём фиксированную смету.</p></details>
       <details><summary>Делаете 3D-проект?<i class="ti ti-plus"></i></summary><p>Да.&nbsp;Эскиз и&nbsp;3D-визуализация входят в&nbsp;подготовку. Правки вносим до&nbsp;запуска в&nbsp;производство.</p></details>
-      <details><summary>Есть гарантия?<i class="ti ti-plus"></i></summary><p>Да.&nbsp;Гарантийные условия и&nbsp;срок прописываем в&nbsp;договоре. Обслуживание и&nbsp;регулировка&nbsp;— по&nbsp;необходимости.</p></details>
-      <details><summary>Делаете доставку и&nbsp;монтаж?<i class="ti ti-plus"></i></summary><p>Да.&nbsp;Доставляем и&nbsp;устанавливаем в&nbsp;Кемерово и&nbsp;Кемеровской области, Новокузнецке, Новосибирске и&nbsp;Томске. Аккуратный подъём, занос, сборка и&nbsp;регулировка.</p></details>
-      <details><summary>Можно в&nbsp;рассрочку?<i class="ti ti-plus"></i></summary><p>Да,&nbsp;есть рассрочка от&nbsp;компании и&nbsp;банков. <span class="need">Нужно от&nbsp;вас: условия</span></p></details>
-      <details><summary>Делаете нестандартные решения?<i class="ti ti-plus"></i></summary><p>Да:&nbsp;ниши, мансарды, эркеры, радиусные фасады, сложные планировки. Проектируем под&nbsp;конкретное помещение.</p></details>
+      <details><summary>Есть гарантия?<i class="ti ti-plus"></i></summary><p class="faq-locked"><i class="ti ti-lock"></i>Ответ откроется после договора</p></details>
+      <details><summary>Делаете доставку и&nbsp;монтаж?<i class="ti ti-plus"></i></summary><p class="faq-locked"><i class="ti ti-lock"></i>Ответ откроется после договора</p></details>
+      <details><summary>Можно в&nbsp;рассрочку?<i class="ti ti-plus"></i></summary><p class="faq-locked"><i class="ti ti-lock"></i>Ответ откроется после договора</p></details>
+      <details><summary>Делаете нестандартные решения?<i class="ti ti-plus"></i></summary><p class="faq-locked"><i class="ti ti-lock"></i>Ответ откроется после договора</p></details>
     </div>
   </div>
 </section>
@@ -358,10 +309,19 @@
     </div>
   </div>
 </footer>
-<div class="cookie" id="cookie" role="dialog" aria-label="Уведомление о cookie"><p>Сайт использует cookie, чтобы&nbsp;работать удобнее. Подробнее&nbsp;— в <a href="politika.html#cookie">политике</a>.</p><div class="row"><button class="btn copper small" data-cookie="all">Хорошо</button><button class="btn dark-line small" data-cookie="need">Только нужные</button></div></div>
+
 <!--/FOOTER-->
 <script src="js/typo.js"></script>
 <script src="js/data.js"></script>
 <script src="js/main.js"></script>
+<script src="js/demo-cards.js"></script>
+<script src="js/demo.js"></script>
+<div class="demo-badge"><i class="ti ti-lock"></i>Демо-версия · часть блоков откроется после договора</div>
+<div class="lock-modal" id="lockModal" role="dialog" aria-modal="true" aria-labelledby="lmT"><div class="lock-card">
+  <i class="ti ti-lock"></i>
+  <h3 id="lmT">Эта часть откроется после договора</h3>
+  <p>Прототип собран полностью: все блоки, страницы проектов, расчёт и&nbsp;документы по&nbsp;152-ФЗ. В&nbsp;открытом доступе&nbsp;— только часть. Полную версию покажу на&nbsp;созвоне или&nbsp;сразу после договорённости о&nbsp;работе.</p>
+  <button class="btn copper small" type="button" data-close>Понятно</button>
+</div></div>
 </body>
 </html>
