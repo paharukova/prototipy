@@ -33,8 +33,10 @@ h3 { font-weight: 400; }
 .btn-d:hover { background: #4a3322; }
 
 .top { position: fixed; inset: 0 0 auto; z-index: 50; height: 76px; display: flex; align-items: center; gap: clamp(18px, 2.2vw, 36px); padding-right: var(--pad); color: var(--cream); transition: background .4s, color .4s; }
-.logo { align-self: stretch; display: grid; place-items: center; padding: 0 26px 0 var(--pad); background: var(--paper); border-radius: 0 0 var(--r) 0; margin-right: auto; }
-.logo img { height: 42px; width: auto; }
+.logo { align-self: stretch; display: grid; place-items: center; padding-left: var(--pad); margin-right: auto; }
+.logo img { grid-area: 1 / 1; height: 52px; width: auto; transition: opacity .4s; }
+.logo .lc, .top.solid .logo img, .top.open .logo img { opacity: 0; }
+.top.solid .logo .lc, .top.open .logo .lc { opacity: 1; }
 .nav { display: flex; gap: clamp(16px, 2vw, 32px); }
 .nav a, .tel { text-decoration: none; white-space: nowrap; font-size: 18px; }
 .nav a { background: linear-gradient(currentColor, currentColor) 0 100%/0 1px no-repeat; transition: background-size .4s var(--ease); }
@@ -214,7 +216,7 @@ h3 { font-weight: 400; }
 
 .foot { padding: clamp(48px, 5vw, 76px) 0 28px; }
 .foot-in { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1.4fr 1fr; gap: 36px; }
-.foot img { height: 46px; width: auto; margin-bottom: 16px; }
+.foot img { height: 54px; width: auto; margin-bottom: 16px; }
 .foot h3 { font-weight: 500; margin-bottom: 10px; }
 .foot-in p { color: var(--soft); max-width: 17em; margin-bottom: 10px; }
 .foot-in nav a, .foot-in div > a { display: block; width: fit-content; padding: 4px 0; text-decoration: none; }
@@ -241,7 +243,7 @@ dialog svg { width: 22px; fill: none; stroke: currentColor; stroke-width: 1.5; }
 }
 @media (max-width: 1000px) {
   .top { height: 64px; }
-  .logo img { height: 36px; }
+  .logo img { height: 44px; }
   .btn-s { display: none; }
   .burger { display: grid; gap: 7px; align-content: center; width: 48px; height: 48px; justify-items: center; margin-right: -10px; }
   .burger i { width: 26px; height: 1.5px; background: currentColor; transition: transform .35s var(--ease); }
