@@ -1,0 +1,46 @@
+.polet { position: relative; height: 1080vh; background: var(--night); color: var(--cream); }
+.polet .sb { background: var(--night); }
+.polet .zakaz-m { position: absolute; left: 0; right: 0; top: 56.6%; bottom: 0; pointer-events: none; }
+.polet .fly, .polet .teni { position: absolute; inset: 0; width: 100%; height: 100%; }
+.polet .fly { opacity: 0; transition: opacity .7s; }
+.polet .fly-on .fly { opacity: 1; }
+.polet .hero::after { opacity: calc(1 - var(--go, 0)); z-index: 1; }
+.polet .teni { pointer-events: none; background: radial-gradient(58% 62% at 0 100%, rgba(15, 10, 7, .9), rgba(15, 10, 7, .62) 45%, transparent), linear-gradient(0deg, rgba(15, 10, 7, .55), transparent 30%), linear-gradient(180deg, rgba(15, 10, 7, .62), transparent 17%); opacity: var(--go, 0); }
+.polet .sb-gl { display: none; }
+.polet .sobr .sb-gl { display: block; animation: vhod .9s var(--ease); }
+@keyframes vhod { from { opacity: 0; transform: translateY(24px); } }
+.polet .hero-text, .polet .pol-hint { opacity: calc(1 - var(--go, 0)); }
+.polet .away .hero-text, .polet .away .pol-hint { visibility: hidden; }
+.pol-hint { position: absolute; z-index: 2; right: var(--pad); bottom: clamp(36px, 6.5vh, 72px); max-width: 15em; font-size: 18px; line-height: 1.35; text-align: right; color: #e4d8ca; }
+.pol-hint::after { content: ''; display: block; width: 1px; height: 46px; margin: 14px 0 0 auto; background: linear-gradient(var(--lamp) 50%, transparent 50%) 0 0 / 100% 200%; animation: hint 2.2s var(--ease) infinite; }
+@keyframes hint { from { background-position: 0 100%; } to { background-position: 0 -100%; } }
+.caps { position: absolute; z-index: 2; left: var(--pad); bottom: clamp(40px, 8vh, 84px); right: var(--pad); display: grid; list-style: none; pointer-events: none; }
+.caps li { grid-area: 1 / 1; align-self: end; max-width: 620px; opacity: 0; visibility: hidden; transform: translateY(14px); transition: opacity .35s, transform .7s var(--ease), visibility .35s; }
+.caps .on { opacity: 1; visibility: visible; transform: none; transition-delay: .12s; }
+.caps h2 { font-size: clamp(36px, 4.2vw, 66px); line-height: 1.05; }
+.caps p { margin-top: 12px; font-size: 20px; line-height: 1.42; color: #ece1d4; max-width: 25em; }
+.caps small { display: block; margin-top: 8px; font-size: 16px; color: #d9ccbe; }
+.js .polet .sb-t { opacity: 0; visibility: hidden; transition: opacity .7s .1s, visibility .7s; }
+.js .polet .sobr .sb-t { opacity: 1; visibility: visible; }
+.no-fly.polet { height: 520vh; }
+.no-fly .zakaz-m { top: 9%; }
+.no-fly .room { transition: opacity .8s; }
+.no-fly .sobr .room { opacity: .1; }
+@media (max-width: 900px) {
+  .polet { height: 980vh; }
+  .polet .teni { background: linear-gradient(0deg, rgba(15, 10, 7, .92), rgba(15, 10, 7, .72) 24%, transparent 48%), linear-gradient(180deg, rgba(15, 10, 7, .62), transparent 15%); }
+  .polet .hero::after { height: auto; inset: 0; background: linear-gradient(0deg, var(--night) 40%, rgba(21, 16, 12, .86) 48%, transparent 62%), linear-gradient(180deg, rgba(15, 10, 7, .5), transparent 14%); }
+  .pol-hint { position: relative; right: auto; bottom: auto; max-width: none; padding: 14px var(--pad) 22px; text-align: left; font-size: 17px; }
+  .pol-hint::after { display: none; }
+  .caps { bottom: 44px; }
+  .caps p { font-size: 19px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .polet, .polet .sb { height: auto; }
+  .polet .sb.hero { display: block; padding-top: 100vh; overflow: visible; }
+  .polet .sb .room, .polet .hero::after { inset: 0 0 auto; height: 100vh; }
+  .polet .sb .hero-text { position: absolute; left: var(--pad); right: auto; bottom: auto; top: calc(100vh - 430px); padding: 0; }
+  .polet .pol-hint, .polet .caps, .polet .fly, .polet .teni { display: none; }
+  .js .polet .sb .sb-t { opacity: 1; visibility: visible; }
+  .polet .sb .sb-gl { display: block; inset: 100vh 0 auto; height: 100vh; }
+}
