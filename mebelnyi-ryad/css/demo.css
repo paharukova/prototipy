@@ -1,0 +1,15 @@
+/* Демо-версия: закрытые части */
+.lk{display:inline-block;width:1em;height:1em;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;vertical-align:-.12em;margin-right:.45em}
+.ghost{display:block;margin-top:10px}.ghost i{display:block;height:9px;margin:10px 0;background:currentColor;opacity:.16}.ghost i:last-child{width:62%}
+.lock-tag{display:inline-flex;align-items:center;font:500 15px/1.2 var(--t);color:var(--ink);background:var(--peach);padding:8px 13px}
+.open-n{color:var(--mut-d);font-size:16px}
+.track .tl{width:30px;margin-left:-15px;display:grid;place-items:end center;padding-bottom:7px}.track .tl::before{left:14px;opacity:.45}.track .tl .lk{margin:0;font-size:15px}
+.works .ph{position:relative}.works .lock .ph .lock-tag{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);white-space:nowrap;font-size:14px}
+.opt-lock{display:flex;align-items:center;justify-content:center;min-height:46px;background:var(--sand);color:var(--mut-l);font-size:15px;white-space:nowrap}.opt-lock:hover{background:#d8cbbb}
+.dl-lock .ghost{margin:0}.dl-lock dt{width:75%}.dl-lock .ghost i:nth-child(n+2){display:none}
+.marina .ghost{color:var(--on)}
+.demo-tag{margin:0 auto 0 -8px;padding:6px 10px;border:1px solid #6b5f52;color:var(--peach);font-size:14px;white-space:nowrap}.demo-tag:hover,.demo-strip:hover{background:var(--deep)}.top .logo{margin-right:0}.demo-strip{display:none}
+#lock{width:min(500px,92vw);height:fit-content;background:var(--paper);color:var(--ink);padding:34px}#lock[open]{display:block}#lock h2{font-size:32px}#lock p{margin:14px 0 22px}
+.v-th .more{width:auto;height:auto;opacity:1;color:var(--peach);text-align:left}
+@media(max-width:960px){.demo-tag{display:none}.top .logo{margin-right:auto}.demo-strip{display:block;width:100%;padding:8px var(--pad);background:var(--deep);color:var(--peach);font-size:14px;text-align:left}.doors{height:clamp(240px,calc(100svh - 512px),560px)}}
+@media(min-width:961px) and (max-width:1240px){.top{gap:18px}.nav{gap:15px}}
