@@ -291,3 +291,8 @@ h2 { font-size: clamp(28px, min(3.2vw, 6.2vh), 44px); }
   .find__map > img.karta { position: static; height: 300px; object-position: 0% 55%; }
   .vhod-card { position: static; width: auto; margin: 8px; box-shadow: none; }
 }
+
+/* --- 25.12.2026: новый порядок главной, заголовок у трёх карточек, отзыв рядом с оценкой --- */
+#sposoby .section-head h2 { margin-top: 0; }
+#otzyvy .testi__say { margin: 18px 0 0; max-width: 34em; }
+#otzyvy .testi__src { margin-top: 8px; font-size: 15px; font-style: normal; font-weight: 700; color: rgba(255,255,255,.8); }

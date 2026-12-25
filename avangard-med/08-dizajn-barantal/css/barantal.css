@@ -88,7 +88,7 @@ html[data-fs] .bh-doors{grid-template-columns:1fr}
 .d-ph img{width:100%;height:100%;object-fit:cover;transition:transform .8s var(--ease)}
 .bh .door:hover .d-ph img{transform:scale(1.04)}
 .bh .door svg.i.big{position:absolute;top:14px;left:14px;width:26px;height:26px;padding:10px;border-radius:50%;background:rgba(255,255,255,.94);color:var(--blue);box-shadow:0 6px 16px -8px rgba(21,38,58,.5)}
-.bh .door h2.h3{font-size:clamp(1.3rem,1.9vw,1.65rem);margin-top:8px}
+.bh .door :is(h2,h3).h3{font-size:clamp(1.3rem,1.9vw,1.65rem);margin-top:8px}
 .bh .door p{color:var(--ink-2);font-size:.98rem;line-height:1.5}
 .bh .door .go{padding-top:6px;color:var(--ink);margin-top:auto}
 .bh .door.dark{background:var(--card);color:var(--ink)}
@@ -260,3 +260,11 @@ body.bh .ar,body.bh .dot,body.bh .steps .node,body.bh .track .now,body.bh .pin i
 .bh header.top{padding-top:0}
 .bh header.top .wrap{width:100%;max-width:none;padding:0 clamp(16px,3vw,40px);border-left:0;border-right:0;border-top:0;box-shadow:0 1px 0 rgba(21,38,58,.08)}
 html.scrolled .bh header.top .wrap,.bh.scrolled header.top .wrap{box-shadow:0 1px 0 rgba(21,38,58,.1),0 10px 24px -18px rgba(21,38,58,.4)}
+
+/* ================= 25.12.2026: новый порядок главной ================= */
+.bh .doors3 .ways-h{color:var(--ink);font-size:clamp(1.9rem,3.6vw,3rem);line-height:1.1;margin:clamp(8px,1.4vw,18px) 0 clamp(4px,.8vw,10px)}
+/* на «Маршрут» теперь наезжает «Как нас найти»: лист сразу своего цвета, без полосы сверху */
+.lst-on .bh .bh-l3 .lst-sheet{padding-top:0;background:var(--paper-2)}
+.bh .bh-l3 .find-plain{margin-top:0}
+.bh .rate .rate-q{border-left-color:var(--line-2)}
+.bh .rate .rate-q footer{color:var(--ink-2)}
