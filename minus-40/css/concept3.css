@@ -30,12 +30,9 @@ html { scroll-padding-top: 76px; }   /* заголовки разделов не
 /* широкое фото и так закрывает экран целиком — растушёвка краёв не нужна */
 @media (min-width: 761px) {
   .hero .v2-photo { -webkit-mask-image: none; mask-image: none; }
-  /* фраза лежит на белом снегу: делаем её тёмным металлом (графит), без затемнения под ней */
+  /* фраза лежит на белом снегу: ровный графитовый цвет, как у кнопки (25.12, раньше был градиент) */
   .hero .hero-lead span {
-    background:
-      linear-gradient(100deg, transparent 42%, rgba(255,255,255,.7) 50%, transparent 58%) 100% 0 / 300% 100% no-repeat,
-      linear-gradient(180deg, #3a3d40 0%, #232527 45%, #5d6165 62%, #2b2d30 100%);
-    -webkit-background-clip: text; background-clip: text;
+    color: #1f2123;
     filter: blur(0) drop-shadow(0 1px 8px rgba(255, 255, 255, .45));
   }
   .logo-wait .hero .hero-lead span { filter: blur(10px) drop-shadow(0 1px 8px rgba(255, 255, 255, .45)); }
@@ -77,20 +74,9 @@ html { scroll-padding-top: 76px; }   /* заголовки разделов не
 }
 .hero-lead span {
   display: block; width: fit-content; white-space: nowrap;
-  /* серебро: светлый верх, тёмная полоса чуть ниже середины, снова светлый низ — как у металла;
-     поверх иногда пробегает блик, как по логотипу */
-  background:
-    linear-gradient(100deg, transparent 42%, rgba(255,255,255,.95) 50%, transparent 58%) 100% 0 / 300% 100% no-repeat,
-    linear-gradient(180deg, #ffffff 0%, #f0f0ef 30%, #8d9093 54%, #d4d5d6 72%, #ffffff 100%);
-  -webkit-background-clip: text; background-clip: text;
-  color: transparent; -webkit-text-fill-color: transparent;
+  color: #f4f4f2;   /* 25.12: ровный цвет вместо серебряного градиента */
   filter: blur(0) drop-shadow(0 1px 10px rgba(0, 0, 0, .35));
   transition: opacity 1s .4s, transform 1.2s .4s var(--ease), filter 1.2s .4s var(--ease);
-  animation: glint-lead 8s 6s ease-in-out infinite;
-}
-@keyframes glint-lead {
-  0%, 78% { background-position: 100% 0, 0 0; }
-  100% { background-position: 0 0, 0 0; }
 }
 .hero-lead span:nth-child(2) { transition-delay: .6s; }   /* вторая строка чуть позже первой */
 /* пока надпись летит в шапку, фразы нет; потом она проявляется, как из тумана */
