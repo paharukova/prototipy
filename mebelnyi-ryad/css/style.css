@@ -233,4 +233,7 @@ details p{padding:0 44px 18px 0;max-width:68ch}
  .p-txt .btn{width:100%}
  .cookie{left:10px;right:10px;bottom:10px}
 }
+/* узкие телефоны: логотип, кнопка и меню помещаются в шапку, меню не сжимается */
+@media(max-width:380px){.top{gap:6px}.top .btn{padding:0 10px}.burger{flex:none}.logo{gap:6px}.logo svg{width:30px;height:27px}}
+@media(max-width:345px){.logo svg{display:none}.logo span{font-size:16px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
