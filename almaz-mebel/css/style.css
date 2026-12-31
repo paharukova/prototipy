@@ -436,3 +436,11 @@ footer{margin-top:84px;background:var(--card);border-top:1px solid var(--line)}
   .ph-tag{display:none}
   .hero-btns .btn{width:100%}
 }
+
+/* узкие телефоны: этапы в одну колонку, номер слева */
+@media (max-width:380px){
+  .steps{grid-template-columns:minmax(0,1fr);row-gap:24px}
+  .st{display:grid;grid-template-columns:54px minmax(0,1fr);column-gap:16px;padding-right:0}
+  .st .num{grid-row:1/4}
+  .st .when{margin:4px 0 6px}
+}
